@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.51"
+set "app_version=1.52"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -111,7 +111,7 @@ set "invalid_msg=invalid key! please press 1, 2, 3, 4, 5, 6, 7, 9, 0 or Y"
 set "invalid_confirm_msg=invalid key! please press Y or N"
 set "invalid_list_msg=invalid key! press 4 to close the list"
 set "invalid_power_msg=invalid key! please press 1, 2, 3 or 0"
-set "invalid_settings_msg=invalid key! please press 1 to 7 or 0"
+set "invalid_settings_msg=invalid key! please press 1 to 9 or 0"
 set "BAT_PATH=%~f0"
 set "RESULTS_FILE=%TEMP%\pc_tips_results.txt"
 :: Settings and log files are kept in the same folder as this file
@@ -160,10 +160,8 @@ set "lg2=#.#.#....#.#.#...#...#.#.#...#.#"
 set "lg3=###.#....###.###.#...###.###.##."
 set "lg4=#...#....#.#.#...#...#...#...#.#"
 set "lg5=#...###..#.#.###.###.#...###.#.#"
-set "lc1=51" & set "lc2=45" & set "lc3=39" & set "lc4=33" & set "lc5=27"
-for /l %%r in (1,1,5) do call :build_logo %%r
-set "logo2=!logo2!%ESC%[72G%ESC%[38;5;183mdiscord%ESC%[0m"
-set "logo3=!logo3!%ESC%[72G%ESC%[38;5;117mblackholeking852%ESC%[0m"
+set "ui_theme=ocean"
+call :apply_theme
 call :theme 44 30
 
 :: Load the saved settings. remember=1 skips the survey, logging=1 writes the log
@@ -179,9 +177,11 @@ if exist "%SETTINGS_FILE%" (
         if /i "%%A"=="device" set "saved_device=%%B"
         if /i "%%A"=="remember" set "remember=%%B"
         if /i "%%A"=="logging" set "logging=%%B"
+        if /i "%%A"=="theme" set "ui_theme=%%B"
         if /i "%%A"=="shortcut_offered" set "shortcut_offered=%%B"
     )
 )
+call :apply_theme
 call :log "PC Tips !app_version! opened"
 if "!remember!"=="1" if /i "!saved_device!"=="desktop" goto device_desktop
 if "!remember!"=="1" if /i "!saved_device!"=="laptop" goto device_laptop
@@ -318,7 +318,7 @@ call :opt 8 117 "Command Center" "live dashboard, end apps and auto-pilot"
 call :opt 9 33 "Exit" "close the software" 33
 call :opt 0 196 "Power Options" "empty the bin, then shut down, restart or sleep" 196
 call :box_bot
-echo   %ESC%[38;5;221mDo you want to change your system??? Press Y%ESC%[0m    Choose %ESC%[38;5;117m1%ESC%[0m to %ESC%[38;5;117m8%ESC%[0m, %ESC%[38;5;33m9%ESC%[0m or %ESC%[38;5;196m0%ESC%[0m:
+echo   %ESC%[38;5;221mDo you want to change your system??? Press Y%ESC%[0m    Choose %ESC%[38;5;!KC_N!m1%ESC%[0m to %ESC%[38;5;!KC_N!m8%ESC%[0m, %ESC%[38;5;33m9%ESC%[0m or %ESC%[38;5;196m0%ESC%[0m:
 
 :ask_key
 call :draw_clock
@@ -453,18 +453,22 @@ call :box_sec "TUNE AND UPDATE"
 call :opt 6 120 "Optimize" "one press clean up of junk files"
 call :opt 7 120 "Self Update" "get the newest PC Tips by itself"
 call :opt 8 120 "Desktop Shortcut" "add PC Helper to your desktop with its icon"
+call :box_sec "LOOK"
+call :opt 9 117 "Themes" "change the colours of PC Helper" "" 
+echo   !BL!  %ESC%[38;5;246mtheme now: %ESC%[38;5;!KC_N!m!ui_theme!%ESC%[0m!BR!
 call :box_sec "GO BACK"
 call :opt 0 203 "Back" "go to the main menu"
 call :box_sec "FILES"
 echo   !BL!  %ESC%[38;5;183msaved next to this file: pc_tips_settings.txt and pc_tips_log.txt%ESC%[0m!BR!
 call :box_bot
 echo.
-echo   Press 1 to 8 or 0:
+echo   Press 1 to 9 or 0:
 
 :ask_settings
-choice /c 123456780abcdefghijklmnopqrstuvwxyz9 /n >nul
-if errorlevel 10 goto invalid_settings
-if errorlevel 9 goto draw_menu
+choice /c 1234567890abcdefghijklmnopqrstuvwxyz /n >nul
+if errorlevel 11 goto invalid_settings
+if errorlevel 10 goto draw_menu
+if errorlevel 9 goto s_themes
 if errorlevel 8 goto s_shortcut
 if errorlevel 7 goto s_update
 if errorlevel 6 goto s_optimize
@@ -477,6 +481,60 @@ goto s_setup
 set "flash_msg=!invalid_settings_msg!"
 set "flash_return=ask_settings"
 goto flash_start
+
+:: ---------- Settings 9: Themes, with a live preview of the logo ----------
+:s_themes
+cls
+echo.
+echo.
+for /l %%r in (1,1,5) do echo     !logo%%r!
+echo.
+call :theme 44 30
+call :box_top "THEMES"
+call :box_blank
+echo   !BL!  %ESC%[38;5;221mpick a theme. the logo above shows it right away.%ESC%[0m!BR!
+call :box_sec "PICK ONE"
+call :theme_row 1 ocean "Ocean" "cyan and blue, the classic look" 51 45 39 33 27
+call :theme_row 2 matrix "Matrix" "hacker green" 120 84 46 40 34
+call :theme_row 3 sunset "Sunset" "yellow, orange and pink" 226 220 214 208 202
+call :theme_row 4 mono "Mono" "clean black and white" 255 252 249 246 243
+call :theme_row 5 grape "Grape" "pink and purple" 219 183 147 141 135
+call :box_sec "GO BACK"
+call :opt 0 203 "Back" "go to settings"
+call :box_bot
+echo.
+echo   Press 1 to 5 or 0:
+
+:ask_themes
+choice /c 123450abcdefghijklmnopqrstuvwxyz6789 /n >nul
+if errorlevel 7 goto invalid_themes
+if errorlevel 6 goto settings_menu
+if errorlevel 5 set "ui_theme=grape" & goto set_theme
+if errorlevel 4 set "ui_theme=mono" & goto set_theme
+if errorlevel 3 set "ui_theme=sunset" & goto set_theme
+if errorlevel 2 set "ui_theme=matrix" & goto set_theme
+set "ui_theme=ocean"
+
+:set_theme
+call :apply_theme
+call :save_settings
+call :log "theme changed to !ui_theme!"
+goto s_themes
+
+:invalid_themes
+set "flash_msg=invalid key! please press 1 to 5 or 0"
+set "flash_return=ask_themes"
+goto flash_start
+
+:: One theme in the list: its key, name, words and a strip of its 5 colours. The chosen one says NOW
+:theme_row
+set "sw="
+for %%c in (%~5 %~6 %~7 %~8 %~9) do set "sw=!sw!%ESC%[48;5;%%cm   "
+set "sw=!sw!%ESC%[0m"
+set "now="
+if /i "!ui_theme!"=="%~2" set "now=%ESC%[73G%ESC%[48;5;28m%ESC%[38;5;231;1m  NOW  %ESC%[0m"
+echo   !BL!  %ESC%[38;5;!KC_N!;1m[%~1]%ESC%[0m%ESC%[12G%ESC%[38;5;231m%~3%ESC%[0m%ESC%[23G!sw!%ESC%[40G%ESC%[38;5;246m%~4%ESC%[0m!now!!BR!
+exit /b
 
 :: ---------- Settings 8: Desktop Shortcut (the PowerShell part is SHORTCUT at the bottom) ----------
 :s_shortcut
@@ -705,6 +763,7 @@ goto flash_start
     echo device=!device!
     echo remember=!remember!
     echo logging=!logging!
+    echo theme=!ui_theme!
     echo shortcut_offered=!shortcut_offered!
 ) 2>nul
 exit /b
@@ -820,6 +879,7 @@ call :wait 150
 goto tools_menu
 
 :: What's new notes: Self Update shows the ones newer than the version you have. Add new ones at the top
+::NEWS~1.52~Themes are here! Open Settings and press 9 to pick Ocean, Matrix, Sunset, Mono or Grape. The logo and every menu change colour, and PC Helper remembers your pick.
 ::NEWS~1.51~Updates now come straight from GitHub, so they keep working even when the website is down. The website is the backup.
 ::NEWS~1.49~PC Helper can now put a shortcut on your desktop with its own rocket icon. It asks you once, and you can add or remove it any time in Settings, key 8.
 ::NEWS~1.48~Updates now tell you what's new! Before you install, you see a list like this one that explains every change in plain words.
@@ -845,77 +905,78 @@ call :box_top "UPDATE LIST"
 call :box_blank
 echo   !BL!  %ESC%[38;5;221mPress 4 again to close the list%ESC%[0m!BR!
 call :box_sec "EVERY VERSION"
-echo   !BL!  %ESC%[38;5;117m1.0 %ESC%[0m  the original script that shows one random tip!BR!
-echo   !BL!  %ESC%[38;5;117m1.1 %ESC%[0m  added the menu with the recycle bin, task manager and exit options!BR!
-echo   !BL!  %ESC%[38;5;117m1.2 %ESC%[0m  added 2 second loading bars before opening software!BR!
-echo   !BL!  %ESC%[38;5;117m1.3 %ESC%[0m  added the 5 second boot bar with random text!BR!
-echo   !BL!  %ESC%[38;5;117m1.4 %ESC%[0m  switched to a real windows progress bar!BR!
-echo   !BL!  %ESC%[38;5;117m1.5 %ESC%[0m  added real laptop checks during boot with the results on the menu!BR!
-echo   !BL!  %ESC%[38;5;117m1.6 %ESC%[0m  added the yellow message for mother!BR!
-echo   !BL!  %ESC%[38;5;117m1.7 %ESC%[0m  made task manager open as administrator!BR!
-echo   !BL!  %ESC%[38;5;117m1.8 %ESC%[0m  added 30 new tips for 33 in total!BR!
-echo   !BL!  %ESC%[38;5;117m1.9 %ESC%[0m  added the flashing red message for invalid keys!BR!
-echo   !BL!  %ESC%[38;5;117m1.10%ESC%[0m  added a beep to the flashing message!BR!
-echo   !BL!  %ESC%[38;5;117m1.11%ESC%[0m  changed it to one beep for each invalid key!BR!
-echo   !BL!  %ESC%[38;5;117m1.12%ESC%[0m  added the version label at the top!BR!
-echo   !BL!  %ESC%[38;5;117m1.13%ESC%[0m  added the update list as option 3 and moved exit to option 4!BR!
-echo   !BL!  %ESC%[38;5;117m1.14%ESC%[0m  renewed the look of the choices with colours and descriptions!BR!
-echo   !BL!  %ESC%[38;5;117m1.15%ESC%[0m  renewed the update list, press 3 again now closes it!BR!
-echo   !BL!  %ESC%[38;5;117m1.16%ESC%[0m  added a live clock and a live date at the top!BR!
-echo   !BL!  %ESC%[38;5;117m1.17%ESC%[0m  made the clock flash yellow and white at 12:00 AM!BR!
-echo   !BL!  %ESC%[38;5;117m1.18%ESC%[0m  added option 5 computer info with a Y or N confirmation!BR!
-echo   !BL!  %ESC%[38;5;117m1.19%ESC%[0m  added option 6 the assistant with 12 questions!BR!
-echo   !BL!  %ESC%[38;5;117m1.20%ESC%[0m  turned the exit line in the assistant into number 13!BR!
-echo   !BL!  %ESC%[38;5;117m1.21%ESC%[0m  renewed every screen with colored title bands and new spacing!BR!
-echo   !BL!  %ESC%[38;5;117m1.22%ESC%[0m  added option 7 quick tools, fixed the date line and the beep!BR!
-echo   !BL!  %ESC%[38;5;117m1.23%ESC%[0m  added the desktop or laptop survey, desktop words and tips!BR!
-echo   !BL!  %ESC%[38;5;117m1.24%ESC%[0m  removed the message for mother!BR!
-echo   !BL!  %ESC%[38;5;117m1.25%ESC%[0m  added the change your system question at the bottom, press Y!BR!
-echo   !BL!  %ESC%[38;5;117m1.26%ESC%[0m  small text changes!BR!
-echo   !BL!  %ESC%[38;5;117m1.27%ESC%[0m  added the Arabic or English question before the desktop or laptop one!BR!
-echo   !BL!  %ESC%[38;5;117m1.28%ESC%[0m  upgrades for laptop and desktop: removed the language question for!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.0 %ESC%[0m  the original script that shows one random tip!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.1 %ESC%[0m  added the menu with the recycle bin, task manager and exit options!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.2 %ESC%[0m  added 2 second loading bars before opening software!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.3 %ESC%[0m  added the 5 second boot bar with random text!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.4 %ESC%[0m  switched to a real windows progress bar!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.5 %ESC%[0m  added real laptop checks during boot with the results on the menu!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.6 %ESC%[0m  added the yellow message for mother!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.7 %ESC%[0m  made task manager open as administrator!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.8 %ESC%[0m  added 30 new tips for 33 in total!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.9 %ESC%[0m  added the flashing red message for invalid keys!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.10%ESC%[0m  added a beep to the flashing message!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.11%ESC%[0m  changed it to one beep for each invalid key!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.12%ESC%[0m  added the version label at the top!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.13%ESC%[0m  added the update list as option 3 and moved exit to option 4!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.14%ESC%[0m  renewed the look of the choices with colours and descriptions!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.15%ESC%[0m  renewed the update list, press 3 again now closes it!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.16%ESC%[0m  added a live clock and a live date at the top!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.17%ESC%[0m  made the clock flash yellow and white at 12:00 AM!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.18%ESC%[0m  added option 5 computer info with a Y or N confirmation!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.19%ESC%[0m  added option 6 the assistant with 12 questions!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.20%ESC%[0m  turned the exit line in the assistant into number 13!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.21%ESC%[0m  renewed every screen with colored title bands and new spacing!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.22%ESC%[0m  added option 7 quick tools, fixed the date line and the beep!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.23%ESC%[0m  added the desktop or laptop survey, desktop words and tips!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.24%ESC%[0m  removed the message for mother!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.25%ESC%[0m  added the change your system question at the bottom, press Y!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.26%ESC%[0m  small text changes!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.27%ESC%[0m  added the Arabic or English question before the desktop or laptop one!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.28%ESC%[0m  upgrades for laptop and desktop: removed the language question for!BR!
 echo   !BL!        now, startup apps check, laptop battery check, device manager in quick!BR!
 echo   !BL!        tools!BR!
-echo   !BL!  %ESC%[38;5;117m1.29%ESC%[0m  new look: colored ribbon headers, brighter colors, a styled progress!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.29%ESC%[0m  new look: colored ribbon headers, brighter colors, a styled progress!BR!
 echo   !BL!        window!BR!
-echo   !BL!  %ESC%[38;5;117m1.30%ESC%[0m  100 tips and 100 assistant questions, 10 per page with N and P!BR!
-echo   !BL!  %ESC%[38;5;117m1.31%ESC%[0m  key 0 empties the recycle bin and restarts (with a Y or N), exit is!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.30%ESC%[0m  100 tips and 100 assistant questions, 10 per page with N and P!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.31%ESC%[0m  key 0 empties the recycle bin and restarts (with a Y or N), exit is!BR!
 echo   !BL!        blue, update list is key 8!BR!
-echo   !BL!  %ESC%[38;5;117m1.32%ESC%[0m  keys 1 to 7 in order with exit as 3 and update list as 4, 0 is pure!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.32%ESC%[0m  keys 1 to 7 in order with exit as 3 and update list as 4, 0 is pure!BR!
 echo   !BL!        red!BR!
-echo   !BL!  %ESC%[38;5;117m1.33%ESC%[0m  quick tools is key 3, exit is key 7 (blue)!BR!
-echo   !BL!  %ESC%[38;5;117m1.34%ESC%[0m  new survey question: cmd or administrator cmd (administrator is WIP)!BR!
-echo   !BL!  %ESC%[38;5;117m1.35%ESC%[0m  removed the administrator question, key 0 is now power options: empty!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.33%ESC%[0m  quick tools is key 3, exit is key 7 (blue)!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.34%ESC%[0m  new survey question: cmd or administrator cmd (administrator is WIP)!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.35%ESC%[0m  removed the administrator question, key 0 is now power options: empty!BR!
 echo   !BL!        the bin and shut down, restart or sleep!BR!
-echo   !BL!  %ESC%[38;5;117m1.36%ESC%[0m  new key 7 settings: remembers desktop or laptop, a log of what PC Tips!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.36%ESC%[0m  new key 7 settings: remembers desktop or laptop, a log of what PC Tips!BR!
 echo   !BL!        does, redo setup. exit is now key 9!BR!
-echo   !BL!  %ESC%[38;5;117m1.37%ESC%[0m  brand new look: boxes drawn with lines, a PC TIPS logo, the menu!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.37%ESC%[0m  brand new look: boxes drawn with lines, a PC TIPS logo, the menu!BR!
 echo   !BL!        grouped into sections, the status in 2 columns, ON and OFF badges in!BR!
 echo   !BL!        settings, a clock bar at the top and press any key to go back!BR!
-echo   !BL!  %ESC%[38;5;117m1.38%ESC%[0m  logo is now PC HELPER. settings: optimize (one press clean up) and!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.38%ESC%[0m  logo is now PC HELPER. settings: optimize (one press clean up) and!BR!
 echo   !BL!        self update. quick tools: update checker and network toolkit (ip info,!BR!
 echo   !BL!        speed test, ping, flush dns, renew ip, restart adapters). assistant:!BR!
 echo   !BL!        UIH, the uninstall helper!BR!
-echo   !BL!  %ESC%[38;5;117m1.39%ESC%[0m  fixed the main screen being cut off at the top: it now fits a normal!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.39%ESC%[0m  fixed the main screen being cut off at the top: it now fits a normal!BR!
 echo   !BL!        window, and the top bar and window title say PC HELPER!BR!
-echo   !BL!  %ESC%[38;5;117m1.40%ESC%[0m  PC HELPER has a website, and self update already knows the link!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.40%ESC%[0m  PC HELPER has a website, and self update already knows the link!BR!
 echo   !BL!        to the newest version, just press check now!BR!
-echo   !BL!  %ESC%[38;5;117m1.41%ESC%[0m  update notifier: at startup it checks for a newer version and pops up!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.41%ESC%[0m  update notifier: at startup it checks for a newer version and pops up!BR!
 echo   !BL!        once to open self update. clear the log to see it again!BR!
-echo   !BL!  %ESC%[38;5;117m1.42%ESC%[0m  PD, the pc doctor, in the assistant: tell it whats wrong (slow, no!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.42%ESC%[0m  PD, the pc doctor, in the assistant: tell it whats wrong (slow, no!BR!
 echo   !BL!        internet, no sound, low space, crashes, updates, printer, battery),!BR!
 echo   !BL!        it checks and offers fixes. F gives a full checkup with a health score!BR!
-echo   !BL!  %ESC%[38;5;117m1.43%ESC%[0m  key 8 command center: a live dashboard (cpu, memory, disk, network,!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.43%ESC%[0m  key 8 command center: a live dashboard (cpu, memory, disk, network,!BR!
 echo   !BL!        top apps) that tells you which apps you can end and ends them, plus!BR!
 echo   !BL!        auto-pilot: a weekly clean up and health check by itself!BR!
-echo   !BL!  %ESC%[38;5;117m1.44%ESC%[0m  exit now closes the window instead of leaving the plain cmd!BR!
-echo   !BL!  %ESC%[38;5;117m1.45%ESC%[0m  fixed the tip box showing ~0,78 and no tip number!BR!
-echo   !BL!  %ESC%[38;5;117m1.46%ESC%[0m  cleaned up the logo area!BR!
-echo   !BL!  %ESC%[38;5;117m1.47%ESC%[0m  discord next to the logo: blackholeking852!BR!
-echo   !BL!  %ESC%[38;5;117m1.48%ESC%[0m  updates now show whats new before you install them!BR!
-echo   !BL!  %ESC%[38;5;117m1.49%ESC%[0m  desktop shortcut with the rocket icon, settings key 8!BR!
-echo   !BL!  %ESC%[38;5;117m1.50%ESC%[0m  installed itself into its own app folder (taken back out in 1.51)!BR!
-echo   !BL!  %ESC%[38;5;120m1.51%ESC%[0m  %ESC%[38;5;120mupdates come from github first and the website second - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.44%ESC%[0m  exit now closes the window instead of leaving the plain cmd!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.45%ESC%[0m  fixed the tip box showing ~0,78 and no tip number!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.46%ESC%[0m  cleaned up the logo area!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.47%ESC%[0m  discord next to the logo: blackholeking852!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.48%ESC%[0m  updates now show whats new before you install them!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.49%ESC%[0m  desktop shortcut with the rocket icon, settings key 8!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.50%ESC%[0m  installed itself into its own app folder (taken back out in 1.51)!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.51%ESC%[0m  updates come from github first and the website second!BR!
+echo   !BL!  %ESC%[38;5;120m1.52%ESC%[0m  %ESC%[38;5;120mthemes in settings, key 9: ocean, matrix, sunset, mono and grape - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
@@ -994,127 +1055,127 @@ call :opt PD 120 "PC Doctor" "tell it whats wrong, it checks and fixes it"
 call :opt UIH 120 "UnInstall Helper" "find and remove programs you dont use"
 call :box_sec "QUESTIONS"
 if "!page!"=="1" (
-echo   !BL!  %ESC%[38;5;117m[1]%ESC%[0m  Why is my !dev! slow?!BR!
-echo   !BL!  %ESC%[38;5;117m[2]%ESC%[0m  How do I speed it up?!BR!
-echo   !BL!  %ESC%[38;5;117m[3]%ESC%[0m  Why does my !dev! get hot?!BR!
-echo   !BL!  %ESC%[38;5;117m[4]%ESC%[0m  What is the Recycle Bin?!BR!
-echo   !BL!  %ESC%[38;5;117m[5]%ESC%[0m  What is Task Manager?!BR!
-echo   !BL!  %ESC%[38;5;117m[6]%ESC%[0m  How often should I restart?!BR!
-echo   !BL!  %ESC%[38;5;117m[7]%ESC%[0m  !q7_text!!BR!
-echo   !BL!  %ESC%[38;5;117m[8]%ESC%[0m  What is an SSD?!BR!
-echo   !BL!  %ESC%[38;5;117m[9]%ESC%[0m  How do I protect from viruses?!BR!
-echo   !BL!  %ESC%[38;5;117m[10]%ESC%[0m  Should I update Windows?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[1]%ESC%[0m  Why is my !dev! slow?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[2]%ESC%[0m  How do I speed it up?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[3]%ESC%[0m  Why does my !dev! get hot?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[4]%ESC%[0m  What is the Recycle Bin?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[5]%ESC%[0m  What is Task Manager?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[6]%ESC%[0m  How often should I restart?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[7]%ESC%[0m  !q7_text!!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[8]%ESC%[0m  What is an SSD?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[9]%ESC%[0m  How do I protect from viruses?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[10]%ESC%[0m  Should I update Windows?!BR!
 )
 if "!page!"=="2" (
-echo   !BL!  %ESC%[38;5;117m[11]%ESC%[0m  How do I backup my files?!BR!
-echo   !BL!  %ESC%[38;5;117m[12]%ESC%[0m  What is OneDrive?!BR!
-echo   !BL!  %ESC%[38;5;117m[13]%ESC%[0m  How do I check my firewall?!BR!
-echo   !BL!  %ESC%[38;5;117m[14]%ESC%[0m  What is a password manager?!BR!
-echo   !BL!  %ESC%[38;5;117m[15]%ESC%[0m  How do I make a strong password?!BR!
-echo   !BL!  %ESC%[38;5;117m[16]%ESC%[0m  What is two step login?!BR!
-echo   !BL!  %ESC%[38;5;117m[17]%ESC%[0m  How do I know if a website is safe?!BR!
-echo   !BL!  %ESC%[38;5;117m[18]%ESC%[0m  What is phishing?!BR!
-echo   !BL!  %ESC%[38;5;117m[19]%ESC%[0m  How do I stop pop ups?!BR!
-echo   !BL!  %ESC%[38;5;117m[20]%ESC%[0m  What is Windows Hello?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[11]%ESC%[0m  How do I backup my files?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[12]%ESC%[0m  What is OneDrive?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[13]%ESC%[0m  How do I check my firewall?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[14]%ESC%[0m  What is a password manager?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[15]%ESC%[0m  How do I make a strong password?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[16]%ESC%[0m  What is two step login?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[17]%ESC%[0m  How do I know if a website is safe?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[18]%ESC%[0m  What is phishing?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[19]%ESC%[0m  How do I stop pop ups?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[20]%ESC%[0m  What is Windows Hello?!BR!
 )
 if "!page!"=="3" (
-echo   !BL!  %ESC%[38;5;117m[21]%ESC%[0m  How do I change my Windows password?!BR!
-echo   !BL!  %ESC%[38;5;117m[22]%ESC%[0m  Why is my wifi slow?!BR!
-echo   !BL!  %ESC%[38;5;117m[23]%ESC%[0m  How do I connect to wifi?!BR!
-echo   !BL!  %ESC%[38;5;117m[24]%ESC%[0m  What is a router?!BR!
-echo   !BL!  %ESC%[38;5;117m[25]%ESC%[0m  How do I fix no internet?!BR!
-echo   !BL!  %ESC%[38;5;117m[26]%ESC%[0m  How do I add a printer?!BR!
-echo   !BL!  %ESC%[38;5;117m[27]%ESC%[0m  Why is my printer not printing?!BR!
-echo   !BL!  %ESC%[38;5;117m[28]%ESC%[0m  How do I scan a document?!BR!
-echo   !BL!  %ESC%[38;5;117m[29]%ESC%[0m  What is a driver?!BR!
-echo   !BL!  %ESC%[38;5;117m[30]%ESC%[0m  How do I update drivers?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[21]%ESC%[0m  How do I change my Windows password?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[22]%ESC%[0m  Why is my wifi slow?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[23]%ESC%[0m  How do I connect to wifi?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[24]%ESC%[0m  What is a router?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[25]%ESC%[0m  How do I fix no internet?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[26]%ESC%[0m  How do I add a printer?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[27]%ESC%[0m  Why is my printer not printing?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[28]%ESC%[0m  How do I scan a document?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[29]%ESC%[0m  What is a driver?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[30]%ESC%[0m  How do I update drivers?!BR!
 )
 if "!page!"=="4" (
-echo   !BL!  %ESC%[38;5;117m[31]%ESC%[0m  Why is there no sound?!BR!
-echo   !BL!  %ESC%[38;5;117m[32]%ESC%[0m  How do I change the brightness?!BR!
-echo   !BL!  %ESC%[38;5;117m[33]%ESC%[0m  Why is my screen too small or too big?!BR!
-echo   !BL!  %ESC%[38;5;117m[34]%ESC%[0m  How do I hide the taskbar?!BR!
-echo   !BL!  %ESC%[38;5;117m[35]%ESC%[0m  How do I create a new folder?!BR!
-echo   !BL!  %ESC%[38;5;117m[36]%ESC%[0m  How do I find a lost file?!BR!
-echo   !BL!  %ESC%[38;5;117m[37]%ESC%[0m  What is a file extension?!BR!
-echo   !BL!  %ESC%[38;5;117m[38]%ESC%[0m  How do I copy a file to a USB stick?!BR!
-echo   !BL!  %ESC%[38;5;117m[39]%ESC%[0m  How do I eject a USB safely?!BR!
-echo   !BL!  %ESC%[38;5;117m[40]%ESC%[0m  What is a zip file?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[31]%ESC%[0m  Why is there no sound?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[32]%ESC%[0m  How do I change the brightness?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[33]%ESC%[0m  Why is my screen too small or too big?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[34]%ESC%[0m  How do I hide the taskbar?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[35]%ESC%[0m  How do I create a new folder?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[36]%ESC%[0m  How do I find a lost file?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[37]%ESC%[0m  What is a file extension?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[38]%ESC%[0m  How do I copy a file to a USB stick?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[39]%ESC%[0m  How do I eject a USB safely?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[40]%ESC%[0m  What is a zip file?!BR!
 )
 if "!page!"=="5" (
-echo   !BL!  %ESC%[38;5;117m[41]%ESC%[0m  How do I rename a file?!BR!
-echo   !BL!  %ESC%[38;5;117m[42]%ESC%[0m  How do I see hidden files?!BR!
-echo   !BL!  %ESC%[38;5;117m[43]%ESC%[0m  What is the cloud?!BR!
-echo   !BL!  %ESC%[38;5;117m[44]%ESC%[0m  How do I share a file with someone?!BR!
-echo   !BL!  %ESC%[38;5;117m[45]%ESC%[0m  How do I take a screenshot?!BR!
-echo   !BL!  %ESC%[38;5;117m[46]%ESC%[0m  How do I print to PDF?!BR!
-echo   !BL!  %ESC%[38;5;117m[47]%ESC%[0m  What is the clipboard?!BR!
-echo   !BL!  %ESC%[38;5;117m[48]%ESC%[0m  How do I undo a file I deleted by mistake?!BR!
-echo   !BL!  %ESC%[38;5;117m[49]%ESC%[0m  How do I stop a frozen program?!BR!
-echo   !BL!  %ESC%[38;5;117m[50]%ESC%[0m  What is a virus?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[41]%ESC%[0m  How do I rename a file?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[42]%ESC%[0m  How do I see hidden files?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[43]%ESC%[0m  What is the cloud?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[44]%ESC%[0m  How do I share a file with someone?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[45]%ESC%[0m  How do I take a screenshot?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[46]%ESC%[0m  How do I print to PDF?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[47]%ESC%[0m  What is the clipboard?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[48]%ESC%[0m  How do I undo a file I deleted by mistake?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[49]%ESC%[0m  How do I stop a frozen program?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[50]%ESC%[0m  What is a virus?!BR!
 )
 if "!page!"=="6" (
-echo   !BL!  %ESC%[38;5;117m[51]%ESC%[0m  How do I run a virus scan?!BR!
-echo   !BL!  %ESC%[38;5;117m[52]%ESC%[0m  What is ransomware?!BR!
-echo   !BL!  %ESC%[38;5;117m[53]%ESC%[0m  Should I use a VPN?!BR!
-echo   !BL!  %ESC%[38;5;117m[54]%ESC%[0m  Is public wifi safe?!BR!
-echo   !BL!  %ESC%[38;5;117m[55]%ESC%[0m  How do I turn on Bluetooth?!BR!
-echo   !BL!  %ESC%[38;5;117m[56]%ESC%[0m  How do I connect headphones?!BR!
-echo   !BL!  %ESC%[38;5;117m[57]%ESC%[0m  How do I check what is using my memory?!BR!
-echo   !BL!  %ESC%[38;5;117m[58]%ESC%[0m  What is RAM?!BR!
-echo   !BL!  %ESC%[38;5;117m[59]%ESC%[0m  How much RAM do I need?!BR!
-echo   !BL!  %ESC%[38;5;117m[60]%ESC%[0m  What is defragmenting?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[51]%ESC%[0m  How do I run a virus scan?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[52]%ESC%[0m  What is ransomware?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[53]%ESC%[0m  Should I use a VPN?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[54]%ESC%[0m  Is public wifi safe?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[55]%ESC%[0m  How do I turn on Bluetooth?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[56]%ESC%[0m  How do I connect headphones?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[57]%ESC%[0m  How do I check what is using my memory?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[58]%ESC%[0m  What is RAM?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[59]%ESC%[0m  How much RAM do I need?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[60]%ESC%[0m  What is defragmenting?!BR!
 )
 if "!page!"=="7" (
-echo   !BL!  %ESC%[38;5;117m[61]%ESC%[0m  How do I check my storage space?!BR!
-echo   !BL!  %ESC%[38;5;117m[62]%ESC%[0m  How do I speed up startup?!BR!
-echo   !BL!  %ESC%[38;5;117m[63]%ESC%[0m  How do I fix a slow browser?!BR!
-echo   !BL!  %ESC%[38;5;117m[64]%ESC%[0m  What is a browser extension?!BR!
-echo   !BL!  %ESC%[38;5;117m[65]%ESC%[0m  How do I clear my browser history?!BR!
-echo   !BL!  %ESC%[38;5;117m[66]%ESC%[0m  What is private browsing?!BR!
-echo   !BL!  %ESC%[38;5;117m[67]%ESC%[0m  How do I turn off notifications?!BR!
-echo   !BL!  %ESC%[38;5;117m[68]%ESC%[0m  What is focus assist?!BR!
-echo   !BL!  %ESC%[38;5;117m[69]%ESC%[0m  How do I change the wallpaper?!BR!
-echo   !BL!  %ESC%[38;5;117m[70]%ESC%[0m  How do I set a timer or alarm?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[61]%ESC%[0m  How do I check my storage space?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[62]%ESC%[0m  How do I speed up startup?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[63]%ESC%[0m  How do I fix a slow browser?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[64]%ESC%[0m  What is a browser extension?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[65]%ESC%[0m  How do I clear my browser history?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[66]%ESC%[0m  What is private browsing?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[67]%ESC%[0m  How do I turn off notifications?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[68]%ESC%[0m  What is focus assist?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[69]%ESC%[0m  How do I change the wallpaper?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[70]%ESC%[0m  How do I set a timer or alarm?!BR!
 )
 if "!page!"=="8" (
-echo   !BL!  %ESC%[38;5;117m[71]%ESC%[0m  How do I use the calculator?!BR!
-echo   !BL!  %ESC%[38;5;117m[72]%ESC%[0m  How do I open Paint?!BR!
-echo   !BL!  %ESC%[38;5;117m[73]%ESC%[0m  How do I save a Word document?!BR!
-echo   !BL!  %ESC%[38;5;117m[74]%ESC%[0m  How do I make text bold in Word?!BR!
-echo   !BL!  %ESC%[38;5;117m[75]%ESC%[0m  How do I check spelling?!BR!
-echo   !BL!  %ESC%[38;5;117m[76]%ESC%[0m  What is Excel?!BR!
-echo   !BL!  %ESC%[38;5;117m[77]%ESC%[0m  How do I add numbers in Excel?!BR!
-echo   !BL!  %ESC%[38;5;117m[78]%ESC%[0m  How do I stay safe with email?!BR!
-echo   !BL!  %ESC%[38;5;117m[79]%ESC%[0m  How do I search Google better?!BR!
-echo   !BL!  %ESC%[38;5;117m[80]%ESC%[0m  How do I check a link is safe?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[71]%ESC%[0m  How do I use the calculator?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[72]%ESC%[0m  How do I open Paint?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[73]%ESC%[0m  How do I save a Word document?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[74]%ESC%[0m  How do I make text bold in Word?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[75]%ESC%[0m  How do I check spelling?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[76]%ESC%[0m  What is Excel?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[77]%ESC%[0m  How do I add numbers in Excel?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[78]%ESC%[0m  How do I stay safe with email?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[79]%ESC%[0m  How do I search Google better?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[80]%ESC%[0m  How do I check a link is safe?!BR!
 )
 if "!page!"=="9" (
-echo   !BL!  %ESC%[38;5;117m[81]%ESC%[0m  What is a cookie?!BR!
-echo   !BL!  %ESC%[38;5;117m[82]%ESC%[0m  How do I block annoying ads?!BR!
-echo   !BL!  %ESC%[38;5;117m[83]%ESC%[0m  What is Microsoft Edge?!BR!
-echo   !BL!  %ESC%[38;5;117m[84]%ESC%[0m  How do I make text bigger on a website?!BR!
-echo   !BL!  %ESC%[38;5;117m[85]%ESC%[0m  How do I save a website for later?!BR!
-echo   !BL!  %ESC%[38;5;117m[86]%ESC%[0m  How do I update my apps?!BR!
-echo   !BL!  %ESC%[38;5;117m[87]%ESC%[0m  What is the Microsoft Store?!BR!
-echo   !BL!  %ESC%[38;5;117m[88]%ESC%[0m  How do I uninstall a program?!BR!
-echo   !BL!  %ESC%[38;5;117m[89]%ESC%[0m  Why does my !dev! take long to start?!BR!
-echo   !BL!  %ESC%[38;5;117m[90]%ESC%[0m  What is a restore point?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[81]%ESC%[0m  What is a cookie?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[82]%ESC%[0m  How do I block annoying ads?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[83]%ESC%[0m  What is Microsoft Edge?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[84]%ESC%[0m  How do I make text bigger on a website?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[85]%ESC%[0m  How do I save a website for later?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[86]%ESC%[0m  How do I update my apps?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[87]%ESC%[0m  What is the Microsoft Store?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[88]%ESC%[0m  How do I uninstall a program?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[89]%ESC%[0m  Why does my !dev! take long to start?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[90]%ESC%[0m  What is a restore point?!BR!
 )
 if "!page!"=="10" (
-echo   !BL!  %ESC%[38;5;117m[91]%ESC%[0m  How do I restore my computer?!BR!
-echo   !BL!  %ESC%[38;5;117m[92]%ESC%[0m  What is safe mode?!BR!
-echo   !BL!  %ESC%[38;5;117m[93]%ESC%[0m  What do I do if I see a blue screen?!BR!
-echo   !BL!  %ESC%[38;5;117m[94]%ESC%[0m  Is it safe if a caller offers to fix my computer?!BR!
-echo   !BL!  %ESC%[38;5;117m[95]%ESC%[0m  How do I move my photos to another drive?!BR!
-echo   !BL!  %ESC%[38;5;117m[96]%ESC%[0m  What is a shortcut on the desktop?!BR!
-echo   !BL!  %ESC%[38;5;117m[97]%ESC%[0m  How do I empty the Recycle Bin?!BR!
-echo   !BL!  %ESC%[38;5;117m[98]%ESC%[0m  How do I change the date or time zone?!BR!
-echo   !BL!  %ESC%[38;5;117m[99]%ESC%[0m  How do I turn on night light?!BR!
-echo   !BL!  %ESC%[38;5;117m[100]%ESC%[0m  How do I lock my computer when I step away?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[91]%ESC%[0m  How do I restore my computer?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[92]%ESC%[0m  What is safe mode?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[93]%ESC%[0m  What do I do if I see a blue screen?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[94]%ESC%[0m  Is it safe if a caller offers to fix my computer?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[95]%ESC%[0m  How do I move my photos to another drive?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[96]%ESC%[0m  What is a shortcut on the desktop?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[97]%ESC%[0m  How do I empty the Recycle Bin?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[98]%ESC%[0m  How do I change the date or time zone?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[99]%ESC%[0m  How do I turn on night light?!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m[100]%ESC%[0m  How do I lock my computer when I step away?!BR!
 )
 call :box_sec "PAGE !page! OF 10"
-echo   !BL!  %ESC%[38;5;117mN%ESC%[0m next page    %ESC%[38;5;117mP%ESC%[0m previous page    %ESC%[38;5;203m0%ESC%[0m back to menu!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!mN%ESC%[0m next page    %ESC%[38;5;!KC_N!mP%ESC%[0m previous page    %ESC%[38;5;203m0%ESC%[0m back to menu!BR!
 call :box_bot
 echo.
 set "ans="
@@ -2056,10 +2117,30 @@ exit
 :: Sets BL and BR, the left and right borders, so a box line is: echo   !BL!  text!BR!
 :: BR jumps to column 88 first, so the right border always lines up.
 :theme
-set "TC=%~1"
-set "TB=%~2"
-set "BL=%ESC%[38;5;%~1m%ESC%(0x%ESC%(B%ESC%[0m"
-set "BR=%ESC%[88G%ESC%[38;5;%~1m%ESC%(0x%ESC%(B%ESC%[0m"
+:: The blue and teal screens follow the chosen theme, red, green, orange and purple screens keep their meaning
+set "t1=%~1"
+set "t2=%~2"
+if "%~1"=="44" set "t1=!T_B1!"
+if "%~1"=="39" set "t1=!T_B2!"
+if "%~2"=="30" set "t2=!T_T1!"
+if "%~2"=="25" set "t2=!T_T2!"
+set "TC=!t1!"
+set "TB=!t2!"
+set "BL=%ESC%[38;5;!t1!m%ESC%(0x%ESC%(B%ESC%[0m"
+set "BR=%ESC%[88G%ESC%[38;5;!t1!m%ESC%(0x%ESC%(B%ESC%[0m"
+exit /b
+
+:: ---------- Themes (1.52): sets the colours of the chosen theme and builds the logo in them ----------
+:apply_theme
+if /i not "!ui_theme!"=="matrix" if /i not "!ui_theme!"=="sunset" if /i not "!ui_theme!"=="mono" if /i not "!ui_theme!"=="grape" set "ui_theme=ocean"
+if /i "!ui_theme!"=="ocean" set "T_B1=44" & set "T_B2=39" & set "T_T1=30" & set "T_T2=25" & set "KC_N=117" & set "PS_B=DarkCyan" & set "PS_K=Cyan" & set "lc1=51" & set "lc2=45" & set "lc3=39" & set "lc4=33" & set "lc5=27"
+if /i "!ui_theme!"=="matrix" set "T_B1=40" & set "T_B2=34" & set "T_T1=22" & set "T_T2=28" & set "KC_N=120" & set "PS_B=DarkGreen" & set "PS_K=Green" & set "lc1=120" & set "lc2=84" & set "lc3=46" & set "lc4=40" & set "lc5=34"
+if /i "!ui_theme!"=="sunset" set "T_B1=208" & set "T_B2=205" & set "T_T1=166" & set "T_T2=161" & set "KC_N=216" & set "PS_B=DarkYellow" & set "PS_K=Yellow" & set "lc1=226" & set "lc2=220" & set "lc3=214" & set "lc4=208" & set "lc5=202"
+if /i "!ui_theme!"=="mono" set "T_B1=250" & set "T_B2=245" & set "T_T1=238" & set "T_T2=240" & set "KC_N=255" & set "PS_B=Gray" & set "PS_K=White" & set "lc1=255" & set "lc2=252" & set "lc3=249" & set "lc4=246" & set "lc5=243"
+if /i "!ui_theme!"=="grape" set "T_B1=141" & set "T_B2=135" & set "T_T1=54" & set "T_T2=91" & set "KC_N=183" & set "PS_B=DarkMagenta" & set "PS_K=Magenta" & set "lc1=219" & set "lc2=183" & set "lc3=147" & set "lc4=141" & set "lc5=135"
+for /l %%r in (1,1,5) do call :build_logo %%r
+set "logo2=!logo2!%ESC%[72G%ESC%[38;5;183mdiscord%ESC%[0m"
+set "logo3=!logo3!%ESC%[72G%ESC%[38;5;!KC_N!mblackholeking852%ESC%[0m"
 exit /b
 
 :: Top of a box with the title in a coloured chip. Usage: call :box_top "TITLE"
@@ -2098,7 +2179,9 @@ if not "%~5"=="" (
 set "o_badge="
 if /i "%~6"=="ON" set "o_badge=%ESC%[73G%ESC%[48;5;28m%ESC%[38;5;231;1m  ON  %ESC%[0m"
 if /i "%~6"=="OFF" set "o_badge=%ESC%[73G%ESC%[48;5;238m%ESC%[38;5;250;1m OFF  %ESC%[0m"
-echo   !BL!  %ESC%[38;5;%~2;1m[%~1]%ESC%[0m%ESC%[12G%ESC%[38;5;!o_nc!m%~3%ESC%[0m%ESC%[33G%ESC%[38;5;!o_dc!m%~4%ESC%[0m!o_badge!!BR!
+set "o_kc=%~2"
+if "%~2"=="117" set "o_kc=!KC_N!"
+echo   !BL!  %ESC%[38;5;!o_kc!;1m[%~1]%ESC%[0m%ESC%[12G%ESC%[38;5;!o_nc!m%~3%ESC%[0m%ESC%[33G%ESC%[38;5;!o_dc!m%~4%ESC%[0m!o_badge!!BR!
 exit /b
 
 :: Splits the text in the variable that is named into wrap1 and wrap2, at a space, 78 letters a line at most
@@ -2278,7 +2361,11 @@ $HZ = [string][char]0x2500
 $VT = [string][char]0x2502
 $script:BC = 'DarkCyan'
 $script:CB = 'DarkCyan'
-function Theme($border, $chip) { $script:BC = $border; $script:CB = $chip }
+function Theme($border, $chip) {
+  if ($env:PS_B -and $border -eq 'DarkCyan') { $border = $env:PS_B }
+  if ($env:PS_B -and $chip -eq 'DarkCyan') { $chip = $env:PS_B }
+  $script:BC = $border; $script:CB = $chip
+}
 function W([string]$t, $c = 'Gray') { Write-Host $t -ForegroundColor $c -NoNewline }
 function Start-Screen { Clear-Host; Write-Host ''; Write-Host '' }
 function BoxTop([string]$t) {
@@ -2308,6 +2395,7 @@ function RowP {
 function Row([string]$t, $c = 'Gray') { RowP @($t, $c) }
 function Blank { Row '' }
 function Opt([string]$k, [string]$name, [string]$desc, $kc = 'Cyan', $tc = '') {
+  if ($env:PS_K -and $kc -eq 'Cyan') { $kc = $env:PS_K }
   $nc = 'White'; $dc = 'Gray'
   if ($tc) { $nc = $tc; $dc = $tc }
   RowP @(('[' + $k + ']').PadRight(6), $kc) @($name.PadRight(21), $nc) @($desc, $dc)
