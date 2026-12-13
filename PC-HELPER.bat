@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.51"
+set "app_version=1.50"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -820,7 +820,7 @@ call :wait 150
 goto tools_menu
 
 :: What's new notes: Self Update shows the ones newer than the version you have. Add new ones at the top
-::NEWS~1.51~Updates now come straight from GitHub, so they keep working even when the website is down. The website is the backup.
+::NEWS~1.50~Updates now come straight from GitHub, so they keep working even when the website is down. The website is the backup.
 ::NEWS~1.49~PC Helper can now put a shortcut on your desktop with its own rocket icon. It asks you once, and you can add or remove it any time in Settings, key 8.
 ::NEWS~1.48~Updates now tell you what's new! Before you install, you see a list like this one that explains every change in plain words.
 ::NEWS~1.47~Your Discord, blackholeking852, now shows next to the logo.
@@ -914,7 +914,7 @@ echo   !BL!  %ESC%[38;5;117m1.46%ESC%[0m  cleaned up the logo area!BR!
 echo   !BL!  %ESC%[38;5;117m1.47%ESC%[0m  discord next to the logo: blackholeking852!BR!
 echo   !BL!  %ESC%[38;5;117m1.48%ESC%[0m  updates now show whats new before you install them!BR!
 echo   !BL!  %ESC%[38;5;117m1.49%ESC%[0m  desktop shortcut with the rocket icon, settings key 8!BR!
-echo   !BL!  %ESC%[38;5;120m1.51%ESC%[0m  %ESC%[38;5;120mupdates come from github first and the website second - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;120m1.50%ESC%[0m  %ESC%[38;5;120mupdates come from github first and the website second - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
