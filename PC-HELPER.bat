@@ -494,11 +494,11 @@ call :box_top "THEMES"
 call :box_blank
 echo   !BL!  %ESC%[38;5;221mpick a theme. the logo above shows it right away.%ESC%[0m!BR!
 call :box_sec "PICK ONE"
-call :theme_row 1 ocean "Ocean" "cyan and blue, the classic look" 51 45 39 33 27
-call :theme_row 2 matrix "Matrix" "hacker green" 120 84 46 40 34
-call :theme_row 3 sunset "Sunset" "yellow, orange and pink" 226 220 214 208 202
-call :theme_row 4 mono "Mono" "clean black and white" 255 252 249 246 243
-call :theme_row 5 grape "Grape" "pink and purple" 219 183 147 141 135
+call :theme_row 1 ocean "Ocean" "deep blue window, cyan and blue" 51 45 39 33 27
+call :theme_row 2 matrix "Matrix" "black window, green text" 120 84 46 40 34
+call :theme_row 3 sunset "Sunset" "red window, yellow text" 226 220 214 208 202
+call :theme_row 4 mono "Mono" "black window, white text" 255 252 249 246 243
+call :theme_row 5 grape "Grape" "purple window, white text" 219 183 147 141 135
 call :box_sec "GO BACK"
 call :opt 0 203 "Back" "go to settings"
 call :box_bot
@@ -879,7 +879,7 @@ call :wait 150
 goto tools_menu
 
 :: What's new notes: Self Update shows the ones newer than the version you have. Add new ones at the top
-::NEWS~1.52~Themes are here! Open Settings and press 9 to pick Ocean, Matrix, Sunset, Mono or Grape. The logo and every menu change colour, and PC Helper remembers your pick.
+::NEWS~1.52~Themes are here! Open Settings and press 9 to pick Ocean, Matrix, Sunset, Mono or Grape. The window background, the text, the logo and every menu change colour, and PC Helper remembers your pick.
 ::NEWS~1.51~Updates now come straight from GitHub, so they keep working even when the website is down. The website is the backup.
 ::NEWS~1.49~PC Helper can now put a shortcut on your desktop with its own rocket icon. It asks you once, and you can add or remove it any time in Settings, key 8.
 ::NEWS~1.48~Updates now tell you what's new! Before you install, you see a list like this one that explains every change in plain words.
@@ -2096,6 +2096,7 @@ echo %ESC%[2K%ESC%[1A
 goto %flash_return%
 
 :exit_app
+color 07
 call :log "PC Tips closed"
 del /q "%RESULTS_FILE%" 2>nul
 :: msg is not included in Windows Home, so show the text here if it fails
@@ -2133,11 +2134,13 @@ exit /b
 :: ---------- Themes (1.52): sets the colours of the chosen theme and builds the logo in them ----------
 :apply_theme
 if /i not "!ui_theme!"=="matrix" if /i not "!ui_theme!"=="sunset" if /i not "!ui_theme!"=="mono" if /i not "!ui_theme!"=="grape" set "ui_theme=ocean"
-if /i "!ui_theme!"=="ocean" set "T_B1=44" & set "T_B2=39" & set "T_T1=30" & set "T_T2=25" & set "KC_N=117" & set "PS_B=DarkCyan" & set "PS_K=Cyan" & set "lc1=51" & set "lc2=45" & set "lc3=39" & set "lc4=33" & set "lc5=27"
-if /i "!ui_theme!"=="matrix" set "T_B1=40" & set "T_B2=34" & set "T_T1=22" & set "T_T2=28" & set "KC_N=120" & set "PS_B=DarkGreen" & set "PS_K=Green" & set "lc1=120" & set "lc2=84" & set "lc3=46" & set "lc4=40" & set "lc5=34"
-if /i "!ui_theme!"=="sunset" set "T_B1=208" & set "T_B2=205" & set "T_T1=166" & set "T_T2=161" & set "KC_N=216" & set "PS_B=DarkYellow" & set "PS_K=Yellow" & set "lc1=226" & set "lc2=220" & set "lc3=214" & set "lc4=208" & set "lc5=202"
-if /i "!ui_theme!"=="mono" set "T_B1=250" & set "T_B2=245" & set "T_T1=238" & set "T_T2=240" & set "KC_N=255" & set "PS_B=Gray" & set "PS_K=White" & set "lc1=255" & set "lc2=252" & set "lc3=249" & set "lc4=246" & set "lc5=243"
-if /i "!ui_theme!"=="grape" set "T_B1=141" & set "T_B2=135" & set "T_T1=54" & set "T_T2=91" & set "KC_N=183" & set "PS_B=DarkMagenta" & set "PS_K=Magenta" & set "lc1=219" & set "lc2=183" & set "lc3=147" & set "lc4=141" & set "lc5=135"
+if /i "!ui_theme!"=="ocean" set "T_COL=1F" & set "T_B1=44" & set "T_B2=39" & set "T_T1=30" & set "T_T2=25" & set "KC_N=117" & set "PS_B=DarkCyan" & set "PS_K=Cyan" & set "lc1=51" & set "lc2=45" & set "lc3=39" & set "lc4=33" & set "lc5=27"
+if /i "!ui_theme!"=="matrix" set "T_COL=0A" & set "T_B1=40" & set "T_B2=34" & set "T_T1=22" & set "T_T2=28" & set "KC_N=120" & set "PS_B=DarkGreen" & set "PS_K=Green" & set "lc1=120" & set "lc2=84" & set "lc3=46" & set "lc4=40" & set "lc5=34"
+if /i "!ui_theme!"=="sunset" set "T_COL=4E" & set "T_B1=208" & set "T_B2=205" & set "T_T1=166" & set "T_T2=161" & set "KC_N=216" & set "PS_B=DarkYellow" & set "PS_K=Yellow" & set "lc1=226" & set "lc2=220" & set "lc3=214" & set "lc4=208" & set "lc5=202"
+if /i "!ui_theme!"=="mono" set "T_COL=0F" & set "T_B1=250" & set "T_B2=245" & set "T_T1=238" & set "T_T2=240" & set "KC_N=255" & set "PS_B=Gray" & set "PS_K=White" & set "lc1=255" & set "lc2=252" & set "lc3=249" & set "lc4=246" & set "lc5=243"
+if /i "!ui_theme!"=="grape" set "T_COL=5F" & set "T_B1=141" & set "T_B2=135" & set "T_T1=54" & set "T_T2=91" & set "KC_N=183" & set "PS_B=DarkMagenta" & set "PS_K=Magenta" & set "lc1=219" & set "lc2=183" & set "lc3=147" & set "lc4=141" & set "lc5=135"
+:: The window background and the normal text colour follow the theme too
+color !T_COL!
 for /l %%r in (1,1,5) do call :build_logo %%r
 set "logo2=!logo2!%ESC%[72G%ESC%[38;5;183mdiscord%ESC%[0m"
 set "logo3=!logo3!%ESC%[72G%ESC%[38;5;!KC_N!mblackholeking852%ESC%[0m"
