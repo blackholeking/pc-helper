@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PC HELPER</title>
+<meta name="description" content="PC HELPER is a free Windows tool in one .bat file: live PC status, one-key cleanup, network fixes, an uninstall helper, 100 tips and self update.">
+<meta name="claude:search" content="Download page for PC HELPER, a free Windows batch tool that cleans up, checks and tunes a laptop or desktop from one colourful command window. Visitors see the main menu, the features, screenshots, the version history and a link for the built-in Self Update. Dark terminal look with a cyan and blue pixel logo, like a software landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0c10;--bg2:#11151c;--line:#1d6f86;--ink:#e9f3f7;--dim:#8a99a3;--cy:#00d7ff;--bl:#0a6cff;--sky:#7fd3ff;--red:#ff3b30;--yel:#ffd75f;--lil:#c9a6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cy)}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,44px);font-weight:700;margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+.lead{color:var(--dim);font-size:17px}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(10,12,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1a2630}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .brand{font:700 17px "JetBrains Mono",monospace;color:var(--sky);text-decoration:none;margin-right:auto}
+nav .brand span{color:var(--dim);font-weight:400}
+nav .links{display:flex;gap:18px;overflow-x:auto}
+nav .links a{color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap;padding:10px 0}
+nav .links a:hover{color:var(--cy)}
+
+.hero{background:radial-gradient(1200px 500px at 70% 0%,#0f2a3a 0%,var(--bg) 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+#logo{width:100%;max-width:460px;height:auto;margin-bottom:22px}
+.hero h1{font-size:clamp(32px,4.4vw,52px);margin-bottom:16px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font:700 16px "Space Grotesk",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.go{background:linear-gradient(180deg,var(--cy),var(--bl));color:#001018}
+.btn.go:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #2b3c48}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.small{font-size:14px;color:var(--dim)}
+
+/* terminal picture */
+.term{background:#0b0b0b;border:1px solid #2a2f36;border-radius:12px;box-shadow:0 30px 80px -20px #00b7ff40,0 0 0 1px #000;overflow:hidden}
+.term .bar{display:flex;align-items:center;gap:8px;background:#1b1f24;padding:9px 12px;font:13px "Space Grotesk",sans-serif;color:#aeb8c0}
+.term .bar i{width:12px;height:12px;border-radius:50%;background:#3a4048;display:inline-block}
+.term .bar b{font-weight:500;margin-left:8px}
+.screen{font:clamp(9px,1.15vw,13.5px)/1.55 "JetBrains Mono",monospace;padding:12px 14px 16px;color:#e8e8e8;white-space:pre;overflow-x:auto}
+.c{color:var(--cy)}.s{color:var(--sky)}.d{color:#8d8d8d}.y{color:var(--yel)}.b{color:#2b8cff}.r{color:#ff3b30}.l{color:var(--lil)}.g{color:#66e08a}
+.hl{background:#0a5fa8;color:#fff}.tp{background:#0f7f86;color:#fff}
+
+/* features */
+.feat{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:2px;background:#1a2630;border:1px solid #1a2630;border-radius:14px;overflow:hidden;margin-top:28px}
+.grid div{background:var(--bg2);padding:22px 22px 18px}
+.grid .k{font:700 15px "JetBrains Mono",monospace;color:var(--sky);display:block;margin-bottom:10px}
+.grid .k.red{color:var(--red)}
+.grid p{color:var(--dim);margin:0;font-size:15.5px}
+.nums{display:flex;flex-wrap:wrap;gap:clamp(20px,5vw,64px);margin-top:34px}
+.nums div{font-size:15px;color:var(--dim)}
+.nums b{display:block;font:700 clamp(34px,5vw,52px)/1 "JetBrains Mono",monospace;color:var(--cy);margin-bottom:6px}
+
+/* gallery */
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:24px}
+.shots figure{flex:0 0 min(86%,760px);scroll-snap-align:start;margin:0;background:#0b0b0b;border:1px solid #23303a;border-radius:12px;overflow:hidden}
+.shots figcaption{padding:10px 14px;font-size:15px;color:var(--dim);border-top:1px solid #1b242c}
+.shots figcaption b{color:var(--ink);font-weight:500}
+.gnav{display:flex;gap:10px;margin-top:8px}
+.gnav button{width:48px;height:48px;border-radius:10px;border:1px solid #2b3c48;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.gnav button:hover{border-color:var(--cy);color:var(--cy)}
+
+/* install + update */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.steps{list-style:none;padding:0;margin:18px 0 0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #1a2630}
+ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:8px;background:#0e2a38;color:var(--cy);font:700 16px "JetBrains Mono",monospace;display:grid;place-items:center}
+ol.steps b{color:var(--ink)}
+ol.steps span{color:var(--dim)}
+.urlbox{display:flex;gap:8px;margin:16px 0 10px;flex-wrap:wrap}
+.urlbox code{flex:1 1 260px;background:#06080b;border:1px solid #23404e;border-radius:10px;padding:12px 14px;font:14px "JetBrains Mono",monospace;color:var(--sky)}
+.urlbox button{min-height:48px;padding:0 18px;border-radius:10px;border:0;background:var(--cy);color:#001018;font:700 15px "Space Grotesk",sans-serif;cursor:pointer}
+.panel{background:var(--bg2);border:1px solid #1a2630;border-radius:14px;padding:22px}
+
+/* changelog */
+.log{background:var(--bg2)}
+.tl{list-style:none;margin:24px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid #1d2a33}
+.tl .v{font:700 17px "JetBrains Mono",monospace;color:var(--sky)}
+.tl li:first-child .v{color:#66e08a}
+.tl p{margin:0;color:var(--dim)}
+.tl li:first-child p{color:var(--ink)}
+details{margin-top:18px}
+summary{cursor:pointer;color:var(--cy);min-height:44px;display:flex;align-items:center}
+.old{columns:2 300px;gap:32px;font-size:15px;color:var(--dim);margin-top:8px}
+.old div{break-inside:avoid;padding:4px 0}
+.old b{font-family:"JetBrains Mono",monospace;color:var(--sky);font-weight:400;margin-right:8px}
+
+footer{border-top:1px solid #1a2630}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+footer .cred{font-family:"JetBrains Mono",monospace;font-size:15px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">PC HELPER <span id="navver">v1.40</span></a>
+  <div class="links">
+    <a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#install">Install</a><a href="#update">Self Update</a><a href="#changes">What's new</a>
+  </div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <svg id="logo" viewBox="0 0 0 0" role="img" aria-label="PC HELPER"></svg>
+    <h1>Your Windows PC, cleaned and checked from one window.</h1>
+    <p class="lead">PC HELPER is a free tool for Windows laptops and desktops. Double-click it and you get a live status of your disk, memory, battery and startup apps, plus one-key cleanup, network fixes, an uninstall helper and 100 tips.</p>
+    <div class="btns">
+      <a class="btn go" id="dl" href="https://raw.githubusercontent.com/blackholeking/pc-helper/main/PC-HELPER.bat">Download <span class="mono" id="dlver">v1.40</span></a>
+      <a class="btn ghost" href="#screens">See it in action</a>
+    </div>
+    <p class="small">One .bat file, about 125 KB. Right-click Download and pick Save link as. Windows 10 and 11. No install, nothing hidden: open it in Notepad to read every line.</p>
+  </div>
+
+  <div class="term" aria-label="PC HELPER main menu">
+    <div class="bar"><i></i><i></i><i></i><b>PC HELPER - newest</b></div>
+<div class="screen"><span class="s"><b>PC HELPER</b></span> <span class="d">version <span id="tver">1.39</span></span> <span class="s" id="tdate">Saturday, 12 December 2026</span> <span class="s" id="tclock">11:58:07 PM</span>
+<span class="c">┌</span><span class="tp"> TIP 2 OF 100 </span><span class="c">──────────────────────────────────────────────┐</span>
+<span class="c">│</span> zip some folders it can shorten the storage just dont      <span class="c">│</span>
+<span class="c">│</span> build a bunch as it can bomb the laptop!                   <span class="c">│</span>
+<span class="c">├─</span><span class="c"> YOUR LAPTOP STATUS </span><span class="c">───────────────────────────────────────┤</span>
+<span class="c">│</span> <span class="d">Disk C:</span> 16.8 GB free of 237.4   <span class="d">Recycle Bin:</span> 0 KB (0 items)<span class="c">│</span>
+<span class="c">│</span> <span class="d">Temp files:</span> 297 MB             <span class="d">Memory:</span> 14.1 of 15.7 GB     <span class="c">│</span>
+<span class="c">│</span> <span class="d">Battery:</span> 87% charged            <span class="d">Startup apps:</span> 18           <span class="c">│</span>
+<span class="c">├─</span><span class="hl"> WHAT DO YOU WANT TO DO? </span><span class="c">─</span> <span class="s">CLEAN AND SPEED UP</span> <span class="c">─────────────┤</span>
+<span class="c">│</span> <span class="s">[1]</span>  Recycle Bin      <span class="d">free up some storage</span>                 <span class="c">│</span>
+<span class="c">│</span> <span class="s">[2]</span>  Task Manager     <span class="d">see whats slowing the laptop</span>         <span class="c">│</span>
+<span class="c">│</span> <span class="s">[3]</span>  Quick Tools      <span class="d">cleanup, update checker, network</span>     <span class="c">│</span>
+<span class="c">├─</span><span class="s"> INFO AND HELP </span><span class="c">────────────────────────────────────────────┤</span>
+<span class="c">│</span> <span class="s">[4]</span>  Update List      <span class="d">see everything thats new</span>             <span class="c">│</span>
+<span class="c">│</span> <span class="s">[5]</span>  Computer Info    <span class="d">show all your laptop data</span>            <span class="c">│</span>
+<span class="c">│</span> <span class="s">[6]</span>  Assistant        <span class="d">100 answers and the UIH helper</span>       <span class="c">│</span>
+<span class="c">├─</span><span class="s"> SYSTEM </span><span class="c">───────────────────────────────────────────────────┤</span>
+<span class="c">│</span> <span class="s">[7]</span>  Settings         <span class="d">setup, log, optimize, self update</span>    <span class="c">│</span>
+<span class="c">│</span> <span class="b">[9]  Exit             close the software</span>                   <span class="c">│</span>
+<span class="c">│</span> <span class="r">[0]  Power Options    empty the bin, then shut down</span>        <span class="c">│</span>
+<span class="c">└────────────────────────────────────────────────────────────┘</span>
+<span class="y">Do you want to change your system??? Press Y</span>  Choose <span class="s">1</span>-<span class="s">7</span>, <span class="b">9</span> or <span class="r">0</span>:</div>
+  </div>
+</div></header>
+
+<section class="band feat" id="features"><div class="wrap">
+  <h2>Everything a normal PC needs, one key away</h2>
+  <p class="lead">The main menu is split into three groups. Every option has its own screen, and any key takes you back.</p>
+  <div class="grid" id="fgrid"></div>
+  <div class="nums">
+    <div><b>100</b>tips, one on every start</div>
+    <div><b>100</b>answers in the Assistant</div>
+    <div><b>40</b>releases since 1.0</div>
+    <div><b>1</b>file, no install</div>
+  </div>
+</div></section>
+
+<section class="band" id="screens"><div class="wrap">
+  <h2>What it looks like</h2>
+  <p class="lead">Real screens from PC HELPER on a Windows laptop.</p>
+  <div class="shots" id="shots"></div>
+  <div class="gnav"><button id="prev" aria-label="Previous screenshot">←</button><button id="next" aria-label="Next screenshot">→</button></div>
+</div></section>
+
+<section class="band feat" id="install"><div class="wrap two">
+  <div>
+    <h2>Install in under a minute</h2>
+    <ol class="steps">
+      <li><div><b>Download the .bat file.</b> <span>Save it somewhere you keep it, like Documents or the Desktop.</span></div></li>
+      <li><div><b>Double-click it.</b> <span>If Windows shows "Windows protected your PC", click More info, then Run anyway. That screen shows for any new file that is not signed.</span></div></li>
+      <li><div><b>Answer the first question.</b> <span>Tell it if this is a laptop or a desktop. It remembers, so you only do this once.</span></div></li>
+      <li><div><b>Pick a number.</b> <span>Keys 1 to 7, 9 to exit and 0 for Power Options.</span></div></li>
+    </ol>
+  </div>
+  <div class="panel" id="update">
+    <h2>Self Update</h2>
+    <p>PC HELPER updates itself. From version 1.40 it already knows where to look, so you just press Check Now.</p>
+    <ol class="steps">
+      <li><div><b>Open Settings, key 7, then Self Update.</b> <span>Nothing to set up, it already knows where to look.</span></div></li>
+      <li><div><b>Press 1, Check Now.</b> <span>It downloads the file, checks it really is PC HELPER and newer, then asks Y or N.</span></div></li>
+      <li><div><b>Press Y.</b> <span>It keeps your old file as a .bak copy and opens the new version by itself.</span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band log" id="changes"><div class="wrap">
+  <h2>What's new</h2>
+  <ul class="tl" id="tl"></ul>
+  <details><summary>Every older version, 1.0 to 1.35</summary><div class="old" id="old"></div></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div class="cred"><span class="l">idea</span> <span class="s">Suliman</span></div>
+  <a class="btn go" href="https://raw.githubusercontent.com/blackholeking/pc-helper/main/PC-HELPER.bat">Download PC HELPER</a> <a class="btn ghost" href="https://github.com/blackholeking/pc-helper">GitHub</a>
+</div></footer>
+
+<script>
+{
+const VER='1.40';
+
+// pixel logo, 5 rows high like the one in the app
+const G={P:['111','101','111','100','100'],C:['111','100','100','100','111'],H:['101','101','111','101','101'],E:['111','100','111','100','111'],L:['100','100','100','100','111'],R:['111','101','110','101','101'],' ':['0','0','0','0','0']};
+const rows=['#00e1ff','#00c3ff','#00a0ff','#0a7dff','#0a5cff'];
+const word='PC HELPER';let x=0,rects='';
+for(const ch of word){const g=G[ch];g.forEach((r,y)=>[...r].forEach((b,i)=>{if(b==='1')rects+=`<rect x="${(x+i)*10}" y="${y*10}" width="10" height="10" fill="${rows[y]}"/>`}));x+=g[0].length+1}
+const logo=document.getElementById('logo');logo.setAttribute('viewBox',`0 0 ${(x-1)*10} 50`);logo.innerHTML=rects;
+
+// features
+const F=[
+ ['[1] Recycle Bin','Shows what is in the bin and empties it, so you get that storage back.'],
+ ['[2] Task Manager','Opens Task Manager as administrator to see what is slowing the PC.'],
+ ['[3] Quick Tools','Disk cleanup, Windows Update, Device Manager, the Update Checker for waiting Windows and driver updates, and the Network Toolkit.'],
+ ['Network Toolkit','IP info, a speed test, ping, flush DNS, renew IP and restart adapters, all inside Quick Tools.'],
+ ['[5] Computer Info','All your PC data on one screen: CPU, memory, disk, Windows version and more.'],
+ ['[6] Assistant + UIH','100 answers to common PC questions, 10 per page, and UIH, the uninstall helper that finds programs you do not use.'],
+ ['[7] Settings','Remembers laptop or desktop, keeps a log, Optimize for a one press clean up of junk files, and Self Update.'],
+ ['Live status','Every start checks disk space, temp files, memory, the recycle bin, startup apps and, on a laptop, the battery.'],
+ ['[0] Power Options','Empties the bin first, then shuts down, restarts or sleeps, always with a Y or N question.','red'],
+];
+document.getElementById('fgrid').innerHTML=F.map(f=>`<div><span class="k ${f[2]||''}">${f[0]}</span><p>${f[1]}</p></div>`).join('');
+
+// screenshots
+const S=[['3-quick-tools.png','Quick Tools','cleanup, updates and network'],['4-network-toolkit.png','Network Toolkit','IP info, ping and fixes'],['5-speed-test.png','Speed test','download speed in one key'],['6-uih-uninstall-helper.png','UIH','the uninstall helper'],['7-update-checker.png','Update Checker','waiting Windows and driver updates'],['2-settings.png','Settings','optimize and self update'],['power.png','Power Options','shut down, restart or sleep']];
+const sh=document.getElementById('shots');
+sh.innerHTML=S.map(s=>`<figure><img src="shots/${s[0]}" alt="${s[1]} screen" loading="lazy"><figcaption><b>${s[1]}</b> · ${s[2]}</figcaption></figure>`).join('');
+const step=d=>{const w=sh.firstElementChild.getBoundingClientRect().width+16;sh.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+sh.tabIndex=0;sh.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+// changelog
+const N=[
+ ['1.40','PC HELPER has a website, and Self Update already knows the link to the newest version: just press Check Now.'],
+ ['1.39','Fixed the main screen being cut off at the top: it now fits a normal window, and the top bar and window title say PC HELPER.'],
+ ['1.38','Logo is now PC HELPER. Settings got Optimize and Self Update. Quick Tools got the Update Checker and the Network Toolkit. The Assistant got UIH, the uninstall helper.'],
+ ['1.37','Brand new look: boxes drawn with lines, the pixel logo, the menu in sections, the status in two columns, ON and OFF badges and a clock bar.'],
+ ['1.36','New key 7, Settings: remembers desktop or laptop, a log of what it does, redo setup. Exit is now key 9.'],
+];
+document.getElementById('tl').innerHTML=N.map(n=>`<li><span class="v">${n[0]}</span><p>${n[1]}</p></li>`).join('');
+const O=[['1.0','the original script that shows one random tip'],['1.1','the menu with recycle bin, task manager and exit'],['1.2','loading bars before opening software'],['1.3','the boot bar with random text and the Suliman credit'],['1.4','a real Windows progress bar'],['1.5','real laptop checks during boot, results on the menu'],['1.6','a yellow message for mother'],['1.7','task manager opens as administrator'],['1.8','30 new tips, 33 in total'],['1.9','flashing red message for invalid keys'],['1.10','a beep with the flashing message'],['1.11','one beep for each invalid key'],['1.12','the version label at the top'],['1.13','the update list'],['1.14','colours and descriptions on every choice'],['1.15','renewed update list'],['1.16','live clock and date'],['1.17','the clock flashes at 12:00 AM'],['1.18','Computer Info'],['1.19','the Assistant with 12 questions'],['1.20','exit in the Assistant is number 13'],['1.21','coloured title bands and new spacing'],['1.22','Quick Tools'],['1.23','the desktop or laptop survey'],['1.24','removed the message for mother'],['1.25','the change your system question'],['1.26','credits: Suliman is the idea'],['1.27','an Arabic or English question'],['1.28','startup apps check, battery check, Device Manager'],['1.29','ribbon headers, brighter colours, styled progress window'],['1.30','100 tips and 100 Assistant questions'],['1.31','key 0 empties the bin and restarts'],['1.32','keys 1 to 7 in order'],['1.33','Quick Tools is key 3'],['1.34','cmd or administrator cmd question'],['1.35','key 0 is Power Options']];
+document.getElementById('old').innerHTML=O.map(o=>`<div><b>${o[0]}</b>${o[1]}</div>`).join('');
+
+// version labels + link
+for(const id of ['navver','dlver'])document.getElementById(id).textContent='v'+VER;
+document.getElementById('tver').textContent=VER;
+
+// live clock in the terminal
+const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const tick=()=>{const n=new Date();let h=n.getHours(),ap=h<12?'AM':'PM';h=h%12||12;const p=v=>String(v).padStart(2,'0');
+document.getElementById('tclock').textContent=`${p(h)}:${p(n.getMinutes())}:${p(n.getSeconds())} ${ap}`;
+document.getElementById('tdate').textContent=`${D[n.getDay()]}, ${n.getDate()} ${M[n.getMonth()]} ${n.getFullYear()}`.padEnd(27,' ')};
+tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
