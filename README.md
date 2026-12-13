@@ -24,7 +24,7 @@ If Windows shows "Windows protected your PC", click More info, then Run anyway.
 
 ## Self Update
 
-From version 1.40, Settings > Self Update already points here. Press Check Now and it downloads the newest file, checks it is PC HELPER and newer, then asks Y or N. On 1.38 or 1.39, press 2 (Set Address) and paste:
+From version 1.40, Settings > Self Update already points here, no address to set. Press Check Now and it downloads the newest file, checks it is PC HELPER and newer, then asks Y or N. On 1.38 or 1.39, press 2 (Set Address) and paste:
 
 ```
 https://raw.githubusercontent.com/blackholeking/pc-helper/main/PC-HELPER.bat

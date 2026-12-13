@@ -175,7 +175,6 @@ if exist "%SETTINGS_FILE%" (
         if /i "%%A"=="device" set "saved_device=%%B"
         if /i "%%A"=="remember" set "remember=%%B"
         if /i "%%A"=="logging" set "logging=%%B"
-        if /i "%%A"=="update_url" set "update_url=%%B"
     )
 )
 call :log "PC Tips !app_version! opened"
@@ -459,8 +458,7 @@ goto settings_menu
 :: ---------- Settings 7: Self Update. It downloads the newest file from the update address,
 :: checks it really is PC Tips and newer, keeps a .bak copy, then swaps itself and restarts ----------
 :s_update
-set "u_show=not set yet, press 2 to add one"
-if defined update_url set "u_show=!update_url:~0,62!"
+set "u_show=github.com/blackholeking/pc-helper"
 cls
 echo.
 echo.
@@ -468,52 +466,29 @@ call :theme 44 30
 call :box_top "SELF UPDATE"
 call :box_blank
 echo   !BL!  %ESC%[38;5;221mthis is version !app_version!%ESC%[0m!BR!
-echo   !BL!  %ESC%[38;5;246maddress: %ESC%[38;5;231m!u_show!%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;246mupdates from: %ESC%[38;5;231m!u_show!%ESC%[0m!BR!
 call :box_sec "OPTIONS"
 call :opt 1 120 "Check Now" "look for a newer PC Tips and install it"
-call :opt 2 117 "Set Address" "the link PC Tips downloads updates from"
 call :opt 0 203 "Back" "go to settings"
 call :box_sec "HOW IT WORKS"
 echo   !BL!  %ESC%[38;5;246mit downloads the file, checks it is PC Tips and newer, asks you first,%ESC%[0m!BR!
 echo   !BL!  %ESC%[38;5;246mkeeps the old one as a .bak copy, then restarts on the new version%ESC%[0m!BR!
 call :box_bot
 echo.
-echo   Press 1, 2 or 0:
+echo   Press 1 or 0:
 
 :ask_update
-choice /c 120abcdefghijklmnopqrstuvwxyz3456789 /n >nul
-if errorlevel 4 goto invalid_update
-if errorlevel 3 goto settings_menu
-if errorlevel 2 goto u_set
+choice /c 10abcdefghijklmnopqrstuvwxyz23456789 /n >nul
+if errorlevel 3 goto invalid_update
+if errorlevel 2 goto settings_menu
 goto u_check
 
 :invalid_update
-set "flash_msg=invalid key, please press 1, 2 or 0"
+set "flash_msg=invalid key, please press 1 or 0"
 set "flash_return=ask_update"
 goto flash_start
 
-:u_set
-echo.
-set "new_url="
-set /p "new_url=  Paste the link to the newest .bat file (empty = cancel): "
-if not defined new_url goto s_update
-if /i not "!new_url:~0,4!"=="http" (
-    echo   %ESC%[38;5;203mthat is not a link, it has to start with http%ESC%[0m
-    call :wait 200
-    goto s_update
-)
-set "update_url=!new_url!"
-call :save_settings
-call :log "self update: address set"
-goto s_update
-
 :u_check
-if not defined update_url (
-    echo.
-    echo   %ESC%[38;5;203mset the address first, press 2%ESC%[0m
-    call :wait 200
-    goto s_update
-)
 set "UPDATE_FILE=%TEMP%\pc_tips_update.bat"
 set "UPDATE_RESULT=%TEMP%\pc_tips_update_result.txt"
 del /q "%UPDATE_FILE%" "%UPDATE_RESULT%" 2>nul
@@ -648,7 +623,6 @@ goto flash_start
     echo device=!device!
     echo remember=!remember!
     echo logging=!logging!
-    echo update_url=!update_url!
 ) 2>nul
 exit /b
 
