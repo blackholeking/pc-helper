@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.45"
+set "app_version=1.46"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -162,7 +162,6 @@ set "lg4=#...#....#.#.#...#...#...#...#.#"
 set "lg5=#...###..#.#.###.###.#...###.#.#"
 set "lc1=51" & set "lc2=45" & set "lc3=39" & set "lc4=33" & set "lc5=27"
 for /l %%r in (1,1,5) do call :build_logo %%r
-set "logo3=!logo3!%ESC%[72G%ESC%[38;5;183midea  %ESC%[38;5;117mSuliman%ESC%[0m"
 call :theme 44 30
 
 :: Load the saved settings. remember=1 skips the survey, logging=1 writes the log
@@ -808,7 +807,7 @@ call :box_sec "EVERY VERSION"
 echo   !BL!  %ESC%[38;5;117m1.0 %ESC%[0m  the original script that shows one random tip!BR!
 echo   !BL!  %ESC%[38;5;117m1.1 %ESC%[0m  added the menu with the recycle bin, task manager and exit options!BR!
 echo   !BL!  %ESC%[38;5;117m1.2 %ESC%[0m  added 2 second loading bars before opening software!BR!
-echo   !BL!  %ESC%[38;5;117m1.3 %ESC%[0m  added the 5 second boot bar with random text and the suliman credit!BR!
+echo   !BL!  %ESC%[38;5;117m1.3 %ESC%[0m  added the 5 second boot bar with random text!BR!
 echo   !BL!  %ESC%[38;5;117m1.4 %ESC%[0m  switched to a real windows progress bar!BR!
 echo   !BL!  %ESC%[38;5;117m1.5 %ESC%[0m  added real laptop checks during boot with the results on the menu!BR!
 echo   !BL!  %ESC%[38;5;117m1.6 %ESC%[0m  added the yellow message for mother!BR!
@@ -831,7 +830,7 @@ echo   !BL!  %ESC%[38;5;117m1.22%ESC%[0m  added option 7 quick tools, fixed the 
 echo   !BL!  %ESC%[38;5;117m1.23%ESC%[0m  added the desktop or laptop survey, desktop words and tips!BR!
 echo   !BL!  %ESC%[38;5;117m1.24%ESC%[0m  removed the message for mother!BR!
 echo   !BL!  %ESC%[38;5;117m1.25%ESC%[0m  added the change your system question at the bottom, press Y!BR!
-echo   !BL!  %ESC%[38;5;117m1.26%ESC%[0m  new credits: Suliman is the idea!BR!
+echo   !BL!  %ESC%[38;5;117m1.26%ESC%[0m  updated the credits!BR!
 echo   !BL!  %ESC%[38;5;117m1.27%ESC%[0m  added the Arabic or English question before the desktop or laptop one!BR!
 echo   !BL!  %ESC%[38;5;117m1.28%ESC%[0m  upgrades for laptop and desktop: removed the language question for!BR!
 echo   !BL!        now, startup apps check, laptop battery check, device manager in quick!BR!
@@ -869,7 +868,8 @@ echo   !BL!  %ESC%[38;5;117m1.43%ESC%[0m  key 8 command center: a live dashboard
 echo   !BL!        top apps) that tells you which apps you can end and ends them, plus!BR!
 echo   !BL!        auto-pilot: a weekly clean up and health check by itself!BR!
 echo   !BL!  %ESC%[38;5;117m1.44%ESC%[0m  exit now closes the window instead of leaving the plain cmd!BR!
-echo   !BL!  %ESC%[38;5;120m1.45%ESC%[0m  %ESC%[38;5;120mfixed the tip box showing ~0,78 and no tip number - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;117m1.45%ESC%[0m  fixed the tip box showing ~0,78 and no tip number!BR!
+echo   !BL!  %ESC%[38;5;120m1.46%ESC%[0m  %ESC%[38;5;120mremoved the idea credit next to the logo - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
