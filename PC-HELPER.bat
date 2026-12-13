@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.46"
+set "app_version=1.47"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -162,6 +162,7 @@ set "lg4=#...#....#.#.#...#...#...#...#.#"
 set "lg5=#...###..#.#.###.###.#...###.#.#"
 set "lc1=51" & set "lc2=45" & set "lc3=39" & set "lc4=33" & set "lc5=27"
 for /l %%r in (1,1,5) do call :build_logo %%r
+set "logo3=!logo3!%ESC%[72G%ESC%[38;5;183mdiscord  %ESC%[38;5;117mblackholeking852%ESC%[0m"
 call :theme 44 30
 
 :: Load the saved settings. remember=1 skips the survey, logging=1 writes the log
@@ -869,7 +870,8 @@ echo   !BL!        top apps) that tells you which apps you can end and ends them
 echo   !BL!        auto-pilot: a weekly clean up and health check by itself!BR!
 echo   !BL!  %ESC%[38;5;117m1.44%ESC%[0m  exit now closes the window instead of leaving the plain cmd!BR!
 echo   !BL!  %ESC%[38;5;117m1.45%ESC%[0m  fixed the tip box showing ~0,78 and no tip number!BR!
-echo   !BL!  %ESC%[38;5;120m1.46%ESC%[0m  %ESC%[38;5;120mcleaned up the logo area - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;117m1.46%ESC%[0m  cleaned up the logo area!BR!
+echo   !BL!  %ESC%[38;5;120m1.47%ESC%[0m  %ESC%[38;5;120mdiscord next to the logo: blackholeking852 - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:

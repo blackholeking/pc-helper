@@ -33,3 +33,4 @@ https://raw.githubusercontent.com/blackholeking/pc-helper/main/PC-HELPER.bat
 
 To publish a new version, replace `PC-HELPER.bat` here with the new file (with a higher `app_version`) and update `version.txt`.
 
+Discord: blackholeking852
