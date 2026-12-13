@@ -169,7 +169,7 @@ call :theme 44 30
 set "remember=1"
 set "logging=1"
 set "saved_device="
-set "update_url=https://kaleidoscopic-rugelach-1598a6.netlify.app/PC-HELPER.bat"
+set "update_url=https://pc-helper-optimize.netlify.app/PC-HELPER.bat"
 if exist "%SETTINGS_FILE%" (
     for /f "usebackq tokens=1,* delims==" %%A in ("%SETTINGS_FILE%") do (
         if /i "%%A"=="device" set "saved_device=%%B"
