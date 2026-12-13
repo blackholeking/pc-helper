@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.49"
+set "app_version=1.50"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -107,11 +107,11 @@ set "tip98=open the Microsoft Store to update your apps once a month"
 set "tip99=clear your recycle bin after you are sure you do not need the files"
 set "tip100=turn on focus assist during work so notifications do not interrupt you"
 set "exit_msg=you can always come back to read the tips i made for you or open the software!"
-set "invalid_msg=invalid key! please press 1, 2, 3, 4, 5, 6, 7, 9, 0 or Y"
+set "invalid_msg=invalid key! please press 1 to 9, 0 or Y"
 set "invalid_confirm_msg=invalid key! please press Y or N"
 set "invalid_list_msg=invalid key! press 4 to close the list"
 set "invalid_power_msg=invalid key! please press 1, 2, 3 or 0"
-set "invalid_settings_msg=invalid key! please press 1 to 7 or 0"
+set "invalid_settings_msg=invalid key! please press 1 to 8 or 0"
 set "BAT_PATH=%~f0"
 set "RESULTS_FILE=%TEMP%\pc_tips_results.txt"
 :: Settings and log files are kept in the same folder as this file
@@ -166,6 +166,41 @@ set "logo2=!logo2!%ESC%[72G%ESC%[38;5;183mdiscord%ESC%[0m"
 set "logo3=!logo3!%ESC%[72G%ESC%[38;5;117mblackholeking852%ESC%[0m"
 call :theme 44 30
 
+:: ---------- Install (1.50): PC Helper lives in its own app folder like other programs, with all its files ----------
+:: It is per user (no admin needed), so self update can always replace it
+set "INSTALL_DIR=%LOCALAPPDATA%\Programs\PC Helper"
+set "INSTALLED=%LOCALAPPDATA%\Programs\PC Helper\PC Helper.bat"
+if /i "!BAT_PATH!"=="!INSTALLED!" goto installed_ok
+cls
+echo.
+echo.
+call :theme 44 30
+call :box_top "INSTALLING PC HELPER"
+call :box_blank
+echo   !BL!  %ESC%[38;5;221msetting up PC Helper on this computer, one moment...%ESC%[0m!BR!
+call :box_blank
+call :box_bot
+set "INSTALL_RESULT=%TEMP%\pc_tips_install.txt"
+del /q "!INSTALL_RESULT!" 2>nul
+call :run_ps INSTALL
+set "i_state="
+if exist "!INSTALL_RESULT!" set /p i_state=<"!INSTALL_RESULT!"
+if /i not "!i_state!"=="ok" goto installed_ok
+cls
+echo.
+echo.
+call :theme 120 28
+call :box_top "INSTALLED"
+call :box_blank
+echo   !BL!  %ESC%[38;5;120mPC Helper is installed, and its rocket icon is on your desktop.%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;246mfrom now on open it from the desktop icon. you can delete the file you downloaded.%ESC%[0m!BR!
+call :box_blank
+call :box_bot
+timeout /t 4 /nobreak >nul
+start "" cmd /c ""!INSTALLED!""
+exit
+
+:installed_ok
 :: Load the saved settings. remember=1 skips the survey, logging=1 writes the log
 set "remember=1"
 set "logging=1"
@@ -818,6 +853,8 @@ call :wait 150
 goto tools_menu
 
 :: What's new notes: Self Update shows the ones newer than the version you have. Add new ones at the top
+::NEWS~1.50~PC Helper now installs itself like a real program, into its own folder, and keeps all its files there. The rocket icon goes on your desktop by itself.
+::NEWS~1.50~From now on open PC Helper from the desktop icon. You can delete the file you downloaded.
 ::NEWS~1.49~PC Helper can now put a shortcut on your desktop with its own rocket icon. It asks you once, and you can add or remove it any time in Settings, key 8.
 ::NEWS~1.48~Updates now tell you what's new! Before you install, you see a list like this one that explains every change in plain words.
 ::NEWS~1.47~Your Discord, blackholeking852, now shows next to the logo.
@@ -910,7 +947,9 @@ echo   !BL!  %ESC%[38;5;117m1.45%ESC%[0m  fixed the tip box showing ~0,78 and no
 echo   !BL!  %ESC%[38;5;117m1.46%ESC%[0m  cleaned up the logo area!BR!
 echo   !BL!  %ESC%[38;5;117m1.47%ESC%[0m  discord next to the logo: blackholeking852!BR!
 echo   !BL!  %ESC%[38;5;117m1.48%ESC%[0m  updates now show whats new before you install them!BR!
-echo   !BL!  %ESC%[38;5;120m1.49%ESC%[0m  %ESC%[38;5;120mdesktop shortcut with the rocket icon, settings key 8 - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;117m1.49%ESC%[0m  desktop shortcut with the rocket icon, settings key 8!BR!
+echo   !BL!  %ESC%[38;5;120m1.50%ESC%[0m  %ESC%[38;5;120minstalls itself into its own app folder and puts the icon on the%ESC%[0m!BR!
+echo   !BL!        %ESC%[38;5;120mdesktop by itself - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
@@ -2422,6 +2461,49 @@ try {
 Set-Content -LiteralPath $env:UPDATE_RESULT -Value $state -Encoding Ascii
 #END_SELF
 
+#INSTALL_CODE
+# Install: copies this file into its app folder, brings the settings, log and report along, and puts the shortcut on the desktop
+$state = 'fail'
+try {
+  $dest = $env:INSTALL_DIR; $target = $env:INSTALLED; $src = $env:BAT_PATH
+  if (-not (Test-Path -LiteralPath $dest)) { New-Item -ItemType Directory -Path $dest -Force | Out-Null }
+  $srcText = [IO.File]::ReadAllText($src)
+  $sv = [version][regex]::Match($srcText, 'set "app_version=([0-9.]+)"').Groups[1].Value
+  $copy = $true
+  if (Test-Path -LiteralPath $target) {
+    $iv = [regex]::Match([IO.File]::ReadAllText($target), 'set "app_version=([0-9.]+)"').Groups[1].Value
+    # never swap a newer installed version for an older download
+    if ($iv -and [version]$iv -gt $sv) { $copy = $false }
+  }
+  if ($copy) { Copy-Item -LiteralPath $src -Destination $target -Force -ErrorAction Stop }
+  $from = Split-Path -Parent $src
+  foreach ($n in @('pc_tips_settings.txt', 'pc_tips_log.txt', 'pc_tips_autopilot.txt')) {
+    $a = Join-Path $from $n; $b = Join-Path $dest $n
+    if ((Test-Path -LiteralPath $a) -and -not (Test-Path -LiteralPath $b)) { Copy-Item -LiteralPath $a -Destination $b -Force }
+  }
+  $sf = Join-Path $dest 'pc_tips_settings.txt'
+  $lines = @()
+  if (Test-Path -LiteralPath $sf) { $lines = @(Get-Content -LiteralPath $sf | Where-Object { $_ -notmatch '^shortcut_offered=' }) }
+  $lines += 'shortcut_offered=1'
+  Set-Content -LiteralPath $sf -Value $lines -Encoding Ascii
+  $env:SC_MODE = 'auto'; $env:SC_TARGET = $target
+  $i = $srcText.LastIndexOf('#SHORTCUT_CODE'); $j = $srcText.LastIndexOf('#END_SHORTCUT')
+  if ($i -ge 0 -and $j -gt $i) { Invoke-Expression $srcText.Substring($i, $j - $i) }
+  # Auto-Pilot: point its weekly task at the installed copy
+  if (Get-ScheduledTask -TaskName 'PC Helper Auto-Pilot' -ErrorAction SilentlyContinue) {
+    $q = $target.Replace("'", "''")
+    $cmd = "`$env:BAT_PATH='" + $q + "'; `$s = Get-Content -LiteralPath `$env:BAT_PATH -Raw; function Part(`$n) { `$i = `$s.LastIndexOf('#' + `$n + '_CODE'); `$j = `$s.LastIndexOf('#END_' + `$n); if (`$i -ge 0 -and `$j -gt `$i) { `$s.Substring(`$i, `$j - `$i) } }; Invoke-Expression ((Part 'PSUI') + [Environment]::NewLine + (Part 'AUTO'))"
+    $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
+    $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -EncodedCommand ' + $enc)
+    Set-ScheduledTask -TaskName 'PC Helper Auto-Pilot' -Action $act -ErrorAction SilentlyContinue | Out-Null
+  }
+  $env:LOG_FILE = Join-Path $dest 'pc_tips_log.txt'
+  Log ('installed version ' + $sv + ' into ' + $dest)
+  $state = 'ok'
+} catch { $state = 'fail' }
+Set-Content -LiteralPath $env:INSTALL_RESULT -Value $state -Encoding Ascii
+#END_INSTALL
+
 #SHORTCUT_CODE
 # Desktop shortcut: puts "PC Helper" on the desktop with the rocket icon. The icon is kept inside this file.
 $icoData = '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'
@@ -2434,8 +2516,9 @@ function Make-Shortcut {
     [IO.File]::WriteAllBytes($ico, [Convert]::FromBase64String($icoData))
     $sh = New-Object -ComObject WScript.Shell
     $s = $sh.CreateShortcut($lnk)
-    $s.TargetPath = $env:BAT_PATH
-    $s.WorkingDirectory = Split-Path -Parent $env:BAT_PATH
+    $t = $env:BAT_PATH; if ($env:SC_TARGET) { $t = $env:SC_TARGET }
+    $s.TargetPath = $t
+    $s.WorkingDirectory = Split-Path -Parent $t
     $s.IconLocation = $ico + ',0'
     $s.Description = 'PC Helper'
     $s.Save()
@@ -2449,6 +2532,7 @@ function Show-Done($ok) {
   else { Row 'windows did not let it make the shortcut.' 'Yellow' }
   BoxBot; Wait-Back
 }
+if ($env:SC_MODE -eq 'auto') { [void](Make-Shortcut); return }
 Theme 'DarkCyan' 'DarkCyan'
 if ($env:SC_MODE -eq 'offer') {
   if (Test-Path -LiteralPath $lnk) { return }
