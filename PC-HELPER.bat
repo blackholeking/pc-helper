@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.44"
+set "app_version=1.45"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -261,6 +261,12 @@ call :progress 5 "booting up software|adding some touches|connecting data" check
 goto notify_check
 
 :menu
+:: If the tips got lost (the window was started in a strange way), start PC Helper again cleanly
+if not defined tip1 if /i not "%~1"=="again" (
+    start "" cmd /c ""%~f0" again"
+    exit
+)
+if not defined total_tips set "total_tips=100"
 :: Generate a random number between 1 and the total number of tips
 set /a "random_index=(%random% %% total_tips) + 1"
 
@@ -862,7 +868,8 @@ echo   !BL!        it checks and offers fixes. F gives a full checkup with a hea
 echo   !BL!  %ESC%[38;5;117m1.43%ESC%[0m  key 8 command center: a live dashboard (cpu, memory, disk, network,!BR!
 echo   !BL!        top apps) that tells you which apps you can end and ends them, plus!BR!
 echo   !BL!        auto-pilot: a weekly clean up and health check by itself!BR!
-echo   !BL!  %ESC%[38;5;120m1.44%ESC%[0m  %ESC%[38;5;120mexit now closes the window instead of leaving the plain cmd - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;117m1.44%ESC%[0m  exit now closes the window instead of leaving the plain cmd!BR!
+echo   !BL!  %ESC%[38;5;120m1.45%ESC%[0m  %ESC%[38;5;120mfixed the tip box showing ~0,78 and no tip number - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
@@ -2054,6 +2061,7 @@ exit /b
 set "w_t=!%~1!"
 set "wrap1=!w_t!"
 set "wrap2="
+if not defined w_t exit /b
 if "!w_t:~78!"=="" exit /b
 set "w_cut="
 for /l %%i in (78,-1,20) do if not defined w_cut if "!w_t:~%%i,1!"==" " set "w_cut=%%i"
