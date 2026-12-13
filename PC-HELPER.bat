@@ -458,7 +458,6 @@ goto settings_menu
 :: ---------- Settings 7: Self Update. It downloads the newest file from the update address,
 :: checks it really is PC Tips and newer, keeps a .bak copy, then swaps itself and restarts ----------
 :s_update
-set "u_show=github.com/blackholeking/pc-helper"
 cls
 echo.
 echo.
@@ -466,7 +465,6 @@ call :theme 44 30
 call :box_top "SELF UPDATE"
 call :box_blank
 echo   !BL!  %ESC%[38;5;221mthis is version !app_version!%ESC%[0m!BR!
-echo   !BL!  %ESC%[38;5;246mupdates from: %ESC%[38;5;231m!u_show!%ESC%[0m!BR!
 call :box_sec "OPTIONS"
 call :opt 1 120 "Check Now" "look for a newer PC Tips and install it"
 call :opt 0 203 "Back" "go to settings"
