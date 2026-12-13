@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.40"
+set "app_version=1.41"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -257,6 +257,8 @@ del /q "%RESULTS_FILE%" 2>nul
 call :update_date
 
 call :progress 5 "booting up software|adding some touches|connecting data" checks
+:: Update notifier (1.41): looks for a newer version once at startup
+goto notify_check
 
 :menu
 :: Generate a random number between 1 and the total number of tips
@@ -454,6 +456,52 @@ goto flash_start
 :s_optimize
 call :run_ps OPT
 goto settings_menu
+
+:: ---------- Update notifier (1.41): checks the website for a newer version at startup.
+:: It pops up only once for each new version: it writes "notified about version X" in the log,
+:: and if that line is already there it stays quiet. Clearing the log lets it pop up again. ----------
+:notify_check
+set "UPDATE_FILE=%TEMP%\pc_tips_update.bat"
+set "UPDATE_RESULT=%TEMP%\pc_tips_update_result.txt"
+del /q "%UPDATE_FILE%" "%UPDATE_RESULT%" 2>nul
+call :run_ps SELF 2>nul
+set "n_state="
+set "u_ver="
+if exist "%UPDATE_RESULT%" (
+    for /f "usebackq tokens=1,2" %%a in ("%UPDATE_RESULT%") do (
+        set "n_state=%%a"
+        set "u_ver=%%b"
+    )
+)
+if not "!n_state!"=="newer" goto menu
+if exist "%LOG_FILE%" findstr /l /c:"update notifier: notified about version !u_ver!" "%LOG_FILE%" >nul 2>&1 && goto menu
+:: Written straight to the log, even when logging is off, so it only pops up once
+>>"%LOG_FILE%" echo [%date% %time:~0,8%] update notifier: notified about version !u_ver!
+cls
+echo.
+echo.
+echo.
+call :theme 214 166
+call :box_top "NEW UPDATE AVAILABLE"
+call :box_blank
+call :box_blank
+echo   !BL!  %ESC%[38;5;231;1mA new version of PC Helper is out%ESC%[0m!BR!
+call :box_blank
+echo   !BL!  %ESC%[38;5;120mnew version: !u_ver!%ESC%[0m      %ESC%[38;5;246myou have: !app_version!%ESC%[0m!BR!
+call :box_blank
+echo   !BL!  %ESC%[38;5;246mSelf Update opens next, so you can install it right away.%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;246mThis message shows only once. Later, update from Settings, Self Update.%ESC%[0m!BR!
+call :box_blank
+call :box_blank
+call :box_bot
+echo !BEL!
+echo   %ESC%[38;5;221mpress any key to open Self Update...%ESC%[0m
+pause >nul
+call :theme 44 30
+cls
+echo.
+echo.
+goto u_found
 
 :: ---------- Settings 7: Self Update. It downloads the newest file from the update address,
 :: checks it really is PC Tips and newer, keeps a .bak copy, then swaps itself and restarts ----------
@@ -798,8 +846,10 @@ echo   !BL!        speed test, ping, flush dns, renew ip, restart adapters). ass
 echo   !BL!        UIH, the uninstall helper!BR!
 echo   !BL!  %ESC%[38;5;117m1.39%ESC%[0m  fixed the main screen being cut off at the top: it now fits a normal!BR!
 echo   !BL!        window, and the top bar and window title say PC HELPER!BR!
-echo   !BL!  %ESC%[38;5;120m1.40%ESC%[0m  %ESC%[38;5;120mPC HELPER has a website, and self update already knows the link%ESC%[0m!BR!
-echo   !BL!        %ESC%[38;5;120mto the newest version, just press check now - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;117m1.40%ESC%[0m  PC HELPER has a website, and self update already knows the link!BR!
+echo   !BL!        to the newest version, just press check now!BR!
+echo   !BL!  %ESC%[38;5;120m1.41%ESC%[0m  %ESC%[38;5;120mupdate notifier: at startup it checks for a newer version and pops up%ESC%[0m!BR!
+echo   !BL!        %ESC%[38;5;120monce to open self update. clear the log to see it again - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
