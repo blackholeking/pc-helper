@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.43"
+set "app_version=1.44"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -597,7 +597,7 @@ call :log "self update: installing version !u_ver!"
     echo timeout /t 2 /nobreak ^>nul
     echo copy /y "%BAT_PATH%" "%BAT_PATH%.bak" ^>nul
     echo copy /y "%UPDATE_FILE%" "%BAT_PATH%" ^>nul
-    echo start "" "%BAT_PATH%"
+    echo start "" cmd /c "%BAT_PATH%"
     echo del "%%~f0"
 )
 del /q "%RESULTS_FILE%" 2>nul
@@ -859,9 +859,10 @@ echo   !BL!        once to open self update. clear the log to see it again!BR!
 echo   !BL!  %ESC%[38;5;117m1.42%ESC%[0m  PD, the pc doctor, in the assistant: tell it whats wrong (slow, no!BR!
 echo   !BL!        internet, no sound, low space, crashes, updates, printer, battery),!BR!
 echo   !BL!        it checks and offers fixes. F gives a full checkup with a health score!BR!
-echo   !BL!  %ESC%[38;5;120m1.43%ESC%[0m  %ESC%[38;5;120mkey 8 command center: a live dashboard (cpu, memory, disk, network,%ESC%[0m!BR!
-echo   !BL!        %ESC%[38;5;120mtop apps) that tells you which apps you can end and ends them, plus%ESC%[0m!BR!
-echo   !BL!        %ESC%[38;5;120mauto-pilot: a weekly clean up and health check by itself - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;117m1.43%ESC%[0m  key 8 command center: a live dashboard (cpu, memory, disk, network,!BR!
+echo   !BL!        top apps) that tells you which apps you can end and ends them, plus!BR!
+echo   !BL!        auto-pilot: a weekly clean up and health check by itself!BR!
+echo   !BL!  %ESC%[38;5;120m1.44%ESC%[0m  %ESC%[38;5;120mexit now closes the window instead of leaving the plain cmd - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
@@ -1990,9 +1991,10 @@ msg * !exit_msg! 2>nul || (
     echo.
     pause
 )
+:: exit (not exit /b) closes the whole window, so the plain cmd prompt never shows
 endlocal
 endlocal
-exit /b
+exit
 
 
 
