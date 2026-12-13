@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.52"
+set "app_version=1.53"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -161,6 +161,22 @@ set "lg3=###.#....###.###.#...###.###.##."
 set "lg4=#...#....#.#.#...#...#...#...#.#"
 set "lg5=#...###..#.#.###.###.#...###.#.#"
 set "ui_theme=ocean"
+set "custom_col=0F"
+set "custom_acc=1"
+:: Custom theme colour families (1.53): logo gradient (5), box borders (2), title backgrounds (2), key colour, PowerShell border and key
+set "acc1=51 45 39 33 27 44 39 30 25 117 DarkCyan Cyan Cyan"
+set "acc2=120 84 46 40 34 40 34 22 28 120 DarkGreen Green Green"
+set "acc3=226 220 214 208 202 208 214 166 130 216 DarkYellow Yellow Orange"
+set "acc4=225 219 213 207 201 205 213 161 125 218 DarkMagenta Magenta Pink"
+set "acc5=219 183 147 141 135 141 135 54 91 183 DarkMagenta Magenta Purple"
+set "acc6=217 210 203 196 160 196 203 124 88 210 DarkRed Red Red"
+set "acc7=230 229 228 227 226 226 220 136 94 228 DarkYellow Yellow Yellow"
+set "acc8=255 252 249 246 243 250 245 238 240 255 Gray White White"
+set "acc9=117 111 75 69 63 69 75 18 19 111 DarkBlue Blue Blue"
+:: The 16 window colours: the code Windows uses, a colour to show it, and its name
+set "hx=0123456789ABCDEF"
+set "cw0=16 Black" & set "cw1=18 Navy" & set "cw2=28 Green" & set "cw3=30 Teal" & set "cw4=124 Red" & set "cw5=90 Purple" & set "cw6=136 Olive" & set "cw7=250 Silver"
+set "cw8=244 Gray" & set "cw9=33 Blue" & set "cwA=83 Lime" & set "cwB=87 Aqua" & set "cwC=203 Light-red" & set "cwD=207 Pink" & set "cwE=228 Yellow" & set "cwF=231 White"
 call :apply_theme
 call :theme 44 30
 
@@ -178,6 +194,8 @@ if exist "%SETTINGS_FILE%" (
         if /i "%%A"=="remember" set "remember=%%B"
         if /i "%%A"=="logging" set "logging=%%B"
         if /i "%%A"=="theme" set "ui_theme=%%B"
+        if /i "%%A"=="custom_col" set "custom_col=%%B"
+        if /i "%%A"=="custom_acc" set "custom_acc=%%B"
         if /i "%%A"=="shortcut_offered" set "shortcut_offered=%%B"
     )
 )
@@ -499,16 +517,19 @@ call :theme_row 2 matrix "Matrix" "black window, green text" 120 84 46 40 34
 call :theme_row 3 sunset "Sunset" "red window, yellow text" 226 220 214 208 202
 call :theme_row 4 mono "Mono" "black window, white text" 255 252 249 246 243
 call :theme_row 5 grape "Grape" "purple window, white text" 219 183 147 141 135
+call :opt 6 120 "Custom" "pick your own background, text and title colours"
+if /i "!ui_theme!"=="custom" echo   !BL!  %ESC%[38;5;246m      your custom theme is on%ESC%[0m%ESC%[73G%ESC%[48;5;28m%ESC%[38;5;231;1m  NOW  %ESC%[0m!BR!
 call :box_sec "GO BACK"
 call :opt 0 203 "Back" "go to settings"
 call :box_bot
 echo.
-echo   Press 1 to 5 or 0:
+echo   Press 1 to 6 or 0:
 
 :ask_themes
-choice /c 123450abcdefghijklmnopqrstuvwxyz6789 /n >nul
-if errorlevel 7 goto invalid_themes
-if errorlevel 6 goto settings_menu
+choice /c 1234560abcdefghijklmnopqrstuvwxyz789 /n >nul
+if errorlevel 8 goto invalid_themes
+if errorlevel 7 goto settings_menu
+if errorlevel 6 goto s_custom
 if errorlevel 5 set "ui_theme=grape" & goto set_theme
 if errorlevel 4 set "ui_theme=mono" & goto set_theme
 if errorlevel 3 set "ui_theme=sunset" & goto set_theme
@@ -522,9 +543,125 @@ call :log "theme changed to !ui_theme!"
 goto s_themes
 
 :invalid_themes
-set "flash_msg=invalid key! please press 1 to 5 or 0"
+set "flash_msg=invalid key! please press 1 to 6 or 0"
 set "flash_return=ask_themes"
 goto flash_start
+
+:: ---------- Custom theme (1.53): background, text and title colours, one step at a time ----------
+:s_custom
+set "old_theme=!ui_theme!"
+set "old_col=!custom_col!"
+set "old_acc=!custom_acc!"
+
+:c_bg
+set "c_step=1"
+set "c_title=STEP 1 OF 3: BACKGROUND"
+set "c_ask=what colour should the window background be?"
+call :colour_list
+if "!pick!"=="Q" goto c_cancel
+set "c_bg=!pick!"
+
+:c_fg
+set "c_step=2"
+set "c_title=STEP 2 OF 3: TEXT"
+set "c_ask=what colour should the normal text be?"
+call :colour_list
+if "!pick!"=="Q" goto c_cancel
+if /i "!pick!"=="!c_bg!" (
+    echo.
+    echo   %ESC%[38;5;203mthe text cant be the same colour as the background, you would not see it. pick another one%ESC%[0m
+    call :wait 250
+    goto c_fg
+)
+set "c_fg=!pick!"
+
+:c_acc
+cls
+echo.
+echo.
+call :theme 44 30
+call :box_top "CUSTOM THEME - STEP 3 OF 3: TITLE AND LOGO"
+call :box_blank
+echo   !BL!  %ESC%[38;5;221mwhat colour should the logo, titles and boxes be?%ESC%[0m!BR!
+call :box_sec "PICK ONE"
+for /l %%n in (1,1,9) do (
+    for /f "tokens=1-13" %%a in ("!acc%%n!") do (
+        echo   !BL!  %ESC%[38;5;%%j;1m[%%n]%ESC%[0m%ESC%[12G%ESC%[48;5;%%am   %ESC%[48;5;%%bm   %ESC%[48;5;%%cm   %ESC%[48;5;%%dm   %ESC%[48;5;%%em   %ESC%[0m%ESC%[32G%ESC%[38;5;231m%%m%ESC%[0m!BR!
+    )
+)
+call :box_sec "GO BACK"
+call :opt Q 203 "Cancel" "keep the theme you had"
+call :box_bot
+echo.
+echo   Press 1 to 9 or Q:
+choice /c 123456789q /n >nul
+if errorlevel 10 goto c_cancel
+set "c_acc=%errorlevel%"
+
+:: Try it on and show it
+set "ui_theme=custom"
+set "custom_col=!c_bg!!c_fg!"
+set "custom_acc=!c_acc!"
+call :apply_theme
+cls
+echo.
+echo.
+for /l %%r in (1,1,5) do echo     !logo%%r!
+echo.
+call :theme 44 30
+call :box_top "YOUR CUSTOM THEME"
+call :box_blank
+echo   !BL!  this is how normal text looks!BR!
+echo   !BL!  %ESC%[38;5;246mand this is how the small grey text looks%ESC%[0m!BR!
+call :box_sec "KEEP IT?"
+call :opt Y 120 "Yes" "save this theme"
+call :opt N 117 "No" "pick the colours again"
+call :opt Q 203 "Cancel" "go back to the theme you had"
+call :box_bot
+echo.
+echo   Press Y, N or Q:
+choice /c ynq /n >nul
+if errorlevel 3 goto c_cancel
+if errorlevel 2 goto c_bg
+call :save_settings
+call :log "custom theme saved: window !custom_col!, colour !custom_acc!"
+goto s_themes
+
+:c_cancel
+set "ui_theme=!old_theme!"
+set "custom_col=!old_col!"
+set "custom_acc=!old_acc!"
+call :apply_theme
+goto s_themes
+
+:: Shows the 16 window colours with a sample of each and puts the one picked in pick (0 to F, or Q)
+:colour_list
+cls
+echo.
+echo.
+call :theme 44 30
+call :box_top "CUSTOM THEME - !c_title!"
+call :box_blank
+echo   !BL!  %ESC%[38;5;221m!c_ask!%ESC%[0m!BR!
+call :box_sec "COLOURS"
+for /l %%i in (0,1,7) do (
+    set /a "j=%%i+8"
+    for %%a in (!j!) do set "rk=!hx:~%%a,1!"
+    set "lk=!hx:~%%i,1!"
+    for %%l in (!lk!) do for %%r in (!rk!) do for /f "tokens=1,2" %%p in ("!cw%%l!") do for /f "tokens=1,2" %%u in ("!cw%%r!") do (
+        echo   !BL!  %ESC%[38;5;!KC_N!;1m[%%l]%ESC%[0m %ESC%[48;5;%%pm      %ESC%[0m  %%q%ESC%[46G%ESC%[38;5;!KC_N!;1m[%%r]%ESC%[0m %ESC%[48;5;%%um      %ESC%[0m  %%v!BR!
+    )
+)
+call :box_sec "GO BACK"
+call :opt Q 203 "Cancel" "keep the theme you had"
+call :box_bot
+echo.
+echo   Press 0 to 9, A to F, or Q:
+choice /c 0123456789abcdefq /n >nul
+set /a "idx=%errorlevel%-1"
+set "pick=Q"
+if !idx! lss 16 for %%i in (!idx!) do set "pick=!hx:~%%i,1!"
+exit /b
 
 :: One theme in the list: its key, name, words and a strip of its 5 colours. The chosen one says NOW
 :theme_row
@@ -764,6 +901,8 @@ goto flash_start
     echo remember=!remember!
     echo logging=!logging!
     echo theme=!ui_theme!
+    echo custom_col=!custom_col!
+    echo custom_acc=!custom_acc!
     echo shortcut_offered=!shortcut_offered!
 ) 2>nul
 exit /b
@@ -879,6 +1018,7 @@ call :wait 150
 goto tools_menu
 
 :: What's new notes: Self Update shows the ones newer than the version you have. Add new ones at the top
+::NEWS~1.53~Make your own theme! In Settings, Themes, press 6 for Custom and pick the background, the text and the title colours. You see it before you save it.
 ::NEWS~1.52~Themes are here! Open Settings and press 9 to pick Ocean, Matrix, Sunset, Mono or Grape. The window background, the text, the logo and every menu change colour, and PC Helper remembers your pick.
 ::NEWS~1.51~Updates now come straight from GitHub, so they keep working even when the website is down. The website is the backup.
 ::NEWS~1.49~PC Helper can now put a shortcut on your desktop with its own rocket icon. It asks you once, and you can add or remove it any time in Settings, key 8.
@@ -976,7 +1116,8 @@ echo   !BL!  %ESC%[38;5;!KC_N!m1.48%ESC%[0m  updates now show whats new before y
 echo   !BL!  %ESC%[38;5;!KC_N!m1.49%ESC%[0m  desktop shortcut with the rocket icon, settings key 8!BR!
 echo   !BL!  %ESC%[38;5;!KC_N!m1.50%ESC%[0m  installed itself into its own app folder (taken back out in 1.51)!BR!
 echo   !BL!  %ESC%[38;5;!KC_N!m1.51%ESC%[0m  updates come from github first and the website second!BR!
-echo   !BL!  %ESC%[38;5;120m1.52%ESC%[0m  %ESC%[38;5;120mthemes in settings, key 9: ocean, matrix, sunset, mono and grape - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.52%ESC%[0m  themes in settings, key 9: ocean, matrix, sunset, mono and grape!BR!
+echo   !BL!  %ESC%[38;5;120m1.53%ESC%[0m  %ESC%[38;5;120mcustom theme: pick your own background, text and title colours - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
@@ -2133,7 +2274,15 @@ exit /b
 
 :: ---------- Themes (1.52): sets the colours of the chosen theme and builds the logo in them ----------
 :apply_theme
-if /i not "!ui_theme!"=="matrix" if /i not "!ui_theme!"=="sunset" if /i not "!ui_theme!"=="mono" if /i not "!ui_theme!"=="grape" set "ui_theme=ocean"
+if /i not "!ui_theme!"=="matrix" if /i not "!ui_theme!"=="sunset" if /i not "!ui_theme!"=="mono" if /i not "!ui_theme!"=="grape" if /i not "!ui_theme!"=="custom" set "ui_theme=ocean"
+if /i "!ui_theme!"=="custom" (
+    if not defined acc!custom_acc! set "custom_acc=1"
+    set "T_COL=!custom_col!"
+    for %%n in (!custom_acc!) do for /f "tokens=1-12" %%a in ("!acc%%n!") do (
+        set "lc1=%%a" & set "lc2=%%b" & set "lc3=%%c" & set "lc4=%%d" & set "lc5=%%e"
+        set "T_B1=%%f" & set "T_B2=%%g" & set "T_T1=%%h" & set "T_T2=%%i" & set "KC_N=%%j" & set "PS_B=%%k" & set "PS_K=%%l"
+    )
+)
 if /i "!ui_theme!"=="ocean" set "T_COL=1F" & set "T_B1=44" & set "T_B2=39" & set "T_T1=30" & set "T_T2=25" & set "KC_N=117" & set "PS_B=DarkCyan" & set "PS_K=Cyan" & set "lc1=51" & set "lc2=45" & set "lc3=39" & set "lc4=33" & set "lc5=27"
 if /i "!ui_theme!"=="matrix" set "T_COL=0A" & set "T_B1=40" & set "T_B2=34" & set "T_T1=22" & set "T_T2=28" & set "KC_N=120" & set "PS_B=DarkGreen" & set "PS_K=Green" & set "lc1=120" & set "lc2=84" & set "lc3=46" & set "lc4=40" & set "lc5=34"
 if /i "!ui_theme!"=="sunset" set "T_COL=4E" & set "T_B1=208" & set "T_B2=205" & set "T_T1=166" & set "T_T2=161" & set "KC_N=216" & set "PS_B=DarkYellow" & set "PS_K=Yellow" & set "lc1=226" & set "lc2=220" & set "lc3=214" & set "lc4=208" & set "lc5=202"
