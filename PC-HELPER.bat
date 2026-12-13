@@ -830,7 +830,7 @@ echo   !BL!  %ESC%[38;5;117m1.22%ESC%[0m  added option 7 quick tools, fixed the 
 echo   !BL!  %ESC%[38;5;117m1.23%ESC%[0m  added the desktop or laptop survey, desktop words and tips!BR!
 echo   !BL!  %ESC%[38;5;117m1.24%ESC%[0m  removed the message for mother!BR!
 echo   !BL!  %ESC%[38;5;117m1.25%ESC%[0m  added the change your system question at the bottom, press Y!BR!
-echo   !BL!  %ESC%[38;5;117m1.26%ESC%[0m  updated the credits!BR!
+echo   !BL!  %ESC%[38;5;117m1.26%ESC%[0m  small text changes!BR!
 echo   !BL!  %ESC%[38;5;117m1.27%ESC%[0m  added the Arabic or English question before the desktop or laptop one!BR!
 echo   !BL!  %ESC%[38;5;117m1.28%ESC%[0m  upgrades for laptop and desktop: removed the language question for!BR!
 echo   !BL!        now, startup apps check, laptop battery check, device manager in quick!BR!
@@ -869,7 +869,7 @@ echo   !BL!        top apps) that tells you which apps you can end and ends them
 echo   !BL!        auto-pilot: a weekly clean up and health check by itself!BR!
 echo   !BL!  %ESC%[38;5;117m1.44%ESC%[0m  exit now closes the window instead of leaving the plain cmd!BR!
 echo   !BL!  %ESC%[38;5;117m1.45%ESC%[0m  fixed the tip box showing ~0,78 and no tip number!BR!
-echo   !BL!  %ESC%[38;5;120m1.46%ESC%[0m  %ESC%[38;5;120mremoved the idea credit next to the logo - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;120m1.46%ESC%[0m  %ESC%[38;5;120mcleaned up the logo area - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
