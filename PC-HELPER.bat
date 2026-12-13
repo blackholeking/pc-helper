@@ -800,7 +800,7 @@ echo   !BL!        speed test, ping, flush dns, renew ip, restart adapters). ass
 echo   !BL!        UIH, the uninstall helper!BR!
 echo   !BL!  %ESC%[38;5;117m1.39%ESC%[0m  fixed the main screen being cut off at the top: it now fits a normal!BR!
 echo   !BL!        window, and the top bar and window title say PC HELPER!BR!
-echo   !BL!  %ESC%[38;5;120m1.40%ESC%[0m  %ESC%[38;5;120mPC HELPER has a website, and self update already knows the link%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;120m1.40%ESC%[0m  %ESC%[38;5;120mPC HELPER is on github, and self update already knows the link%ESC%[0m!BR!
 echo   !BL!        %ESC%[38;5;120mto the newest version, just press check now - newest%ESC%[0m!BR!
 call :box_bot
 echo.
