@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.48"
+set "app_version=1.49"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -170,12 +170,14 @@ call :theme 44 30
 set "remember=1"
 set "logging=1"
 set "saved_device="
+set "shortcut_offered=0"
 set "update_url=https://pc-helper-optimize.netlify.app/PC-HELPER.bat"
 if exist "%SETTINGS_FILE%" (
     for /f "usebackq tokens=1,* delims==" %%A in ("%SETTINGS_FILE%") do (
         if /i "%%A"=="device" set "saved_device=%%B"
         if /i "%%A"=="remember" set "remember=%%B"
         if /i "%%A"=="logging" set "logging=%%B"
+        if /i "%%A"=="shortcut_offered" set "shortcut_offered=%%B"
     )
 )
 call :log "PC Tips !app_version! opened"
@@ -258,6 +260,13 @@ del /q "%RESULTS_FILE%" 2>nul
 call :update_date
 
 call :progress 5 "booting up software|adding some touches|connecting data" checks
+:: Desktop shortcut (1.49): offered once, the first time
+if not "!shortcut_offered!"=="1" (
+    set "SC_MODE=offer"
+    call :run_ps SHORTCUT
+    set "shortcut_offered=1"
+    call :save_settings
+)
 :: Update notifier (1.41): looks for a newer version once at startup
 goto notify_check
 
@@ -441,18 +450,20 @@ call :opt 5 203 "Clear Log" "delete everything in the log"
 call :box_sec "TUNE AND UPDATE"
 call :opt 6 120 "Optimize" "one press clean up of junk files"
 call :opt 7 120 "Self Update" "get the newest PC Tips by itself"
+call :opt 8 120 "Desktop Shortcut" "add PC Helper to your desktop with its icon"
 call :box_sec "GO BACK"
 call :opt 0 203 "Back" "go to the main menu"
 call :box_sec "FILES"
 echo   !BL!  %ESC%[38;5;183msaved next to this file: pc_tips_settings.txt and pc_tips_log.txt%ESC%[0m!BR!
 call :box_bot
 echo.
-echo   Press 1 to 7 or 0:
+echo   Press 1 to 8 or 0:
 
 :ask_settings
-choice /c 12345670abcdefghijklmnopqrstuvwxyz89 /n >nul
-if errorlevel 9 goto invalid_settings
-if errorlevel 8 goto draw_menu
+choice /c 123456780abcdefghijklmnopqrstuvwxyz9 /n >nul
+if errorlevel 10 goto invalid_settings
+if errorlevel 9 goto draw_menu
+if errorlevel 8 goto s_shortcut
 if errorlevel 7 goto s_update
 if errorlevel 6 goto s_optimize
 if errorlevel 5 goto s_clear_log
@@ -464,6 +475,12 @@ goto s_setup
 set "flash_msg=!invalid_settings_msg!"
 set "flash_return=ask_settings"
 goto flash_start
+
+:: ---------- Settings 8: Desktop Shortcut (the PowerShell part is SHORTCUT at the bottom) ----------
+:s_shortcut
+set "SC_MODE=settings"
+call :run_ps SHORTCUT
+goto settings_menu
 
 :: ---------- Settings 6: Optimize, a one press clean up (the PowerShell part is OPT at the bottom) ----------
 :s_optimize
@@ -686,6 +703,7 @@ goto flash_start
     echo device=!device!
     echo remember=!remember!
     echo logging=!logging!
+    echo shortcut_offered=!shortcut_offered!
 ) 2>nul
 exit /b
 
@@ -800,6 +818,7 @@ call :wait 150
 goto tools_menu
 
 :: What's new notes: Self Update shows the ones newer than the version you have. Add new ones at the top
+::NEWS~1.49~PC Helper can now put a shortcut on your desktop with its own rocket icon. It asks you once, and you can add or remove it any time in Settings, key 8.
 ::NEWS~1.48~Updates now tell you what's new! Before you install, you see a list like this one that explains every change in plain words.
 ::NEWS~1.47~Your Discord, blackholeking852, now shows next to the logo.
 ::NEWS~1.46~We cleaned up the space next to the logo.
@@ -890,7 +909,8 @@ echo   !BL!  %ESC%[38;5;117m1.44%ESC%[0m  exit now closes the window instead of 
 echo   !BL!  %ESC%[38;5;117m1.45%ESC%[0m  fixed the tip box showing ~0,78 and no tip number!BR!
 echo   !BL!  %ESC%[38;5;117m1.46%ESC%[0m  cleaned up the logo area!BR!
 echo   !BL!  %ESC%[38;5;117m1.47%ESC%[0m  discord next to the logo: blackholeking852!BR!
-echo   !BL!  %ESC%[38;5;120m1.48%ESC%[0m  %ESC%[38;5;120mupdates now show whats new before you install them - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;117m1.48%ESC%[0m  updates now show whats new before you install them!BR!
+echo   !BL!  %ESC%[38;5;120m1.49%ESC%[0m  %ESC%[38;5;120mdesktop shortcut with the rocket icon, settings key 8 - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
@@ -2401,6 +2421,69 @@ try {
 } catch { $state = 'error' }
 Set-Content -LiteralPath $env:UPDATE_RESULT -Value $state -Encoding Ascii
 #END_SELF
+
+#SHORTCUT_CODE
+# Desktop shortcut: puts "PC Helper" on the desktop with the rocket icon. The icon is kept inside this file.
+$icoData = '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'
+$appDir = Join-Path $env:LOCALAPPDATA 'PC Helper'
+$ico = Join-Path $appDir 'pc_helper.ico'
+$lnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'PC Helper.lnk'
+function Make-Shortcut {
+  try {
+    if (-not (Test-Path -LiteralPath $appDir)) { New-Item -ItemType Directory -Path $appDir -Force | Out-Null }
+    [IO.File]::WriteAllBytes($ico, [Convert]::FromBase64String($icoData))
+    $sh = New-Object -ComObject WScript.Shell
+    $s = $sh.CreateShortcut($lnk)
+    $s.TargetPath = $env:BAT_PATH
+    $s.WorkingDirectory = Split-Path -Parent $env:BAT_PATH
+    $s.IconLocation = $ico + ',0'
+    $s.Description = 'PC Helper'
+    $s.Save()
+    Log 'desktop shortcut: made'
+    return $true
+  } catch { return $false }
+}
+function Show-Done($ok) {
+  Start-Screen; BoxTop 'DESKTOP SHORTCUT'; Blank
+  if ($ok) { Row 'done! PC Helper is on your desktop with the rocket icon.' 'Green'; Row 'it keeps working after updates, because self update keeps the same file.' 'Gray' }
+  else { Row 'windows did not let it make the shortcut.' 'Yellow' }
+  BoxBot; Wait-Back
+}
+Theme 'DarkCyan' 'DarkCyan'
+if ($env:SC_MODE -eq 'offer') {
+  if (Test-Path -LiteralPath $lnk) { return }
+  Start-Screen
+  BoxTop 'DESKTOP SHORTCUT'
+  Blank
+  Row 'want PC Helper on your desktop?' 'White'
+  Row 'it gets its own rocket icon, so you can open it with one double-click.' 'Gray'
+  Row 'you can also do this later from Settings, key 8.' 'DarkGray'
+  BoxSec 'ADD IT?'
+  Opt 'Y' 'Yes' 'put it on my desktop' 'Green'
+  Opt 'N' 'No' 'not now' 'Red'
+  BoxBot
+  if (Ask-YesNo) { Show-Done (Make-Shortcut) }
+  return
+}
+$has = Test-Path -LiteralPath $lnk
+Start-Screen
+BoxTop 'DESKTOP SHORTCUT'
+Blank
+if ($has) { RowP @('shortcut  ', 'Gray') @('ON THE DESKTOP', 'Green') } else { RowP @('shortcut  ', 'Gray') @('NOT ON THE DESKTOP', 'Yellow') }
+Row 'a "PC Helper" shortcut with the rocket icon that opens this file.' 'Gray'
+BoxSec 'OPTIONS'
+if ($has) { Opt '1' 'Make it again' 'fix it if it stopped working'; Opt '2' 'Remove it' 'take it off the desktop' 'Red' }
+else { Opt '1' 'Add it' 'put it on the desktop' 'Green' }
+Opt '0' 'Back' 'go to settings' 'Red'
+BoxBot
+Prompt-Line 'Press a number: '
+while ($true) {
+  $k = Get-Key
+  if ($k -eq '0') { return }
+  if ($k -eq '1') { Show-Done (Make-Shortcut); return }
+  if ($k -eq '2' -and $has) { Remove-Item -LiteralPath $lnk -Force -ErrorAction SilentlyContinue; Log 'desktop shortcut: removed'; Start-Screen; BoxTop 'DESKTOP SHORTCUT'; Blank; Row 'the shortcut was removed from the desktop.' 'Green'; BoxBot; Wait-Back; return }
+}
+#END_SHORTCUT
 
 #NEWS_CODE
 # What's new: reads the notes inside the downloaded file and shows the ones newer than this version
