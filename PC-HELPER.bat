@@ -1,0 +1,3055 @@
+@echo off
+setlocal
+title PC Helper
+
+:: Define the text BEFORE turning on delayed expansion,
+:: otherwise the ! at the end of each line gets removed
+set "app_version=1.40"
+set "total_tips=100"
+set "tip1=always check your bin it can help with storage!"
+set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
+set "tip3=check the task manager it can help with seeing whats holding the laptop down!"
+set "tip4=restart your laptop once or twice a week it clears memory and stuck updates!"
+set "tip5=turn off startup apps you dont need in the task manager startup tab!"
+set "tip6=turn on storage sense in settings, system, storage to clean junk for you!"
+set "tip7=search disk cleanup in the start menu to safely remove old temp files!"
+set "tip8=uninstall apps you never use from settings, apps to free up space!"
+set "tip9=keep windows updated it fixes bugs and security problems!"
+set "tip10=check optional updates in windows update for newer drivers!"
+set "tip11=close browser tabs you arent using because each one uses memory!"
+set "tip12=remove browser extensions you dont use they can slow your browser!"
+set "tip13=clear your browser cache if websites start acting weird!"
+set "tip14=plug in your charger for heavy work many laptops slow down on battery!"
+set "tip15=set power mode to best performance in settings, system, power!"
+set "tip16=dont use the laptop on a bed or pillow it blocks the vents and gets hot!"
+set "tip17=gently clean dusty vents with compressed air while the laptop is off!"
+set "tip18=try to keep at least 15 percent of your main drive free!"
+set "tip19=move big files to an external drive or the cloud to free up space!"
+set "tip20=search adjust the appearance in the start menu to turn off fancy effects!"
+set "tip21=turn off transparency effects in settings, personalization, colors!"
+set "tip22=run a scan in windows security if the laptop suddenly gets slow!"
+set "tip23=dont install two antivirus apps they fight and slow the laptop down!"
+set "tip24=clean your downloads folder old installers take up lots of space!"
+set "tip25=open settings, system, storage to see what is filling up your laptop!"
+set "tip26=pause onedrive syncing when the laptop feels slow!"
+set "tip27=turn off notifications you dont need in settings, system, notifications!"
+set "tip28=press ctrl + shift + esc to open task manager instantly!"
+set "tip29=screen frozen? press windows + ctrl + shift + b to restart the graphics!"
+set "tip30=leave optimize drives on schedule windows looks after your drive for you!"
+set "tip31=keep a backup of important files on a usb drive or in the cloud!"
+set "tip32=if its still slow more ram or an ssd can help so ask a technician!"
+set "tip33=only download apps from official sites fake ones can slow your laptop!"
+set "tip34=use windows and d to show the desktop in one press"
+set "tip35=use windows and e to open file explorer fast"
+set "tip36=use windows and v to see your clipboard history after you turn it on"
+set "tip37=use windows and shift and s to take a screenshot of just part of the screen"
+set "tip38=use windows and period to open the emoji panel"
+set "tip39=use windows and l to lock the screen when you step away"
+set "tip40=use alt and tab to switch between open windows fast"
+set "tip41=use ctrl and z to undo a mistake in most programs"
+set "tip42=use ctrl and shift and t to reopen the browser tab you just closed"
+set "tip43=use ctrl and f to search inside a page or a document"
+set "tip44=press f5 to refresh a web page that looks stuck"
+set "tip45=never paste passwords into a site you do not trust"
+set "tip46=name your files clearly so you can find them later."
+set "tip47=sort your downloads by date to see the newest files first"
+set "tip48=use a different strong password for each important account"
+set "tip49=turn on two step login for your email and bank apps"
+set "tip50=never type your password after clicking a link in an email"
+set "tip51=never share your one time codes with anyone who calls you"
+set "tip52=check that the web address starts with https before you log in"
+set "tip53=use a password manager so you do not have to remember every password"
+set "tip54=turn on windows hello in settings accounts to sign in faster and safer"
+set "tip55=turn on the firewall in windows security and keep it on"
+set "tip56=restart your router once a month to keep the wifi steady"
+set "tip57=move closer to the router or use a wifi extender if the signal is weak"
+set "tip58=use the 5 GHz wifi band for speed when you are close to the router"
+set "tip59=if a printer is slow restart it and then check for a driver update"
+set "tip60=keep your browser updated so it stays fast and safe"
+set "tip61=turn off videos that start playing by themselves to save data and memory"
+set "tip62=clear saved passwords in the browser for sites you no longer use"
+set "tip63=use reader mode in the browser to read articles without ads and clutter"
+set "tip64=turn on night light in settings system display to ease your eyes at night"
+set "tip65=take a short break every hour and look far away to rest your eyes"
+set "tip66=make text bigger in settings accessibility if the screen is hard to read"
+set "tip67=use the magnifier with windows and plus if something is too small"
+set "tip68=check caps lock before you type a password so you do not get it wrong"
+set "tip69=empty your downloads folder once a month after you save what you need"
+set "tip70=check the size of photos before you email them so the email goes quickly"
+set "tip71=pin the apps you use every day to the taskbar for fast access"
+set "tip72=turn off optional windows features you never use in settings to save space"
+set "tip73=turn on windows backup in settings accounts so your settings are saved"
+set "tip74=use a surge protector to guard your computer from power spikes"
+set "tip75=keep food and drinks away from your keyboard to stop spills"
+set "tip76=clean your keyboard and mouse with a damp cloth once a month"
+set "tip77=keep your computer away from heaters and direct sunlight"
+set "tip78=check the cable connections before you call anyone about a blank screen"
+set "tip79=turn your computer off fully at night once in a while instead of only sleeping it"
+set "tip80=set a sleep timer in settings power so the screen turns off when you leave"
+set "tip81=press windows and tab to see all your open windows at once"
+set "tip82=hover over the maximize button to use snap layouts and split the screen"
+set "tip83=check the storage page for big files you forgot about"
+set "tip84=move photos and videos to OneDrive or an external drive to save space"
+set "tip85=remove programs you no longer use from settings apps installed apps"
+set "tip86=check the startup apps again after you install a new program"
+set "tip87=update your graphics driver from the maker website once in a while"
+set "tip88=run a battery report from the command prompt if the laptop runs out of charge fast"
+set "tip89=close the laptop lid when you carry it so the screen does not get scratched"
+set "tip90=use a laptop stand so air can flow under it"
+set "tip91=make a restore point before you install a big new program"
+set "tip92=keep your windows product key and your receipts in a safe place"
+set "tip93=never download a fake speed boost tool from a pop up"
+set "tip94=if a message asks for money to fix your computer close it and ask someone you trust"
+set "tip95=learn one new keyboard shortcut each week to save time"
+set "tip96=use the search box in the start menu to open apps and files quickly"
+set "tip97=check that your antivirus is on in windows security once a week"
+set "tip98=open the Microsoft Store to update your apps once a month"
+set "tip99=clear your recycle bin after you are sure you do not need the files"
+set "tip100=turn on focus assist during work so notifications do not interrupt you"
+set "exit_msg=you can always come back to read the tips i made for you or open the software!"
+set "invalid_msg=invalid key! please press 1, 2, 3, 4, 5, 6, 7, 9, 0 or Y"
+set "invalid_confirm_msg=invalid key! please press Y or N"
+set "invalid_list_msg=invalid key! press 4 to close the list"
+set "invalid_power_msg=invalid key! please press 1, 2, 3 or 0"
+set "invalid_settings_msg=invalid key! please press 1 to 7 or 0"
+set "BAT_PATH=%~f0"
+set "RESULTS_FILE=%TEMP%\pc_tips_results.txt"
+:: Settings and log files are kept in the same folder as this file
+set "SETTINGS_FILE=%~dp0pc_tips_settings.txt"
+set "LOG_FILE=%~dp0pc_tips_log.txt"
+
+:: Survey words. These are the laptop versions, the desktop versions are swapped in after the survey
+set "device=laptop"
+set "dev=laptop"
+set "q7_text=How can I save battery?"
+set "info_text=hardware, drives, network and battery info"
+set "a2_line8=8. Set power mode to Best Performance when charging"
+set "a8_line=- SSD has no spinning parts, quieter and less battery"
+set "status_title=                YOUR LAPTOP STATUS                "
+set "status_name=YOUR LAPTOP STATUS"
+set "invalid_device_msg=invalid key! please press 1 or 2"
+:: Desktop versions of the words and tips that only make sense on a laptop
+set "status_title_desktop=               YOUR COMPUTER STATUS               "
+set "dtip14=check that your computer fans are spinning a dead fan makes it hot and slow!"
+set "dtip16=keep the computer case in an open spot with space around it so air can flow!"
+set "dtip17=gently clean dusty fans and vents with compressed air while the computer is off and unplugged!"
+set "dtip88=keep windows updated so the computer runs smoothly and safely"
+set "dtip89=unplug the cables before you move the computer so nothing breaks"
+set "dtip90=keep the computer on a hard surface away from walls so air can flow"
+
+:: Get the special character that lets the window show coloured text
+for /f %%a in ('echo prompt $E^| cmd') do set "ESC=%%a"
+
+:: Get the beep character from PowerShell, so it can never get lost when the file is copied or pasted
+set "BEL="
+for /f %%a in ('powershell -NoProfile -Command "[char]7" 2^>nul') do set "BEL=%%a"
+
+setlocal enabledelayedexpansion
+
+:: Keep a copy of the original tips so the survey can switch between desktop and laptop any time
+for /l %%i in (1,1,100) do set "otip%%i=!tip%%i!"
+
+:: ---------- New look (1.37): build the box line and the logo once ----------
+:: The boxes use the terminal's own line drawing set: after ESC(0 the letters
+:: l k m j q x t u draw corners and lines, ESC(B switches back to normal text.
+:: This keeps the file plain text, so nothing breaks when it is copied.
+set "HL="
+for /l %%i in (1,1,84) do set "HL=!HL!q"
+set "lg1=###.###..#.#.###.#...###.###.###"
+set "lg2=#.#.#....#.#.#...#...#.#.#...#.#"
+set "lg3=###.#....###.###.#...###.###.##."
+set "lg4=#...#....#.#.#...#...#...#...#.#"
+set "lg5=#...###..#.#.###.###.#...###.#.#"
+set "lc1=51" & set "lc2=45" & set "lc3=39" & set "lc4=33" & set "lc5=27"
+for /l %%r in (1,1,5) do call :build_logo %%r
+set "logo3=!logo3!%ESC%[72G%ESC%[38;5;183midea  %ESC%[38;5;117mSuliman%ESC%[0m"
+call :theme 44 30
+
+:: Load the saved settings. remember=1 skips the survey, logging=1 writes the log
+set "remember=1"
+set "logging=1"
+set "saved_device="
+set "update_url=https://raw.githubusercontent.com/blackholeking/pc-helper/main/PC-HELPER.bat"
+if exist "%SETTINGS_FILE%" (
+    for /f "usebackq tokens=1,* delims==" %%A in ("%SETTINGS_FILE%") do (
+        if /i "%%A"=="device" set "saved_device=%%B"
+        if /i "%%A"=="remember" set "remember=%%B"
+        if /i "%%A"=="logging" set "logging=%%B"
+        if /i "%%A"=="update_url" set "update_url=%%B"
+    )
+)
+call :log "PC Tips !app_version! opened"
+if "!remember!"=="1" if /i "!saved_device!"=="desktop" goto device_desktop
+if "!remember!"=="1" if /i "!saved_device!"=="laptop" goto device_laptop
+
+:: Survey: asks if this is a desktop or a laptop so the words and tips match
+:survey
+cls
+echo.
+echo.
+call :theme 44 30
+call :box_top "QUICK SURVEY"
+call :box_blank
+echo   !BL!  %ESC%[38;5;231;1mAre you using desktop or laptop?%ESC%[0m!BR!
+call :box_blank
+call :opt 1 117 "Desktop" "a computer that stays on a desk"
+call :opt 2 117 "Laptop" "a computer with a battery"
+call :box_bot
+echo.
+echo   Press 1 or 2:
+
+:ask_device
+choice /c 12abcdefghijklmnopqrstuvwxyz03456789 /n >nul
+if errorlevel 3 goto invalid_device
+if errorlevel 2 goto device_laptop
+goto device_desktop
+
+:invalid_device
+set "flash_msg=!invalid_device_msg!"
+set "flash_return=ask_device"
+goto flash_start
+
+:device_desktop
+set "device=desktop"
+set "dev=computer"
+set "q7_text=How can I save power?"
+set "info_text=hardware, drives and network info"
+set "a2_line8=8. Set power mode to Best Performance"
+set "a8_line=- SSD has no spinning parts, quieter and uses less power"
+set "status_title=!status_title_desktop!"
+set "status_name=YOUR COMPUTER STATUS"
+:: Every tip that says laptop now says computer
+for /l %%i in (1,1,100) do set "tip%%i=!tip%%i:laptop=computer!"
+:: These 3 tips are about laptop things, so they get desktop tips instead
+set "tip14=!dtip14!"
+set "tip16=!dtip16!"
+set "tip17=!dtip17!"
+set "tip88=!dtip88!"
+set "tip89=!dtip89!"
+set "tip90=!dtip90!"
+call :save_settings
+goto device_ready
+
+:device_laptop
+set "device=laptop"
+set "dev=laptop"
+set "q7_text=How can I save battery?"
+set "info_text=hardware, drives, network and battery info"
+set "a2_line8=8. Set power mode to Best Performance when charging"
+set "a8_line=- SSD has no spinning parts, quieter and less battery"
+set "status_title=                YOUR LAPTOP STATUS                "
+set "status_name=YOUR LAPTOP STATUS"
+for /l %%i in (1,1,100) do set "tip%%i=!otip%%i!"
+call :save_settings
+
+:device_ready
+:: If the survey was asked again from the menu, go back to the menu without the boot screen
+if defined resurvey (
+    set "rs_from=!resurvey!"
+    set "resurvey="
+    call :log "setup done again, this is a !device!"
+    if "!rs_from!"=="settings" goto settings_menu
+    goto menu
+)
+
+:: Boot screen: runs the real checks and stays up for at least 5 seconds
+del /q "%RESULTS_FILE%" 2>nul
+:: Get the date ready for the live calendar
+call :update_date
+
+call :progress 5 "booting up software|adding some touches|connecting data" checks
+
+:menu
+:: Generate a random number between 1 and the total number of tips
+set /a "random_index=(%random% %% total_tips) + 1"
+
+:draw_menu
+cls
+
+:: Line one is kept for the live clock bar. Everything is kept to 29 lines so it fits
+:: a normal 30 line window and nothing scrolls under the clock bar
+echo.
+for /l %%r in (1,1,5) do echo     !logo%%r!
+
+:: Tip of the moment, wrapped onto 2 lines when it is long
+call :theme 44 30
+call :box_top "TIP !random_index! OF !total_tips!"
+call :wrap tip!random_index!
+echo   !BL!  %ESC%[38;5;231m!wrap1!%ESC%[0m!BR!
+if defined wrap2 echo   !BL!  %ESC%[38;5;231m!wrap2!%ESC%[0m!BR!
+
+:: Check results in two columns (skipped if the checks could not run)
+if exist "%RESULTS_FILE%" (
+    call :box_sec "!status_name!"
+    call :status_rows
+)
+:: The options, grouped, in the same box. Exit is always 9 and Power Options is always 0, the last one
+call :theme 39 25
+call :box_join "WHAT DO YOU WANT TO DO?" "CLEAN AND SPEED UP"
+call :opt 1 117 "Recycle Bin" "free up some storage"
+call :opt 2 117 "Task Manager" "see whats slowing the !dev!"
+call :opt 3 117 "Quick Tools" "cleanup, update checker and network"
+call :box_sec "INFO AND HELP"
+call :opt 4 117 "Update List" "see everything thats new"
+call :opt 5 117 "Computer Info" "show all your !dev! data"
+call :opt 6 117 "Assistant" "100 answers and the UIH uninstall helper"
+call :box_sec "SYSTEM"
+call :opt 7 117 "Settings" "setup, log, optimize and self update"
+call :opt 9 33 "Exit" "close the software" 33
+call :opt 0 196 "Power Options" "empty the bin, then shut down, restart or sleep" 196
+call :box_bot
+echo   %ESC%[38;5;221mDo you want to change your system??? Press Y%ESC%[0m    Choose %ESC%[38;5;117m1%ESC%[0m to %ESC%[38;5;117m7%ESC%[0m, %ESC%[38;5;33m9%ESC%[0m or %ESC%[38;5;196m0%ESC%[0m:
+
+:ask_key
+call :draw_clock
+:: 1 to 7, 9, 0 and Y are the real options. Exit is always key 9, the last one. z is what choice picks after waiting 1 second, so the
+:: clock can update. The rest are listed only so they can show the invalid key message,
+:: because choice just beeps at keys that are not on its list.
+choice /c 1234567890zyabcdefghijklmnopqrstuvwx /n /t 1 /d z >nul
+
+:: Check the highest number first, because errorlevel means "this number or higher"
+if errorlevel 13 goto invalid_key
+if errorlevel 12 goto change_system
+if errorlevel 11 goto ask_key
+if errorlevel 10 goto power_menu
+if errorlevel 9 goto exit_app
+if errorlevel 8 goto invalid_key
+if errorlevel 7 goto settings_menu
+if errorlevel 6 goto assistant
+if errorlevel 5 goto computer_info
+if errorlevel 4 goto show_updates
+if errorlevel 3 goto tools_menu
+if errorlevel 2 goto open_taskmgr
+if errorlevel 1 goto open_bin
+goto menu
+
+:change_system
+set "resurvey=1"
+goto survey
+
+:: ---------- Option 0: Power Options. Each one empties the Recycle Bin first ----------
+:power_menu
+cls
+echo.
+echo.
+call :theme 196 124
+call :box_top "POWER OPTIONS"
+call :box_blank
+echo   !BL!  %ESC%[38;5;196;1mWARNING: these options can make you lose work you have not saved.%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;203msave and close everything you have open before you pick one.%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;203mevery option DELETES everything in the Recycle Bin for good.%ESC%[0m!BR!
+call :box_sec "PICK ONE"
+call :opt 1 117 "Empty and shut down" "empties the bin, then shuts down in 10 seconds"
+call :opt 2 117 "Empty and restart" "empties the bin, then restarts in 10 seconds"
+call :opt 3 117 "Empty and sleep" "empties the bin, then the !dev! goes to sleep"
+call :opt 0 120 "Cancel" "go back without doing anything" 120
+call :box_bot
+echo.
+echo   Press 1, 2, 3 or 0:
+
+:ask_power
+choice /c 1230abcdefghijklmnopqrstuvwxyz456789 /n >nul
+if errorlevel 5 goto invalid_power
+if errorlevel 4 goto draw_menu
+if errorlevel 3 goto power_sleep
+if errorlevel 2 goto power_restart
+goto power_shutdown
+
+:invalid_power
+set "flash_msg=!invalid_power_msg!"
+set "flash_return=ask_power"
+goto flash_start
+
+:: Empties the Recycle Bin under a red band with the title that was given
+:: Usage: call :power_empty "TITLE TEXT"
+:power_empty
+cls
+echo.
+echo.
+call :theme 196 124
+call :box_top "%~1"
+call :box_blank
+echo   !BL!  emptying the recycle bin, please wait...!BR!
+powershell -NoProfile -Command "Clear-RecycleBin -Force -ErrorAction SilentlyContinue" 2>nul
+echo   !BL!  %ESC%[38;5;120mrecycle bin is empty%ESC%[0m!BR!
+call :box_blank
+exit /b
+
+:power_shutdown
+call :log "power options: emptied the recycle bin and shut down"
+call :power_empty "EMPTYING AND SHUTTING DOWN"
+echo   !BL!  shutting down in 10 seconds...!BR!
+echo   !BL!  %ESC%[38;5;246mto stop the shutdown, open a command prompt and type shutdown /a%ESC%[0m!BR!
+call :box_bot
+shutdown /s /t 10 /c "PC Tips is shutting down your computer"
+exit /b
+
+:power_restart
+call :log "power options: emptied the recycle bin and restarted"
+call :power_empty "EMPTYING AND RESTARTING"
+echo   !BL!  restarting in 10 seconds...!BR!
+echo   !BL!  %ESC%[38;5;246mto stop the restart, open a command prompt and type shutdown /a%ESC%[0m!BR!
+call :box_bot
+shutdown /r /t 10 /c "PC Tips is restarting your computer"
+exit /b
+
+:power_sleep
+call :log "power options: emptied the recycle bin and went to sleep"
+call :power_empty "EMPTYING AND SLEEPING"
+echo   !BL!  going to sleep in 5 seconds...!BR!
+call :box_bot
+timeout /t 5 /nobreak >nul
+:: Real sleep through Windows itself (rundll32 can hibernate instead when hibernation is on)
+powershell -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; [void][System.Windows.Forms.Application]::SetSuspendState('Suspend', $false, $false)" 2>nul
+:: The script carries on here after the !dev! wakes up, so go back to the menu
+goto menu
+
+:: ---------- Option 7: Settings with the setup, the saved choice and the log ----------
+:settings_menu
+set "remember_text=OFF"
+if "!remember!"=="1" set "remember_text=ON"
+set "logging_text=OFF"
+if "!logging!"=="1" set "logging_text=ON"
+cls
+echo.
+echo.
+call :theme 44 30
+call :box_top "SETTINGS"
+call :box_blank
+echo   !BL!  %ESC%[38;5;221mthis is a !device!    version !app_version!%ESC%[0m!BR!
+call :box_sec "SETUP"
+call :opt 1 117 "Redo Setup" "answer desktop or laptop again"
+call :opt 2 117 "Remember My Choice" "skip the desktop or laptop question" "" "!remember_text!"
+call :box_sec "LOG"
+call :opt 3 117 "Log" "save what PC Tips does" "" "!logging_text!"
+call :opt 4 117 "View Log" "open the log in Notepad"
+call :opt 5 203 "Clear Log" "delete everything in the log"
+call :box_sec "TUNE AND UPDATE"
+call :opt 6 120 "Optimize" "one press clean up of junk files"
+call :opt 7 120 "Self Update" "get the newest PC Tips by itself"
+call :box_sec "GO BACK"
+call :opt 0 203 "Back" "go to the main menu"
+call :box_sec "FILES"
+echo   !BL!  %ESC%[38;5;183msaved next to this file: pc_tips_settings.txt and pc_tips_log.txt%ESC%[0m!BR!
+call :box_bot
+echo.
+echo   Press 1 to 7 or 0:
+
+:ask_settings
+choice /c 12345670abcdefghijklmnopqrstuvwxyz89 /n >nul
+if errorlevel 9 goto invalid_settings
+if errorlevel 8 goto draw_menu
+if errorlevel 7 goto s_update
+if errorlevel 6 goto s_optimize
+if errorlevel 5 goto s_clear_log
+if errorlevel 4 goto s_view_log
+if errorlevel 3 goto s_logging
+if errorlevel 2 goto s_remember
+goto s_setup
+:invalid_settings
+set "flash_msg=!invalid_settings_msg!"
+set "flash_return=ask_settings"
+goto flash_start
+
+:: ---------- Settings 6: Optimize, a one press clean up (the PowerShell part is OPT at the bottom) ----------
+:s_optimize
+call :run_ps OPT
+goto settings_menu
+
+:: ---------- Settings 7: Self Update. It downloads the newest file from the update address,
+:: checks it really is PC Tips and newer, keeps a .bak copy, then swaps itself and restarts ----------
+:s_update
+set "u_show=not set yet, press 2 to add one"
+if defined update_url set "u_show=!update_url:~0,62!"
+cls
+echo.
+echo.
+call :theme 44 30
+call :box_top "SELF UPDATE"
+call :box_blank
+echo   !BL!  %ESC%[38;5;221mthis is version !app_version!%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;246maddress: %ESC%[38;5;231m!u_show!%ESC%[0m!BR!
+call :box_sec "OPTIONS"
+call :opt 1 120 "Check Now" "look for a newer PC Tips and install it"
+call :opt 2 117 "Set Address" "the link PC Tips downloads updates from"
+call :opt 0 203 "Back" "go to settings"
+call :box_sec "HOW IT WORKS"
+echo   !BL!  %ESC%[38;5;246mit downloads the file, checks it is PC Tips and newer, asks you first,%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;246mkeeps the old one as a .bak copy, then restarts on the new version%ESC%[0m!BR!
+call :box_bot
+echo.
+echo   Press 1, 2 or 0:
+
+:ask_update
+choice /c 120abcdefghijklmnopqrstuvwxyz3456789 /n >nul
+if errorlevel 4 goto invalid_update
+if errorlevel 3 goto settings_menu
+if errorlevel 2 goto u_set
+goto u_check
+
+:invalid_update
+set "flash_msg=invalid key, please press 1, 2 or 0"
+set "flash_return=ask_update"
+goto flash_start
+
+:u_set
+echo.
+set "new_url="
+set /p "new_url=  Paste the link to the newest .bat file (empty = cancel): "
+if not defined new_url goto s_update
+if /i not "!new_url:~0,4!"=="http" (
+    echo   %ESC%[38;5;203mthat is not a link, it has to start with http%ESC%[0m
+    call :wait 200
+    goto s_update
+)
+set "update_url=!new_url!"
+call :save_settings
+call :log "self update: address set"
+goto s_update
+
+:u_check
+if not defined update_url (
+    echo.
+    echo   %ESC%[38;5;203mset the address first, press 2%ESC%[0m
+    call :wait 200
+    goto s_update
+)
+set "UPDATE_FILE=%TEMP%\pc_tips_update.bat"
+set "UPDATE_RESULT=%TEMP%\pc_tips_update_result.txt"
+del /q "%UPDATE_FILE%" "%UPDATE_RESULT%" 2>nul
+echo.
+echo   %ESC%[38;5;221mchecking for a newer version, please wait...%ESC%[0m
+call :run_ps SELF
+set "u_state=error"
+set "u_ver="
+if exist "%UPDATE_RESULT%" (
+    for /f "usebackq tokens=1,2" %%a in ("%UPDATE_RESULT%") do (
+        set "u_state=%%a"
+        set "u_ver=%%b"
+    )
+)
+call :log "self update: checked, result !u_state! !u_ver!"
+cls
+echo.
+echo.
+if "!u_state!"=="newer" goto u_found
+call :theme 44 30
+if "!u_state!"=="bad" call :theme 196 124
+if "!u_state!"=="error" call :theme 196 124
+call :box_top "SELF UPDATE"
+call :box_blank
+if "!u_state!"=="same" echo   !BL!  %ESC%[38;5;120myou already have the newest version (!app_version!)%ESC%[0m!BR!
+if "!u_state!"=="bad" echo   !BL!  %ESC%[38;5;203mthe file at that address does not look like PC Tips, nothing changed%ESC%[0m!BR!
+if "!u_state!"=="error" echo   !BL!  %ESC%[38;5;203mcould not download it. check the address and your internet%ESC%[0m!BR!
+call :box_blank
+call :box_bot
+call :press_key
+goto s_update
+
+:u_found
+call :theme 39 25
+call :box_top "UPDATE FOUND"
+call :box_blank
+echo   !BL!  %ESC%[38;5;120mversion !u_ver! is ready%ESC%[0m  %ESC%[38;5;246m(you have !app_version!)%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;246mPC Tips will close, update and open again by itself%ESC%[0m!BR!
+call :box_sec "INSTALL IT?"
+call :opt Y 120 "Yes" "update now"
+call :opt N 203 "No" "not now"
+call :box_bot
+echo.
+echo   Press Y or N:
+
+:ask_u_found
+choice /c ynabcdefghijklmopqrstuvwxz0123456789 /n >nul
+if errorlevel 3 goto invalid_u_found
+if errorlevel 2 goto s_update
+call :log "self update: installing version !u_ver!"
+:: A small helper swaps the files after this window closes, because a running .bat can't replace itself
+> "%TEMP%\pc_tips_apply_update.cmd" (
+    echo @echo off
+    echo timeout /t 2 /nobreak ^>nul
+    echo copy /y "%BAT_PATH%" "%BAT_PATH%.bak" ^>nul
+    echo copy /y "%UPDATE_FILE%" "%BAT_PATH%" ^>nul
+    echo start "" "%BAT_PATH%"
+    echo del "%%~f0"
+)
+del /q "%RESULTS_FILE%" 2>nul
+start "" /min "%TEMP%\pc_tips_apply_update.cmd"
+exit
+
+:invalid_u_found
+set "flash_msg=!invalid_confirm_msg!"
+set "flash_return=ask_u_found"
+goto flash_start
+
+:s_setup
+set "resurvey=settings"
+goto survey
+
+:s_remember
+if "!remember!"=="1" (set "remember=0") else (set "remember=1")
+call :save_settings
+call :log "remember my choice set to !remember!"
+goto settings_menu
+
+:s_logging
+:: Write the line before turning it off, and after turning it on, so both show in the log
+if "!logging!"=="1" (
+    call :log "log turned off"
+    set "logging=0"
+) else (
+    set "logging=1"
+    call :log "log turned on"
+)
+call :save_settings
+goto settings_menu
+
+:s_view_log
+if not exist "%LOG_FILE%" (
+    echo.
+    echo     %ESC%[38;5;203mthe log is empty, nothing has been saved yet%ESC%[0m
+    call :wait 150
+    goto settings_menu
+)
+start "" notepad "%LOG_FILE%"
+goto settings_menu
+
+:s_clear_log
+cls
+echo.
+echo.
+call :theme 196 124
+call :box_top "WARNING"
+call :box_blank
+echo   !BL!  this will DELETE everything in the log for good!BR!
+call :box_blank
+call :opt Y 120 "Yes" "clear the log"
+call :opt N 203 "No" "take me back"
+call :box_bot
+echo.
+echo   Press Y or N:
+
+:ask_clear_log
+choice /c ynabcdefghijklmopqrstuvwxz0123456789 /n >nul
+if errorlevel 3 goto invalid_clear_log
+if errorlevel 2 goto settings_menu
+del /q "%LOG_FILE%" 2>nul
+call :log "log cleared"
+goto settings_menu
+
+:invalid_clear_log
+set "flash_msg=!invalid_confirm_msg!"
+set "flash_return=ask_clear_log"
+goto flash_start
+
+:: Saves the choices to the settings file
+:save_settings
+>"%SETTINGS_FILE%" (
+    echo device=!device!
+    echo remember=!remember!
+    echo logging=!logging!
+    echo update_url=!update_url!
+) 2>nul
+exit /b
+
+:: Adds one line with the date and time to the log, if the log is on
+:: Usage: call :log "what happened"
+:log
+if not "!logging!"=="1" exit /b
+>>"%LOG_FILE%" echo [%date% %time:~0,8%] %~1
+exit /b
+
+:open_bin
+call :log "opened recycle bin"
+call :progress 2 "opening recycle bin"
+start "" shell:RecycleBinFolder
+goto menu
+
+:open_taskmgr
+call :log "opened task manager"
+call :progress 2 "opening task manager"
+:: Ask Windows to run it as administrator. If that's refused, open it normally.
+powershell -NoProfile -Command "Start-Process taskmgr -Verb RunAs -ErrorAction Stop" 2>nul || start "" taskmgr
+goto menu
+
+:: ---------- Option 7: Quick Tools that only open Windows cleanup and settings windows ----------
+:tools_menu
+cls
+echo.
+echo.
+call :theme 135 91
+call :box_top "QUICK TOOLS"
+call :box_blank
+echo   !BL!  %ESC%[38;5;221mpick a tool. nothing changes without you saying yes first.%ESC%[0m!BR!
+call :box_sec "CLEAN UP"
+call :opt 1 117 "Disk Cleanup" "remove old temp files"
+call :opt 2 117 "Storage Settings" "see whats filling the drive"
+call :box_sec "SPEED AND SAFETY"
+call :opt 3 117 "Startup Apps" "turn off apps you dont need"
+call :opt 4 117 "Windows Update" "check for updates"
+call :opt 5 117 "Windows Security" "run a virus scan"
+call :opt 6 117 "Device Manager" "check drivers and hardware"
+call :box_sec "CHECK AND CONNECT"
+call :opt 7 120 "Update Checker" "see waiting windows and driver updates"
+call :opt 8 120 "Network Toolkit" "ip info, speed test, ping and fixes"
+call :box_sec "GO BACK"
+call :opt 0 203 "Back" "go to the main menu"
+call :box_bot
+echo.
+
+:ask_tool
+set "tans="
+set /p "tans=Type a tool number: "
+if "%tans%"=="1" goto t_1
+if "%tans%"=="2" goto t_2
+if "%tans%"=="3" goto t_3
+if "%tans%"=="4" goto t_4
+if "%tans%"=="5" goto t_5
+if "%tans%"=="6" goto t_6
+if "%tans%"=="7" goto t_7
+if "%tans%"=="8" goto t_8
+if "%tans%"=="0" goto draw_menu
+goto t_invalid
+
+:t_1
+call :log "opened disk cleanup"
+call :progress 2 "opening disk cleanup"
+start "" cleanmgr
+goto tools_menu
+
+:t_2
+call :log "opened storage settings"
+call :progress 2 "opening storage settings"
+start "" ms-settings:storagesense
+goto tools_menu
+
+:t_3
+call :log "opened startup apps"
+call :progress 2 "opening startup apps"
+start "" ms-settings:startupapps
+goto tools_menu
+
+:t_4
+call :log "opened windows update"
+call :progress 2 "opening windows update"
+start "" ms-settings:windowsupdate
+goto tools_menu
+
+:t_5
+call :log "opened windows security"
+call :progress 2 "opening windows security"
+start "" windowsdefender:
+goto tools_menu
+
+:t_6
+call :log "opened device manager"
+call :progress 2 "opening device manager"
+start "" devmgmt.msc
+goto tools_menu
+
+:t_7
+call :log "opened the update checker"
+call :run_ps UPD
+goto tools_menu
+
+:t_8
+call :log "opened the network toolkit"
+call :run_ps NET
+goto tools_menu
+:t_invalid
+echo.
+echo %ESC%[38;5;203minvalid! please type one of the numbers from the list%ESC%[0m
+call :wait 150
+goto tools_menu
+
+:: ---------- Update list: add every new version at the end, move the green newest line to it, and change app_version at the top ----------
+:show_updates
+call :log "opened the update list"
+cls
+echo.
+echo.
+call :theme 135 91
+call :box_top "UPDATE LIST"
+call :box_blank
+echo   !BL!  %ESC%[38;5;221mPress 4 again to close the list%ESC%[0m!BR!
+call :box_sec "EVERY VERSION"
+echo   !BL!  %ESC%[38;5;117m1.0 %ESC%[0m  the original script that shows one random tip!BR!
+echo   !BL!  %ESC%[38;5;117m1.1 %ESC%[0m  added the menu with the recycle bin, task manager and exit options!BR!
+echo   !BL!  %ESC%[38;5;117m1.2 %ESC%[0m  added 2 second loading bars before opening software!BR!
+echo   !BL!  %ESC%[38;5;117m1.3 %ESC%[0m  added the 5 second boot bar with random text and the suliman credit!BR!
+echo   !BL!  %ESC%[38;5;117m1.4 %ESC%[0m  switched to a real windows progress bar!BR!
+echo   !BL!  %ESC%[38;5;117m1.5 %ESC%[0m  added real laptop checks during boot with the results on the menu!BR!
+echo   !BL!  %ESC%[38;5;117m1.6 %ESC%[0m  added the yellow message for mother!BR!
+echo   !BL!  %ESC%[38;5;117m1.7 %ESC%[0m  made task manager open as administrator!BR!
+echo   !BL!  %ESC%[38;5;117m1.8 %ESC%[0m  added 30 new tips for 33 in total!BR!
+echo   !BL!  %ESC%[38;5;117m1.9 %ESC%[0m  added the flashing red message for invalid keys!BR!
+echo   !BL!  %ESC%[38;5;117m1.10%ESC%[0m  added a beep to the flashing message!BR!
+echo   !BL!  %ESC%[38;5;117m1.11%ESC%[0m  changed it to one beep for each invalid key!BR!
+echo   !BL!  %ESC%[38;5;117m1.12%ESC%[0m  added the version label at the top!BR!
+echo   !BL!  %ESC%[38;5;117m1.13%ESC%[0m  added the update list as option 3 and moved exit to option 4!BR!
+echo   !BL!  %ESC%[38;5;117m1.14%ESC%[0m  renewed the look of the choices with colours and descriptions!BR!
+echo   !BL!  %ESC%[38;5;117m1.15%ESC%[0m  renewed the update list, press 3 again now closes it!BR!
+echo   !BL!  %ESC%[38;5;117m1.16%ESC%[0m  added a live clock and a live date at the top!BR!
+echo   !BL!  %ESC%[38;5;117m1.17%ESC%[0m  made the clock flash yellow and white at 12:00 AM!BR!
+echo   !BL!  %ESC%[38;5;117m1.18%ESC%[0m  added option 5 computer info with a Y or N confirmation!BR!
+echo   !BL!  %ESC%[38;5;117m1.19%ESC%[0m  added option 6 the assistant with 12 questions!BR!
+echo   !BL!  %ESC%[38;5;117m1.20%ESC%[0m  turned the exit line in the assistant into number 13!BR!
+echo   !BL!  %ESC%[38;5;117m1.21%ESC%[0m  renewed every screen with colored title bands and new spacing!BR!
+echo   !BL!  %ESC%[38;5;117m1.22%ESC%[0m  added option 7 quick tools, fixed the date line and the beep!BR!
+echo   !BL!  %ESC%[38;5;117m1.23%ESC%[0m  added the desktop or laptop survey, desktop words and tips!BR!
+echo   !BL!  %ESC%[38;5;117m1.24%ESC%[0m  removed the message for mother!BR!
+echo   !BL!  %ESC%[38;5;117m1.25%ESC%[0m  added the change your system question at the bottom, press Y!BR!
+echo   !BL!  %ESC%[38;5;117m1.26%ESC%[0m  new credits: Suliman is the idea!BR!
+echo   !BL!  %ESC%[38;5;117m1.27%ESC%[0m  added the Arabic or English question before the desktop or laptop one!BR!
+echo   !BL!  %ESC%[38;5;117m1.28%ESC%[0m  upgrades for laptop and desktop: removed the language question for!BR!
+echo   !BL!        now, startup apps check, laptop battery check, device manager in quick!BR!
+echo   !BL!        tools!BR!
+echo   !BL!  %ESC%[38;5;117m1.29%ESC%[0m  new look: colored ribbon headers, brighter colors, a styled progress!BR!
+echo   !BL!        window!BR!
+echo   !BL!  %ESC%[38;5;117m1.30%ESC%[0m  100 tips and 100 assistant questions, 10 per page with N and P!BR!
+echo   !BL!  %ESC%[38;5;117m1.31%ESC%[0m  key 0 empties the recycle bin and restarts (with a Y or N), exit is!BR!
+echo   !BL!        blue, update list is key 8!BR!
+echo   !BL!  %ESC%[38;5;117m1.32%ESC%[0m  keys 1 to 7 in order with exit as 3 and update list as 4, 0 is pure!BR!
+echo   !BL!        red!BR!
+echo   !BL!  %ESC%[38;5;117m1.33%ESC%[0m  quick tools is key 3, exit is key 7 (blue)!BR!
+echo   !BL!  %ESC%[38;5;117m1.34%ESC%[0m  new survey question: cmd or administrator cmd (administrator is WIP)!BR!
+echo   !BL!  %ESC%[38;5;117m1.35%ESC%[0m  removed the administrator question, key 0 is now power options: empty!BR!
+echo   !BL!        the bin and shut down, restart or sleep!BR!
+echo   !BL!  %ESC%[38;5;117m1.36%ESC%[0m  new key 7 settings: remembers desktop or laptop, a log of what PC Tips!BR!
+echo   !BL!        does, redo setup. exit is now key 9!BR!
+echo   !BL!  %ESC%[38;5;117m1.37%ESC%[0m  brand new look: boxes drawn with lines, a PC TIPS logo, the menu!BR!
+echo   !BL!        grouped into sections, the status in 2 columns, ON and OFF badges in!BR!
+echo   !BL!        settings, a clock bar at the top and press any key to go back!BR!
+echo   !BL!  %ESC%[38;5;117m1.38%ESC%[0m  logo is now PC HELPER. settings: optimize (one press clean up) and!BR!
+echo   !BL!        self update. quick tools: update checker and network toolkit (ip info,!BR!
+echo   !BL!        speed test, ping, flush dns, renew ip, restart adapters). assistant:!BR!
+echo   !BL!        UIH, the uninstall helper!BR!
+echo   !BL!  %ESC%[38;5;117m1.39%ESC%[0m  fixed the main screen being cut off at the top: it now fits a normal!BR!
+echo   !BL!        window, and the top bar and window title say PC HELPER!BR!
+echo   !BL!  %ESC%[38;5;120m1.40%ESC%[0m  %ESC%[38;5;120mPC HELPER has a website, and self update already knows the link%ESC%[0m!BR!
+echo   !BL!        %ESC%[38;5;120mto the newest version, just press check now - newest%ESC%[0m!BR!
+call :box_bot
+echo.
+echo   Press 4 to close:
+
+:ask_list_key
+choice /c 4abcdefghijklmnopqrstuvwxyz012356789 /n >nul
+if errorlevel 2 goto invalid_list_key
+goto draw_menu
+
+
+:: ---------- Option 5: Computer Info with a Y/N confirmation ----------
+:computer_info
+cls
+echo.
+echo.
+call :theme 196 124
+call :box_top "WARNING"
+call :box_blank
+echo   !BL!  this will show ALL your computer data in the window!BR!
+echo   !BL!  including !info_text!!BR!
+call :box_blank
+echo   !BL!  %ESC%[38;5;120mnothing gets sent anywhere, it only appears on the screen%ESC%[0m!BR!
+call :box_sec "ARE YOU SURE?"
+call :opt Y 120 "Yes" "show me everything"
+call :opt N 203 "No" "take me back"
+call :box_blank
+echo   !BL!  %ESC%[38;5;221mtype one of these letters Y means YES...N MEANS NO%ESC%[0m!BR!
+call :box_bot
+echo.
+echo   Press Y or N:
+
+:ask_confirm
+choice /c ynabcdefghijklmopqrstuvwxz0123456789 /n >nul
+if errorlevel 3 goto invalid_confirm
+if errorlevel 2 goto draw_menu
+goto show_computer_info
+
+:invalid_confirm
+set "flash_msg=!invalid_confirm_msg!"
+set "flash_return=ask_confirm"
+goto flash_start
+
+:show_computer_info
+call :log "showed the computer info"
+cls
+echo.
+echo.
+call :theme 178 136
+call :box_top "COMPUTER INFO"
+call :box_blank
+echo   !BL!  gathering your computer data, please wait...!BR!
+call :box_bot
+echo.
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$s = Get-Content -LiteralPath $env:BAT_PATH -Raw; $i = $s.LastIndexOf('#INFO_CODE'); $j = $s.LastIndexOf('#PS_CODE'); if ($i -ge 0 -and $j -gt $i) { Invoke-Expression $s.Substring($i, $j - $i) }" 2>nul
+echo.
+echo.
+call :press_key
+goto draw_menu
+
+
+:: ---------- Option 6: The Assistant with pre-written answers ----------
+:assistant
+call :log "opened the assistant"
+set "page=1"
+
+:assistant_page
+cls
+echo.
+echo.
+call :theme 44 30
+call :box_top "ASSISTANT"
+call :box_blank
+echo   !BL!  %ESC%[38;5;221mask the assistant what you want to know - 100 questions in total%ESC%[0m!BR!
+call :box_sec "HELPERS"
+call :opt UIH 120 "UnInstall Helper" "find and remove programs you dont use"
+call :box_sec "QUESTIONS"
+if "!page!"=="1" (
+echo   !BL!  %ESC%[38;5;117m[1]%ESC%[0m  Why is my !dev! slow?!BR!
+echo   !BL!  %ESC%[38;5;117m[2]%ESC%[0m  How do I speed it up?!BR!
+echo   !BL!  %ESC%[38;5;117m[3]%ESC%[0m  Why does my !dev! get hot?!BR!
+echo   !BL!  %ESC%[38;5;117m[4]%ESC%[0m  What is the Recycle Bin?!BR!
+echo   !BL!  %ESC%[38;5;117m[5]%ESC%[0m  What is Task Manager?!BR!
+echo   !BL!  %ESC%[38;5;117m[6]%ESC%[0m  How often should I restart?!BR!
+echo   !BL!  %ESC%[38;5;117m[7]%ESC%[0m  !q7_text!!BR!
+echo   !BL!  %ESC%[38;5;117m[8]%ESC%[0m  What is an SSD?!BR!
+echo   !BL!  %ESC%[38;5;117m[9]%ESC%[0m  How do I protect from viruses?!BR!
+echo   !BL!  %ESC%[38;5;117m[10]%ESC%[0m  Should I update Windows?!BR!
+)
+if "!page!"=="2" (
+echo   !BL!  %ESC%[38;5;117m[11]%ESC%[0m  How do I backup my files?!BR!
+echo   !BL!  %ESC%[38;5;117m[12]%ESC%[0m  What is OneDrive?!BR!
+echo   !BL!  %ESC%[38;5;117m[13]%ESC%[0m  How do I check my firewall?!BR!
+echo   !BL!  %ESC%[38;5;117m[14]%ESC%[0m  What is a password manager?!BR!
+echo   !BL!  %ESC%[38;5;117m[15]%ESC%[0m  How do I make a strong password?!BR!
+echo   !BL!  %ESC%[38;5;117m[16]%ESC%[0m  What is two step login?!BR!
+echo   !BL!  %ESC%[38;5;117m[17]%ESC%[0m  How do I know if a website is safe?!BR!
+echo   !BL!  %ESC%[38;5;117m[18]%ESC%[0m  What is phishing?!BR!
+echo   !BL!  %ESC%[38;5;117m[19]%ESC%[0m  How do I stop pop ups?!BR!
+echo   !BL!  %ESC%[38;5;117m[20]%ESC%[0m  What is Windows Hello?!BR!
+)
+if "!page!"=="3" (
+echo   !BL!  %ESC%[38;5;117m[21]%ESC%[0m  How do I change my Windows password?!BR!
+echo   !BL!  %ESC%[38;5;117m[22]%ESC%[0m  Why is my wifi slow?!BR!
+echo   !BL!  %ESC%[38;5;117m[23]%ESC%[0m  How do I connect to wifi?!BR!
+echo   !BL!  %ESC%[38;5;117m[24]%ESC%[0m  What is a router?!BR!
+echo   !BL!  %ESC%[38;5;117m[25]%ESC%[0m  How do I fix no internet?!BR!
+echo   !BL!  %ESC%[38;5;117m[26]%ESC%[0m  How do I add a printer?!BR!
+echo   !BL!  %ESC%[38;5;117m[27]%ESC%[0m  Why is my printer not printing?!BR!
+echo   !BL!  %ESC%[38;5;117m[28]%ESC%[0m  How do I scan a document?!BR!
+echo   !BL!  %ESC%[38;5;117m[29]%ESC%[0m  What is a driver?!BR!
+echo   !BL!  %ESC%[38;5;117m[30]%ESC%[0m  How do I update drivers?!BR!
+)
+if "!page!"=="4" (
+echo   !BL!  %ESC%[38;5;117m[31]%ESC%[0m  Why is there no sound?!BR!
+echo   !BL!  %ESC%[38;5;117m[32]%ESC%[0m  How do I change the brightness?!BR!
+echo   !BL!  %ESC%[38;5;117m[33]%ESC%[0m  Why is my screen too small or too big?!BR!
+echo   !BL!  %ESC%[38;5;117m[34]%ESC%[0m  How do I hide the taskbar?!BR!
+echo   !BL!  %ESC%[38;5;117m[35]%ESC%[0m  How do I create a new folder?!BR!
+echo   !BL!  %ESC%[38;5;117m[36]%ESC%[0m  How do I find a lost file?!BR!
+echo   !BL!  %ESC%[38;5;117m[37]%ESC%[0m  What is a file extension?!BR!
+echo   !BL!  %ESC%[38;5;117m[38]%ESC%[0m  How do I copy a file to a USB stick?!BR!
+echo   !BL!  %ESC%[38;5;117m[39]%ESC%[0m  How do I eject a USB safely?!BR!
+echo   !BL!  %ESC%[38;5;117m[40]%ESC%[0m  What is a zip file?!BR!
+)
+if "!page!"=="5" (
+echo   !BL!  %ESC%[38;5;117m[41]%ESC%[0m  How do I rename a file?!BR!
+echo   !BL!  %ESC%[38;5;117m[42]%ESC%[0m  How do I see hidden files?!BR!
+echo   !BL!  %ESC%[38;5;117m[43]%ESC%[0m  What is the cloud?!BR!
+echo   !BL!  %ESC%[38;5;117m[44]%ESC%[0m  How do I share a file with someone?!BR!
+echo   !BL!  %ESC%[38;5;117m[45]%ESC%[0m  How do I take a screenshot?!BR!
+echo   !BL!  %ESC%[38;5;117m[46]%ESC%[0m  How do I print to PDF?!BR!
+echo   !BL!  %ESC%[38;5;117m[47]%ESC%[0m  What is the clipboard?!BR!
+echo   !BL!  %ESC%[38;5;117m[48]%ESC%[0m  How do I undo a file I deleted by mistake?!BR!
+echo   !BL!  %ESC%[38;5;117m[49]%ESC%[0m  How do I stop a frozen program?!BR!
+echo   !BL!  %ESC%[38;5;117m[50]%ESC%[0m  What is a virus?!BR!
+)
+if "!page!"=="6" (
+echo   !BL!  %ESC%[38;5;117m[51]%ESC%[0m  How do I run a virus scan?!BR!
+echo   !BL!  %ESC%[38;5;117m[52]%ESC%[0m  What is ransomware?!BR!
+echo   !BL!  %ESC%[38;5;117m[53]%ESC%[0m  Should I use a VPN?!BR!
+echo   !BL!  %ESC%[38;5;117m[54]%ESC%[0m  Is public wifi safe?!BR!
+echo   !BL!  %ESC%[38;5;117m[55]%ESC%[0m  How do I turn on Bluetooth?!BR!
+echo   !BL!  %ESC%[38;5;117m[56]%ESC%[0m  How do I connect headphones?!BR!
+echo   !BL!  %ESC%[38;5;117m[57]%ESC%[0m  How do I check what is using my memory?!BR!
+echo   !BL!  %ESC%[38;5;117m[58]%ESC%[0m  What is RAM?!BR!
+echo   !BL!  %ESC%[38;5;117m[59]%ESC%[0m  How much RAM do I need?!BR!
+echo   !BL!  %ESC%[38;5;117m[60]%ESC%[0m  What is defragmenting?!BR!
+)
+if "!page!"=="7" (
+echo   !BL!  %ESC%[38;5;117m[61]%ESC%[0m  How do I check my storage space?!BR!
+echo   !BL!  %ESC%[38;5;117m[62]%ESC%[0m  How do I speed up startup?!BR!
+echo   !BL!  %ESC%[38;5;117m[63]%ESC%[0m  How do I fix a slow browser?!BR!
+echo   !BL!  %ESC%[38;5;117m[64]%ESC%[0m  What is a browser extension?!BR!
+echo   !BL!  %ESC%[38;5;117m[65]%ESC%[0m  How do I clear my browser history?!BR!
+echo   !BL!  %ESC%[38;5;117m[66]%ESC%[0m  What is private browsing?!BR!
+echo   !BL!  %ESC%[38;5;117m[67]%ESC%[0m  How do I turn off notifications?!BR!
+echo   !BL!  %ESC%[38;5;117m[68]%ESC%[0m  What is focus assist?!BR!
+echo   !BL!  %ESC%[38;5;117m[69]%ESC%[0m  How do I change the wallpaper?!BR!
+echo   !BL!  %ESC%[38;5;117m[70]%ESC%[0m  How do I set a timer or alarm?!BR!
+)
+if "!page!"=="8" (
+echo   !BL!  %ESC%[38;5;117m[71]%ESC%[0m  How do I use the calculator?!BR!
+echo   !BL!  %ESC%[38;5;117m[72]%ESC%[0m  How do I open Paint?!BR!
+echo   !BL!  %ESC%[38;5;117m[73]%ESC%[0m  How do I save a Word document?!BR!
+echo   !BL!  %ESC%[38;5;117m[74]%ESC%[0m  How do I make text bold in Word?!BR!
+echo   !BL!  %ESC%[38;5;117m[75]%ESC%[0m  How do I check spelling?!BR!
+echo   !BL!  %ESC%[38;5;117m[76]%ESC%[0m  What is Excel?!BR!
+echo   !BL!  %ESC%[38;5;117m[77]%ESC%[0m  How do I add numbers in Excel?!BR!
+echo   !BL!  %ESC%[38;5;117m[78]%ESC%[0m  How do I stay safe with email?!BR!
+echo   !BL!  %ESC%[38;5;117m[79]%ESC%[0m  How do I search Google better?!BR!
+echo   !BL!  %ESC%[38;5;117m[80]%ESC%[0m  How do I check a link is safe?!BR!
+)
+if "!page!"=="9" (
+echo   !BL!  %ESC%[38;5;117m[81]%ESC%[0m  What is a cookie?!BR!
+echo   !BL!  %ESC%[38;5;117m[82]%ESC%[0m  How do I block annoying ads?!BR!
+echo   !BL!  %ESC%[38;5;117m[83]%ESC%[0m  What is Microsoft Edge?!BR!
+echo   !BL!  %ESC%[38;5;117m[84]%ESC%[0m  How do I make text bigger on a website?!BR!
+echo   !BL!  %ESC%[38;5;117m[85]%ESC%[0m  How do I save a website for later?!BR!
+echo   !BL!  %ESC%[38;5;117m[86]%ESC%[0m  How do I update my apps?!BR!
+echo   !BL!  %ESC%[38;5;117m[87]%ESC%[0m  What is the Microsoft Store?!BR!
+echo   !BL!  %ESC%[38;5;117m[88]%ESC%[0m  How do I uninstall a program?!BR!
+echo   !BL!  %ESC%[38;5;117m[89]%ESC%[0m  Why does my !dev! take long to start?!BR!
+echo   !BL!  %ESC%[38;5;117m[90]%ESC%[0m  What is a restore point?!BR!
+)
+if "!page!"=="10" (
+echo   !BL!  %ESC%[38;5;117m[91]%ESC%[0m  How do I restore my computer?!BR!
+echo   !BL!  %ESC%[38;5;117m[92]%ESC%[0m  What is safe mode?!BR!
+echo   !BL!  %ESC%[38;5;117m[93]%ESC%[0m  What do I do if I see a blue screen?!BR!
+echo   !BL!  %ESC%[38;5;117m[94]%ESC%[0m  Is it safe if a caller offers to fix my computer?!BR!
+echo   !BL!  %ESC%[38;5;117m[95]%ESC%[0m  How do I move my photos to another drive?!BR!
+echo   !BL!  %ESC%[38;5;117m[96]%ESC%[0m  What is a shortcut on the desktop?!BR!
+echo   !BL!  %ESC%[38;5;117m[97]%ESC%[0m  How do I empty the Recycle Bin?!BR!
+echo   !BL!  %ESC%[38;5;117m[98]%ESC%[0m  How do I change the date or time zone?!BR!
+echo   !BL!  %ESC%[38;5;117m[99]%ESC%[0m  How do I turn on night light?!BR!
+echo   !BL!  %ESC%[38;5;117m[100]%ESC%[0m  How do I lock my computer when I step away?!BR!
+)
+call :box_sec "PAGE !page! OF 10"
+echo   !BL!  %ESC%[38;5;117mN%ESC%[0m next page    %ESC%[38;5;117mP%ESC%[0m previous page    %ESC%[38;5;203m0%ESC%[0m back to menu!BR!
+call :box_bot
+echo.
+set "ans="
+set /p "ans=Type a question number 1 to 100, UIH, N, P or 0: "
+if "!ans!"=="" goto assistant_page
+if /i "!ans!"=="0" goto draw_menu
+if /i "!ans!"=="uih" goto uih
+if /i "!ans!"=="n" (
+    if !page! lss 10 set /a page+=1
+    goto assistant_page
+)
+if /i "!ans!"=="p" (
+    if !page! gtr 1 set /a page-=1
+    goto assistant_page
+)
+echo !ans!| findstr /r "^[1-9][0-9]*$" >nul || goto a_invalid
+if !ans! gtr 100 goto a_invalid
+goto a_!ans!
+
+
+:: ---------- UIH: the UnInstall Helper (the PowerShell part is UIH at the bottom) ----------
+:uih
+call :log "opened UIH, the uninstall helper"
+call :run_ps UIH
+goto assistant_page
+:show_question
+cls
+echo.
+echo.
+call :theme 44 30
+call :box_top "ASSISTANT"
+call :box_blank
+echo   !BL!  %ESC%[38;5;221mQ: %~1%ESC%[0m!BR!
+call :box_sec "ANSWER"
+exit /b
+
+
+
+:a_1
+call :show_question "Why is my !dev! slow?"
+echo   !BL!  A: Your !dev! might be slow for several reasons:!BR!
+echo   !BL!     - Too many apps start when you turn it on!BR!
+echo   !BL!     - Not enough free disk space (keep 15 percent free)!BR!
+echo   !BL!     - Dust blocking the vents causing heat!BR!
+echo   !BL!     - Browser has too many tabs or extensions!BR!
+echo   !BL!     - An app is using all the memory!BR!
+echo   !BL!     - The hard drive is old and getting slow!BR!
+echo   !BL!!BR!
+echo   !BL!  Start by closing extra browser tabs, then open the Task!BR!
+echo   !BL!  Manager (option 2) and look for which app is using the!BR!
+echo   !BL!  most memory or CPU, then end it^^!!BR!
+goto a_done
+
+:a_2
+call :show_question "How do I speed it up?"
+echo   !BL!  A: Here are the best ways to speed up your !dev!:!BR!
+echo   !BL!     1. Restart it once a week to clear the memory!BR!
+echo   !BL!     2. Turn off startup apps in Task Manager startup tab!BR!
+echo   !BL!     3. Empty the Recycle Bin and delete old files!BR!
+echo   !BL!     4. Run Disk Cleanup from the start menu!BR!
+echo   !BL!     5. Uninstall apps you never use!BR!
+echo   !BL!     6. Keep Windows updated!BR!
+echo   !BL!     7. Run a Windows Security scan for viruses!BR!
+echo   !BL!     !a2_line8!!BR!
+echo   !BL!!BR!
+echo   !BL!  The tips the software shows cover these too^^!!BR!
+goto a_done
+
+:a_3
+if "!device!"=="desktop" goto a_3d
+call :show_question "Why does my laptop get hot?"
+echo   !BL!  A: Laptops get hot for a few common reasons:!BR!
+echo   !BL!     - Vents are blocked by a bed, pillow or papers!BR!
+echo   !BL!     - Dust has built up inside over time!BR!
+echo   !BL!     - A heavy program like a game or video is running!BR!
+echo   !BL!     - The thermal paste inside is old!BR!
+echo   !BL!     - The battery is old or swelling!BR!
+echo   !BL!     - The room temperature is very hot!BR!
+echo   !BL!!BR!
+echo   !BL!  Keep the laptop on a hard flat surface so air can flow!BR!
+echo   !BL!  under it. If its always hot, take it to a technician to!BR!
+echo   !BL!  clean the inside dust safely^^!!BR!
+goto a_done
+
+:a_3d
+call :show_question "Why does my computer get hot?"
+echo   !BL!  A: Computers get hot for a few common reasons:!BR!
+echo   !BL!     - Dust has built up in the fans and vents!BR!
+echo   !BL!     - The case is in a tight spot with no air flow!BR!
+echo   !BL!     - A fan is slow or has stopped working!BR!
+echo   !BL!     - A heavy program like a game or video is running!BR!
+echo   !BL!     - The thermal paste on the processor is old!BR!
+echo   !BL!     - The room temperature is very hot!BR!
+echo   !BL!!BR!
+echo   !BL!  Keep the computer in an open spot with space around it!BR!
+echo   !BL!  and clean the dust from the fans with compressed air!BR!
+echo   !BL!  while it is off and unplugged. If its always hot, ask a!BR!
+echo   !BL!  technician to check the fans safely.!BR!
+goto a_done
+
+:a_4
+call :show_question "What is the Recycle Bin?"
+echo   !BL!  A: The Recycle Bin is a safety net for deleted files^^!!BR!
+echo   !BL!!BR!
+echo   !BL!  When you delete a file, Windows does not remove it right!BR!
+echo   !BL!  away. It moves the file to the Recycle Bin so you can!BR!
+echo   !BL!  get it back if you change your mind.!BR!
+echo   !BL!!BR!
+echo   !BL!  Open it from the desktop or from option 1 here.!BR!
+echo   !BL!  To really remove files and free up space, right-click!BR!
+echo   !BL!  the bin and choose Empty Recycle Bin.!BR!
+echo   !BL!!BR!
+echo   !BL!  Files there still take space on your disk^^!!BR!
+goto a_done
+
+:a_5
+call :show_question "What is Task Manager?"
+echo   !BL!  A: Task Manager shows whats running on your !dev!!BR!
+echo   !BL!!BR!
+echo   !BL!  It has these useful tabs:!BR!
+echo   !BL!     - Processes: all running apps and their memory use!BR!
+echo   !BL!     - Performance: live graphs of CPU, memory and disk!BR!
+echo   !BL!     - Startup: apps that run when you turn on the !dev!!BR!
+echo   !BL!     - Users: whos signed in and what they use!BR!
+echo   !BL!!BR!
+echo   !BL!  If the !dev! is slow, open it with Ctrl+Shift+Esc or!BR!
+echo   !BL!  with option 2, find the app using the most memory or!BR!
+echo   !BL!  CPU, then click End Task to close it^^!!BR!
+goto a_done
+
+:a_6
+call :show_question "How often should I restart?"
+echo   !BL!  A: Restart your !dev! at least once or twice a week!BR!
+echo   !BL!!BR!
+echo   !BL!  Why restarting helps:!BR!
+echo   !BL!     - Clears memory of leftover junk!BR!
+echo   !BL!     - Finishes Windows updates waiting to install!BR!
+echo   !BL!     - Closes apps that are stuck!BR!
+echo   !BL!     - Fixes small bugs that build up over time!BR!
+echo   !BL!     - Lets drivers refresh and work better!BR!
+echo   !BL!!BR!
+echo   !BL!  Dont just put it to sleep every day, do a full restart^^!!BR!
+echo   !BL!  Save your work first.!BR!
+goto a_done
+
+:a_7
+if "!device!"=="desktop" goto a_7d
+call :show_question "How can I save battery?"
+echo   !BL!  A: Make the battery last longer with these tricks:!BR!
+echo   !BL!     - Lower the screen brightness (biggest saver^^!)!BR!
+echo   !BL!     - Turn on Battery Saver mode below 30 percent!BR!
+echo   !BL!     - Close apps you are not using!BR!
+echo   !BL!     - Turn off Bluetooth and WiFi when not needed!BR!
+echo   !BL!     - Dont run heavy apps on battery power!BR!
+echo   !BL!     - Avoid very hot or very cold temperatures!BR!
+echo   !BL!     - Replace the battery after 3 to 5 years!BR!
+echo   !BL!!BR!
+echo   !BL!  To make the battery last for years, dont always charge!BR!
+echo   !BL!  all the way to 100 percent^^!!BR!
+goto a_done
+
+:a_7d
+call :show_question "How can I save power?"
+echo   !BL!  A: Use less electricity with these tricks:!BR!
+echo   !BL!     - Turn off the monitor when you leave!BR!
+echo   !BL!     - Use Sleep mode when you step away for a while!BR!
+echo   !BL!     - Lower the screen brightness!BR!
+echo   !BL!     - Close apps you are not using!BR!
+echo   !BL!     - Dont leave heavy apps or games running for nothing!BR!
+echo   !BL!     - Switch off the power strip at night!BR!
+echo   !BL!     - Unplug chargers and extras you dont use!BR!
+echo   !BL!!BR!
+echo   !BL!  Sleep mode and turning the monitor off save the most.!BR!
+goto a_done
+
+:a_8
+call :show_question "What is an SSD?"
+echo   !BL!  A: An SSD is a Solid State Drive, a fast type of storage^^!!BR!
+echo   !BL!!BR!
+echo   !BL!  Compared to the older HDD hard drive:!BR!
+echo   !BL!     - SSD opens apps 3 to 10 times faster!BR!
+echo   !BL!     !a8_line!!BR!
+echo   !BL!     - SSD does not break from small bumps!BR!
+echo   !BL!     - SSD costs a bit more per GB but prices keep dropping!BR!
+echo   !BL!!BR!
+echo   !BL!  If your !dev! still has an old HDD, upgrading to an SSD!BR!
+echo   !BL!  will make it feel like a brand new computer^^!!BR!
+echo   !BL!  Ask a technician for help if you want to upgrade.!BR!
+goto a_done
+
+:a_9
+call :show_question "How do I protect from viruses?"
+echo   !BL!  A: Good news, Windows has free protection built in^^!!BR!
+echo   !BL!!BR!
+echo   !BL!  Steps to stay safe:!BR!
+echo   !BL!     1. Keep Windows Security turned on!BR!
+echo   !BL!     2. Keep Windows and apps up to date!BR!
+echo   !BL!     3. Only download apps from official sites!BR!
+echo   !BL!     4. Dont open email attachments from strangers!BR!
+echo   !BL!     5. Dont click weird popups or fake warnings!BR!
+echo   !BL!     6. Be careful with USB drives from other people!BR!
+echo   !BL!     7. Dont install two antivirus apps at the same time!BR!
+echo   !BL!!BR!
+echo   !BL!  Windows Defender is enough for most people. Keep it on^^!!BR!
+goto a_done
+
+:a_10
+call :show_question "Should I update Windows?"
+echo   !BL!  A: Yes^^! Keeping Windows updated is really important.!BR!
+echo   !BL!!BR!
+echo   !BL!  Updates give you:!BR!
+echo   !BL!     - Security fixes for new viruses and problems!BR!
+echo   !BL!     - Bug fixes that make the !dev! more stable!BR!
+echo   !BL!     - New features and settings!BR!
+echo   !BL!     - Better driver support!BR!
+echo   !BL!     - Sometimes faster performance!BR!
+echo   !BL!!BR!
+echo   !BL!  Updates can take a while but try to install them weekly.!BR!
+echo   !BL!  Check: Settings ^> Windows Update ^> Check for Updates!BR!
+echo   !BL!  Also look at Optional Updates for newer drivers^^!!BR!
+goto a_done
+
+:a_11
+call :show_question "How do I backup my files?"
+echo   !BL!  A: Backing up protects you if the !dev! dies or is lost!BR!
+echo   !BL!!BR!
+echo   !BL!  Easy ways to backup:!BR!
+echo   !BL!     1. OneDrive: automatic cloud backup, 5 GB free!BR!
+echo   !BL!     2. External hard drive: copy folders monthly!BR!
+echo   !BL!     3. USB stick: good for small important files!BR!
+echo   !BL!     4. Google Drive or Dropbox: more cloud options!BR!
+echo   !BL!     5. Keep 2 copies in different places!BR!
+echo   !BL!!BR!
+echo   !BL!  Dont wait for a problem to backup^^!!BR!
+echo   !BL!  Important stuff: photos, documents, work files.!BR!
+goto a_done
+
+:a_12
+call :show_question "What is OneDrive?"
+echo   !BL!  A: OneDrive is Microsofts cloud storage, built into Windows^^!!BR!
+echo   !BL!!BR!
+echo   !BL!  What it does:!BR!
+echo   !BL!     - Backs up Documents, Pictures and Desktop!BR!
+echo   !BL!     - Lets you reach files from any device!BR!
+echo   !BL!     - Shares files easily with family or coworkers!BR!
+echo   !BL!     - Protects files if the !dev! breaks!BR!
+echo   !BL!!BR!
+echo   !BL!  Free plan: 5 GB!BR!
+echo   !BL!  Microsoft 365: 1 TB (plenty of space^^!)!BR!
+echo   !BL!!BR!
+echo   !BL!  If the !dev! feels slow, pause OneDrive sync for a bit!BR!
+goto a_done
+
+:a_13
+call :show_question "How do I check my firewall?"
+echo   !BL!  A: Search Windows Security in the start menu.!BR!
+echo   !BL!     Open Firewall and network protection.!BR!
+echo   !BL!     Each network should say On. Keep it on.!BR!
+goto a_done
+
+:a_14
+call :show_question "What is a password manager?"
+echo   !BL!  A: It is an app that stores all your passwords in one safe place.!BR!
+echo   !BL!     You only remember one strong master password.!BR!
+echo   !BL!     Microsoft Edge and Google Password Manager both have one built in.!BR!
+goto a_done
+
+:a_15
+call :show_question "How do I make a strong password?"
+echo   !BL!  A: Use at least 12 characters.!BR!
+echo   !BL!     Mix long words with numbers and symbols.!BR!
+echo   !BL!     Never use the same password on two important sites.!BR!
+goto a_done
+
+:a_16
+call :show_question "What is two step login?"
+echo   !BL!  A: It asks for a code from your phone after your password.!BR!
+echo   !BL!     Even if someone learns your password they still cannot log in.!BR!
+echo   !BL!     Turn it on for email and bank apps first.!BR!
+goto a_done
+
+:a_17
+call :show_question "How do I know if a website is safe?"
+echo   !BL!  A: Look for https and a padlock near the address bar.!BR!
+echo   !BL!     Check the spelling of the web address carefully.!BR!
+echo   !BL!     Be careful with login pages that came from an email link.!BR!
+goto a_done
+
+:a_18
+call :show_question "What is phishing?"
+echo   !BL!  A: Phishing is a fake message that tries to trick you.!BR!
+echo   !BL!     It wants your password, your card or your codes.!BR!
+echo   !BL!     Banks never ask for your password by email. Go to the site yourself.!BR!
+goto a_done
+
+:a_19
+call :show_question "How do I stop pop ups?"
+echo   !BL!  A: Do not click inside the pop up or its buttons.!BR!
+echo   !BL!     Close the browser tab from the small X at the top.!BR!
+echo   !BL!     Never install anything a pop up offers you.!BR!
+goto a_done
+
+:a_20
+call :show_question "What is Windows Hello?"
+echo   !BL!  A: It lets you sign in with a PIN, your face or your fingerprint.!BR!
+echo   !BL!     It is faster than typing a password every time.!BR!
+echo   !BL!     Find it in settings under accounts, then sign in options.!BR!
+goto a_done
+
+:a_21
+call :show_question "How do I change my Windows password?"
+echo   !BL!  A: Open settings, accounts, then sign in options.!BR!
+echo   !BL!     Choose password and follow the steps.!BR!
+echo   !BL!     Write the new password down somewhere safe.!BR!
+goto a_done
+
+:a_22
+call :show_question "Why is my wifi slow?"
+echo   !BL!  A: Move closer to the router or remove walls between you.!BR!
+echo   !BL!     Restart the router and then your !dev!.!BR!
+echo   !BL!     Check that no other device is downloading big files.!BR!
+goto a_done
+
+:a_23
+call :show_question "How do I connect to wifi?"
+echo   !BL!  A: Click the wifi icon in the bottom right corner.!BR!
+echo   !BL!     Pick your network name and type the password.!BR!
+echo   !BL!     Tick connect automatically if it is your home network.!BR!
+goto a_done
+
+:a_24
+call :show_question "What is a router?"
+echo   !BL!  A: A router sends your internet around your home.!BR!
+echo   !BL!     It gives wifi to your phone and your !dev!.!BR!
+echo   !BL!     Restart it if the internet stops working.!BR!
+goto a_done
+
+:a_25
+call :show_question "How do I fix no internet?"
+echo   !BL!  A: Check the cables and the lights on the router.!BR!
+echo   !BL!     Restart the router, then your !dev!.!BR!
+echo   !BL!     Open settings, network and internet, then run the troubleshooter.!BR!
+goto a_done
+
+:a_26
+call :show_question "How do I add a printer?"
+echo   !BL!  A: Turn on the printer and connect it to your wifi.!BR!
+echo   !BL!     Open settings, bluetooth and devices, then printers and scanners.!BR!
+echo   !BL!     Choose add device and pick your printer from the list.!BR!
+goto a_done
+
+:a_27
+call :show_question "Why is my printer not printing?"
+echo   !BL!  A: Check it has paper and ink.!BR!
+echo   !BL!     Turn the printer off and on again.!BR!
+echo   !BL!     Clear old jobs from the print queue and try once more.!BR!
+goto a_done
+
+:a_28
+call :show_question "How do I scan a document?"
+echo   !BL!  A: Open the Windows Scan app from the start menu.!BR!
+echo   !BL!     Place the paper face down on the glass.!BR!
+echo   !BL!     Press scan and save the file somewhere you can find it.!BR!
+goto a_done
+
+:a_29
+call :show_question "What is a driver?"
+echo   !BL!  A: A driver lets Windows talk to a part like your printer or sound.!BR!
+echo   !BL!     A bad driver can cause crashes or missing sound.!BR!
+echo   !BL!     Keep drivers updated in Windows Update optional updates.!BR!
+goto a_done
+
+:a_30
+call :show_question "How do I update drivers?"
+echo   !BL!  A: Open settings, Windows Update, then advanced options.!BR!
+echo   !BL!     Choose optional updates and install the driver updates.!BR!
+echo   !BL!     For graphics, the maker website can have newer ones.!BR!
+goto a_done
+
+:a_31
+call :show_question "Why is there no sound?"
+echo   !BL!  A: Check the volume and that the speaker is not muted.!BR!
+echo   !BL!     Right click the sound icon and open sound settings.!BR!
+echo   !BL!     Pick the right output device from the list.!BR!
+goto a_done
+
+:a_32
+call :show_question "How do I change the brightness?"
+echo   !BL!  A: Click the quick settings icon in the bottom right corner.!BR!
+echo   !BL!     Drag the brightness slider to the level you like.!BR!
+echo   !BL!     Lower brightness saves power on a !dev!.!BR!
+goto a_done
+
+:a_33
+call :show_question "Why is my screen too small or too big?"
+echo   !BL!  A: Open settings, system, then display.!BR!
+echo   !BL!     Change the scale or resolution.!BR!
+echo   !BL!     Pick the setting marked recommended for your screen.!BR!
+goto a_done
+
+:a_34
+call :show_question "How do I hide the taskbar?"
+echo   !BL!  A: Right click the taskbar and open taskbar settings.!BR!
+echo   !BL!     Turn on automatically hide the taskbar.!BR!
+echo   !BL!     Move the mouse to the bottom edge to show it again.!BR!
+goto a_done
+
+:a_35
+call :show_question "How do I create a new folder?"
+echo   !BL!  A: Open File Explorer and go to where you want it.!BR!
+echo   !BL!     Right click an empty space and choose new, then folder.!BR!
+echo   !BL!     Type a clear name and press Enter.!BR!
+goto a_done
+
+:a_36
+call :show_question "How do I find a lost file?"
+echo   !BL!  A: Open File Explorer and type part of the name in the search box.!BR!
+echo   !BL!     Check Recent files and the Downloads folder.!BR!
+echo   !BL!     Search in OneDrive too if you save files there.!BR!
+goto a_done
+
+:a_37
+call :show_question "What is a file extension?"
+echo   !BL!  A: It is the part after the dot, like docx or jpg.!BR!
+echo   !BL!     It tells Windows what kind of file it is.!BR!
+echo   !BL!     Do not change it unless you know what you are doing.!BR!
+goto a_done
+
+:a_38
+call :show_question "How do I copy a file to a USB stick?"
+echo   !BL!  A: Plug in the USB stick and open File Explorer.!BR!
+echo   !BL!     Copy the file, then paste it into the USB drive.!BR!
+echo   !BL!     Eject the stick safely before you pull it out.!BR!
+goto a_done
+
+:a_39
+call :show_question "How do I eject a USB safely?"
+echo   !BL!  A: Click the small arrow near the clock.!BR!
+echo   !BL!     Click the USB icon and choose eject.!BR!
+echo   !BL!     Wait for the message, then remove the stick.!BR!
+goto a_done
+
+:a_40
+call :show_question "What is a zip file?"
+echo   !BL!  A: A zip file squeezes files so they are smaller and easier to send.!BR!
+echo   !BL!     Right click a zipped folder and choose extract all to open it.!BR!
+echo   !BL!     To make one, right click files and choose compressed folder.!BR!
+goto a_done
+
+:a_41
+call :show_question "How do I rename a file?"
+echo   !BL!  A: Click the file once and press F2.!BR!
+echo   !BL!     Type the new name and press Enter.!BR!
+echo   !BL!     Keep the extension at the end, like docx or jpg.!BR!
+goto a_done
+
+:a_42
+call :show_question "How do I see hidden files?"
+echo   !BL!  A: Open File Explorer and go to the View menu.!BR!
+echo   !BL!     Turn on hidden items.!BR!
+echo   !BL!     Do not delete system files you do not recognize.!BR!
+goto a_done
+
+:a_43
+call :show_question "What is the cloud?"
+echo   !BL!  A: The cloud means your files are stored online in a safe place.!BR!
+echo   !BL!     OneDrive, Google Drive and Dropbox are examples.!BR!
+echo   !BL!     You can open the same files on other devices.!BR!
+goto a_done
+
+:a_44
+call :show_question "How do I share a file with someone?"
+echo   !BL!  A: Right click the file in OneDrive and choose share.!BR!
+echo   !BL!     Copy the link or type the email of the person.!BR!
+echo   !BL!     Only share with people you trust.!BR!
+goto a_done
+
+:a_45
+call :show_question "How do I take a screenshot?"
+echo   !BL!  A: Press Windows, Shift and S together.!BR!
+echo   !BL!     Drag over the part of the screen you want.!BR!
+echo   !BL!     Paste it into a document with ctrl and v.!BR!
+goto a_done
+
+:a_46
+call :show_question "How do I print to PDF?"
+echo   !BL!  A: Open the file and choose print.!BR!
+echo   !BL!     Pick Microsoft Print to PDF as the printer.!BR!
+echo   !BL!     Click print and choose where to save the file.!BR!
+goto a_done
+
+:a_47
+call :show_question "What is the clipboard?"
+echo   !BL!  A: It holds whatever you copied last so you can paste it.!BR!
+echo   !BL!     Press Windows and v to see your clipboard history.!BR!
+echo   !BL!     Turn it on in settings, system, clipboard first.!BR!
+goto a_done
+
+:a_48
+call :show_question "How do I undo a file I deleted by mistake?"
+echo   !BL!  A: Check the Recycle Bin first.!BR!
+echo   !BL!     Right click the file and choose restore.!BR!
+echo   !BL!     Files on a USB stick may not go to the bin, so act quickly.!BR!
+goto a_done
+
+:a_49
+call :show_question "How do I stop a frozen program?"
+echo   !BL!  A: Press ctrl, shift and escape to open task manager.!BR!
+echo   !BL!     Select the program and click end task.!BR!
+echo   !BL!     Save your work first if you can.!BR!
+goto a_done
+
+:a_50
+call :show_question "What is a virus?"
+echo   !BL!  A: A virus is harmful software that can slow or damage your files.!BR!
+echo   !BL!     Windows Security protects you for free.!BR!
+echo   !BL!     Keep it on and scan if something seems wrong.!BR!
+goto a_done
+
+:a_51
+call :show_question "How do I run a virus scan?"
+echo   !BL!  A: Open Windows Security and choose virus and threat protection.!BR!
+echo   !BL!     Click quick scan and wait for it to finish.!BR!
+echo   !BL!     Follow any steps it shows you.!BR!
+goto a_done
+
+:a_52
+call :show_question "What is ransomware?"
+echo   !BL!  A: Ransomware locks your files and asks for money to open them.!BR!
+echo   !BL!     Keep backups on a separate drive or in the cloud.!BR!
+echo   !BL!     Never pay, and tell a trusted person right away.!BR!
+goto a_done
+
+:a_53
+call :show_question "Should I use a VPN?"
+echo   !BL!  A: A VPN hides your internet traffic and helps on public wifi.!BR!
+echo   !BL!     Only use one from a company you trust.!BR!
+echo   !BL!     You do not need it for normal home use.!BR!
+goto a_done
+
+:a_54
+call :show_question "Is public wifi safe?"
+echo   !BL!  A: Public wifi at cafes and airports can be watched by others.!BR!
+echo   !BL!     Avoid banking and passwords on it.!BR!
+echo   !BL!     Use your phone data for anything private.!BR!
+goto a_done
+
+:a_55
+call :show_question "How do I turn on Bluetooth?"
+echo   !BL!  A: Open settings, bluetooth and devices.!BR!
+echo   !BL!     Turn Bluetooth on.!BR!
+echo   !BL!     Choose add device to connect a new gadget.!BR!
+goto a_done
+
+:a_56
+call :show_question "How do I connect headphones?"
+echo   !BL!  A: Turn the headphones on in pairing mode.!BR!
+echo   !BL!     Choose add device in bluetooth settings and pick them.!BR!
+echo   !BL!     Then choose them as the sound output.!BR!
+goto a_done
+
+:a_57
+call :show_question "How do I check what is using my memory?"
+echo   !BL!  A: Open task manager and look at the Performance tab.!BR!
+echo   !BL!     Sort the Processes tab by memory to see the biggest apps.!BR!
+echo   !BL!     Close the apps you do not need.!BR!
+goto a_done
+
+:a_58
+call :show_question "What is RAM?"
+echo   !BL!  A: RAM is the short term memory that keeps open apps running.!BR!
+echo   !BL!     More RAM lets you open more things at once.!BR!
+echo   !BL!     Check yours in settings, system, about.!BR!
+goto a_done
+
+:a_59
+call :show_question "How much RAM do I need?"
+echo   !BL!  A: 8 GB is fine for browsing and documents.!BR!
+echo   !BL!     16 GB is better for games, photos and many open tabs.!BR!
+echo   !BL!     Check yours before you buy anything.!BR!
+goto a_done
+
+:a_60
+call :show_question "What is defragmenting?"
+echo   !BL!  A: It puts file pieces back together on old hard drives.!BR!
+echo   !BL!     SSDs do not need it, Windows handles them automatically.!BR!
+echo   !BL!     Use optimize drives from the start menu if you have a hard drive.!BR!
+goto a_done
+
+:a_61
+call :show_question "How do I check my storage space?"
+echo   !BL!  A: Open settings, system, storage.!BR!
+echo   !BL!     It shows what is filling up the drive.!BR!
+echo   !BL!     Remove large files you do not need.!BR!
+goto a_done
+
+:a_62
+call :show_question "How do I speed up startup?"
+echo   !BL!  A: Open task manager and go to the startup tab.!BR!
+echo   !BL!     Turn off apps you do not need when Windows starts.!BR!
+echo   !BL!     Restart to see the difference.!BR!
+goto a_done
+
+:a_63
+call :show_question "How do I fix a slow browser?"
+echo   !BL!  A: Close the tabs you are not using.!BR!
+echo   !BL!     Remove extensions you do not need.!BR!
+echo   !BL!     Clear the cache and restart the browser.!BR!
+goto a_done
+
+:a_64
+call :show_question "What is a browser extension?"
+echo   !BL!  A: It is a small add-on, like a blocker or a translator.!BR!
+echo   !BL!     Each one uses some memory and can slow the browser.!BR!
+echo   !BL!     Only install them from the official store.!BR!
+goto a_done
+
+:a_65
+call :show_question "How do I clear my browser history?"
+echo   !BL!  A: Press ctrl, shift and delete in most browsers.!BR!
+echo   !BL!     Choose the time range and the items to clear.!BR!
+echo   !BL!     Click clear now.!BR!
+goto a_done
+
+:a_66
+call :show_question "What is private browsing?"
+echo   !BL!  A: It is a private window that does not save history after you close it.!BR!
+echo   !BL!     It does not hide you from your internet provider or the websites.!BR!
+echo   !BL!     Use it on shared computers.!BR!
+goto a_done
+
+:a_67
+call :show_question "How do I turn off notifications?"
+echo   !BL!  A: Open settings, system, notifications.!BR!
+echo   !BL!     Turn off the apps you do not need.!BR!
+echo   !BL!     Use focus assist to quiet them for a while.!BR!
+goto a_done
+
+:a_68
+call :show_question "What is focus assist?"
+echo   !BL!  A: It hides notifications so you can concentrate.!BR!
+echo   !BL!     Turn it on in settings, system, focus.!BR!
+echo   !BL!     You can set it to switch on at certain times.!BR!
+goto a_done
+
+:a_69
+call :show_question "How do I change the wallpaper?"
+echo   !BL!  A: Right click the desktop and choose personalize.!BR!
+echo   !BL!     Pick a picture or a solid color.!BR!
+echo   !BL!     A calm picture helps the screen look clean.!BR!
+goto a_done
+
+:a_70
+call :show_question "How do I set a timer or alarm?"
+echo   !BL!  A: Open the Clock app from the start menu.!BR!
+echo   !BL!     Choose timer or alarm.!BR!
+echo   !BL!     Set the time and press start.!BR!
+goto a_done
+
+:a_71
+call :show_question "How do I use the calculator?"
+echo   !BL!  A: Open the Calculator app from the start menu.!BR!
+echo   !BL!     Use the keys on screen or your keyboard.!BR!
+echo   !BL!     Open the menu to pick scientific or another mode.!BR!
+goto a_done
+
+:a_72
+call :show_question "How do I open Paint?"
+echo   !BL!  A: Search for paint in the start menu and open it.!BR!
+echo   !BL!     Use the tools at the top to draw or add text.!BR!
+echo   !BL!     Save your picture with ctrl and s.!BR!
+goto a_done
+
+:a_73
+call :show_question "How do I save a Word document?"
+echo   !BL!  A: Press ctrl and s.!BR!
+echo   !BL!     Choose where to save it and give it a name.!BR!
+echo   !BL!     Save to OneDrive to reach it from other devices.!BR!
+goto a_done
+
+:a_74
+call :show_question "How do I make text bold in Word?"
+echo   !BL!  A: Select the words with your mouse.!BR!
+echo   !BL!     Press ctrl and b, or click the B button at the top.!BR!
+echo   !BL!     Press ctrl and b again to turn it off.!BR!
+goto a_done
+
+:a_75
+call :show_question "How do I check spelling?"
+echo   !BL!  A: Word and Edge underline mistakes with a red line.!BR!
+echo   !BL!     Right click the underlined word to see suggestions.!BR!
+echo   !BL!     Click the suggestion that fits.!BR!
+goto a_done
+
+:a_76
+call :show_question "What is Excel?"
+echo   !BL!  A: Excel is a program for numbers, lists and tables.!BR!
+echo   !BL!     It can add up totals and make charts.!BR!
+echo   !BL!     Free use is possible in the web browser.!BR!
+goto a_done
+
+:a_77
+call :show_question "How do I add numbers in Excel?"
+echo   !BL!  A: Click the cell where you want the total.!BR!
+echo   !BL!     Type equals, then SUM, then select the numbers.!BR!
+echo   !BL!     Press Enter to see the total.!BR!
+goto a_done
+
+:a_78
+call :show_question "How do I stay safe with email?"
+echo   !BL!  A: Do not open attachments from strangers.!BR!
+echo   !BL!     Check the sender address before you click a link.!BR!
+echo   !BL!     Turn on spam filtering in your email settings.!BR!
+goto a_done
+
+:a_79
+call :show_question "How do I search Google better?"
+echo   !BL!  A: Put exact words in quote marks to match them exactly.!BR!
+echo   !BL!     Use the tools button to filter results by date.!BR!
+echo   !BL!     Try a few different words if the first results are not useful.!BR!
+goto a_done
+
+:a_80
+call :show_question "How do I check a link is safe?"
+echo   !BL!  A: Hover over the link to see the real address.!BR!
+echo   !BL!     Check that it matches the company name.!BR!
+echo   !BL!     If unsure, type the address yourself instead.!BR!
+goto a_done
+
+:a_81
+call :show_question "What is a cookie?"
+echo   !BL!  A: A cookie is a small file a website saves to remember you.!BR!
+echo   !BL!     It keeps you logged in and remembers your settings.!BR!
+echo   !BL!     You can clear cookies in your browser settings.!BR!
+goto a_done
+
+:a_82
+call :show_question "How do I block annoying ads?"
+echo   !BL!  A: Turn on tracking prevention in Edge.!BR!
+echo   !BL!     Or add a trusted ad blocker from the official store.!BR!
+echo   !BL!     Only install ad blockers from the official store.!BR!
+goto a_done
+
+:a_83
+call :show_question "What is Microsoft Edge?"
+echo   !BL!  A: Edge is the browser that comes with Windows.!BR!
+echo   !BL!     It has safety checks and a reading mode built in.!BR!
+echo   !BL!     You can use Chrome or Firefox if you like them more.!BR!
+goto a_done
+
+:a_84
+call :show_question "How do I make text bigger on a website?"
+echo   !BL!  A: Hold ctrl and press plus to make it bigger.!BR!
+echo   !BL!     Hold ctrl and press minus to make it smaller.!BR!
+echo   !BL!     Press ctrl and zero to go back to normal.!BR!
+goto a_done
+
+:a_85
+call :show_question "How do I save a website for later?"
+echo   !BL!  A: Press ctrl and d in most browsers to bookmark it.!BR!
+echo   !BL!     Choose a folder to keep it in.!BR!
+echo   !BL!     Open the bookmarks bar to see them.!BR!
+goto a_done
+
+:a_86
+call :show_question "How do I update my apps?"
+echo   !BL!  A: Open the Microsoft Store and click library.!BR!
+echo   !BL!     Choose get updates.!BR!
+echo   !BL!     Keep the store open until it finishes.!BR!
+goto a_done
+
+:a_87
+call :show_question "What is the Microsoft Store?"
+echo   !BL!  A: It is where you find safe apps for Windows.!BR!
+echo   !BL!     Download apps there or from official company websites.!BR!
+echo   !BL!     Avoid copies from random sites.!BR!
+goto a_done
+
+:a_88
+call :show_question "How do I uninstall a program?"
+echo   !BL!  A: Open settings, apps, then installed apps.!BR!
+echo   !BL!     Find the program and click the three dots.!BR!
+echo   !BL!     Choose uninstall and follow the steps.!BR!
+goto a_done
+
+:a_89
+call :show_question "Why does my !dev! take long to start?"
+echo   !BL!  A: Too many startup apps are the most common reason.!BR!
+echo   !BL!     Turn off the ones you do not need in task manager.!BR!
+echo   !BL!     Restart once a week to keep things fresh.!BR!
+goto a_done
+
+:a_90
+call :show_question "What is a restore point?"
+echo   !BL!  A: It is a saved copy of your system settings you can go back to.!BR!
+echo   !BL!     Make one before a big install.!BR!
+echo   !BL!     Search create a restore point in the start menu.!BR!
+goto a_done
+
+:a_91
+call :show_question "How do I restore my computer?"
+echo   !BL!  A: Search recovery in the start menu.!BR!
+echo   !BL!     Choose open system restore and pick a restore point.!BR!
+echo   !BL!     Follow the steps and keep the power on.!BR!
+goto a_done
+
+:a_92
+call :show_question "What is safe mode?"
+echo   !BL!  A: Safe mode starts Windows with only the basic things loaded.!BR!
+echo   !BL!     Use it to find and remove problem software.!BR!
+echo   !BL!     Restart normally when you are done.!BR!
+goto a_done
+
+:a_93
+call :show_question "What do I do if I see a blue screen?"
+echo   !BL!  A: Write down the error code shown on it.!BR!
+echo   !BL!     Restart the computer and run Windows Update.!BR!
+echo   !BL!     If it keeps happening, ask a technician to check it.!BR!
+goto a_done
+
+:a_94
+call :show_question "Is it safe if a caller offers to fix my computer?"
+echo   !BL!  A: Real Microsoft or bank staff do not call asking for remote control.!BR!
+echo   !BL!     Hang up and call the number on the official website yourself.!BR!
+echo   !BL!     Never give codes or passwords over the phone.!BR!
+goto a_done
+
+:a_95
+call :show_question "How do I move my photos to another drive?"
+echo   !BL!  A: Open File Explorer and select the photos.!BR!
+echo   !BL!     Copy them, then paste them into the other drive.!BR!
+echo   !BL!     Check they opened fine before you delete the originals.!BR!
+goto a_done
+
+:a_96
+call :show_question "What is a shortcut on the desktop?"
+echo   !BL!  A: It is a small link that opens a program or file quickly.!BR!
+echo   !BL!     Right click a program and choose send to, then desktop shortcut.!BR!
+echo   !BL!     Deleting a shortcut does not delete the program itself.!BR!
+goto a_done
+
+:a_97
+call :show_question "How do I empty the Recycle Bin?"
+echo   !BL!  A: Right click the Recycle Bin on the desktop.!BR!
+echo   !BL!     Choose empty recycle bin.!BR!
+echo   !BL!     Check it first, because those files are gone for good.!BR!
+goto a_done
+
+:a_98
+call :show_question "How do I change the date or time zone?"
+echo   !BL!  A: Open settings, time and language, then date and time.!BR!
+echo   !BL!     Turn on set time automatically.!BR!
+echo   !BL!     Pick your time zone from the list if it is wrong.!BR!
+goto a_done
+
+:a_99
+call :show_question "How do I turn on night light?"
+echo   !BL!  A: Open settings, system, display.!BR!
+echo   !BL!     Turn on night light.!BR!
+echo   !BL!     Set a schedule so it turns on by itself at night.!BR!
+goto a_done
+
+:a_100
+call :show_question "How do I lock my computer when I step away?"
+echo   !BL!  A: Press Windows and L together.!BR!
+echo   !BL!     Or choose sign out from the start menu.!BR!
+echo   !BL!     Use a PIN or Windows Hello so signing back in is quick.!BR!
+goto a_done
+
+:a_done
+call :box_bot
+call :press_key
+goto assistant_page
+
+:a_invalid
+echo.
+echo %ESC%[38;5;203minvalid! please type one of the numbers from the list%ESC%[0m
+call :wait 150
+goto assistant_page
+
+
+:: Flashes the red message under everything: 8 steps of 0.25 seconds = 2 seconds
+:invalid_key
+set "flash_msg=!invalid_msg!"
+set "flash_return=ask_key"
+goto flash_start
+
+:invalid_list_key
+set "flash_msg=!invalid_list_msg!"
+set "flash_return=ask_list_key"
+
+:flash_start
+set "flash_step=0"
+:: Only the first flash gets the beep
+set "flash_beep=%BEL%"
+
+:flash_loop
+set /a "flash_step+=1"
+set /a "flash_on=flash_step %% 2"
+:: Odd steps print the red text, even steps wipe it so it goes black
+if !flash_on! equ 1 echo %ESC%[38;5;203m!flash_msg!%ESC%[0m%ESC%[1A%flash_beep%
+set "flash_beep="
+if !flash_on! equ 0 echo %ESC%[2K%ESC%[1A
+if "%flash_return%"=="ask_key" call :draw_clock
+call :wait 25
+if !flash_step! lss 8 goto flash_loop
+
+:: Wipe the message, then wait for another key
+echo %ESC%[2K%ESC%[1A
+goto %flash_return%
+
+:exit_app
+call :log "PC Tips closed"
+del /q "%RESULTS_FILE%" 2>nul
+:: msg is not included in Windows Home, so show the text here if it fails
+msg * !exit_msg! 2>nul || (
+    echo.
+    echo !exit_msg!
+    echo.
+    pause
+)
+endlocal
+endlocal
+exit /b
+
+
+
+:: ---------- UI kit: every box on every screen is drawn by these ----------
+:: Usage: call :theme bordercolour titlecolour   (256 colour numbers)
+:: Sets BL and BR, the left and right borders, so a box line is: echo   !BL!  text!BR!
+:: BR jumps to column 88 first, so the right border always lines up.
+:theme
+set "TC=%~1"
+set "TB=%~2"
+set "BL=%ESC%[38;5;%~1m%ESC%(0x%ESC%(B%ESC%[0m"
+set "BR=%ESC%[88G%ESC%[38;5;%~1m%ESC%(0x%ESC%(B%ESC%[0m"
+exit /b
+
+:: Top of a box with the title in a coloured chip. Usage: call :box_top "TITLE"
+:box_top
+echo   %ESC%[38;5;!TC!m%ESC%(0l!HL!k%ESC%(B%ESC%[0m%ESC%[6G%ESC%[48;5;!TB!m%ESC%[38;5;231;1m %~1 %ESC%[0m
+exit /b
+
+:: A divider inside a box with a small heading. Usage: call :box_sec "HEADING"
+:box_sec
+echo   %ESC%[38;5;!TC!m%ESC%(0t!HL!u%ESC%(B%ESC%[0m%ESC%[6G%ESC%[38;5;!TC!;1m %~1 %ESC%[0m
+exit /b
+
+:: A divider with a title chip and a heading, to start a new part inside the same box
+:: Usage: call :box_join "TITLE" "HEADING"
+:box_join
+echo   %ESC%[38;5;!TC!m%ESC%(0t!HL!u%ESC%(B%ESC%[0m%ESC%[6G%ESC%[48;5;!TB!m%ESC%[38;5;231;1m %~1 %ESC%[0m%ESC%[38;5;!TC!m%ESC%(0q%ESC%(B %ESC%[38;5;!TC!;1m%~2 %ESC%[0m
+exit /b
+
+:box_bot
+echo   %ESC%[38;5;!TC!m%ESC%(0m!HL!j%ESC%(B%ESC%[0m
+exit /b
+
+:box_blank
+echo   !BL!!BR!
+exit /b
+
+:: One option line. Usage: call :opt key keycolour "Name" "what it does" [textcolour] [ON or OFF]
+:: The key, the name and the description each start at their own column, so they always line up.
+:opt
+set "o_nc=231"
+set "o_dc=246"
+if not "%~5"=="" (
+    set "o_nc=%~5"
+    set "o_dc=%~5"
+)
+set "o_badge="
+if /i "%~6"=="ON" set "o_badge=%ESC%[73G%ESC%[48;5;28m%ESC%[38;5;231;1m  ON  %ESC%[0m"
+if /i "%~6"=="OFF" set "o_badge=%ESC%[73G%ESC%[48;5;238m%ESC%[38;5;250;1m OFF  %ESC%[0m"
+echo   !BL!  %ESC%[38;5;%~2;1m[%~1]%ESC%[0m%ESC%[12G%ESC%[38;5;!o_nc!m%~3%ESC%[0m%ESC%[33G%ESC%[38;5;!o_dc!m%~4%ESC%[0m!o_badge!!BR!
+exit /b
+
+:: Splits the text in the variable that is named into wrap1 and wrap2, at a space, 78 letters a line at most
+:: Usage: call :wrap tip5
+:wrap
+set "w_t=!%~1!"
+set "wrap1=!w_t!"
+set "wrap2="
+if "!w_t:~78!"=="" exit /b
+set "w_cut="
+for /l %%i in (78,-1,20) do if not defined w_cut if "!w_t:~%%i,1!"==" " set "w_cut=%%i"
+if not defined w_cut set "w_cut=78"
+set /a "w_next=w_cut+1"
+for /f "tokens=1,2" %%a in ("!w_cut! !w_next!") do (
+    set "wrap1=!w_t:~0,%%a!"
+    set "wrap2=!w_t:~%%b!"
+)
+exit /b
+
+:: Shows the check results two to a line, the name in grey and the result in white
+:status_rows
+for /l %%k in (1,1,10) do set "r%%k="
+set "rc=0"
+for /f "usebackq tokens=* delims=" %%L in ("%RESULTS_FILE%") do (
+    set /a rc+=1
+    set "r!rc!=%%L"
+)
+for /l %%i in (1,2,!rc!) do (
+    set /a "j=%%i+1"
+    call :cell %%i
+    set "left=!cell!"
+    call :cell !j!
+    echo   !BL!  !left!%ESC%[47G!cell!!BR!
+)
+exit /b
+
+:: Makes the coloured text for check result number %1 into cell (cut to 40 letters so 2 fit)
+:cell
+set "cell="
+set "c_raw=!r%~1!"
+if not defined c_raw exit /b
+set "c_raw=!c_raw:~0,40!"
+for /f "tokens=1,* delims=:" %%a in ("!c_raw!") do set "cell=%ESC%[38;5;246m%%a:%ESC%[38;5;231m%%b%ESC%[0m"
+exit /b
+
+:: Builds one row of the PC TIPS logo: every # becomes a coloured block, every . a gap
+:build_logo
+set "px=%ESC%[48;5;!lc%~1!m  %ESC%[49m"
+set "lr=!lg%~1!"
+for %%p in ("!px!") do set "lr=!lr:#=%%~p!"
+set "lr=!lr:.=  !"
+set "logo%~1=!lr!"
+exit /b
+
+:: Runs one of the PowerShell parts at the bottom of this file, with the shared box drawing part first
+:: Usage: call :run_ps NAME   (runs the part between #NAME_CODE and #END_NAME)
+:run_ps
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$s = Get-Content -LiteralPath $env:BAT_PATH -Raw; function Part($n) { $i = $s.LastIndexOf('#' + $n + '_CODE'); $j = $s.LastIndexOf('#END_' + $n); if ($i -ge 0 -and $j -gt $i) { $s.Substring($i, $j - $i) } }; Invoke-Expression ((Part 'PSUI') + [Environment]::NewLine + (Part '%~1'))"
+exit /b
+:: Waits for any key before going back
+:press_key
+echo.
+echo   %ESC%[38;5;246mpress any key to go back...%ESC%[0m
+pause >nul
+exit /b
+
+
+:: ---------- Shows the progress bar window ----------
+:: Usage: call :progress seconds "text|another text" [checks]
+:: It runs the PowerShell code at the bottom of this file. If PowerShell is
+:: blocked on this laptop, it shows the text and waits the same time instead.
+:progress
+cls
+set "BAR_SECONDS=%~1"
+set "BAR_TEXT=%~2"
+set "BAR_CHECKS=%~3"
+set "BAR_DEVICE=%device%"
+powershell -NoProfile -Command "$s = Get-Content -LiteralPath $env:BAT_PATH -Raw; Invoke-Expression $s.Substring($s.LastIndexOf('#PS_CODE'))" 2>nul || (
+    for /f "delims=|" %%t in ("%~2") do echo   %%t...
+    timeout /t %~1 /nobreak >nul
+)
+exit /b
+
+
+:: ---------- Draws the live date and time on the top line, then puts the cursor back ----------
+:draw_clock
+if not "%date%"=="%known_date%" call :update_date
+call :read_clock
+:: At 12:00 AM, flash once for that date
+if "%hh%"=="00" if "%now:~3,2%"=="00" if not "%midnight_done%"=="%known_date%" call :midnight_flash
+set "clock_color=38;5;117"
+call :paint_clock
+exit /b
+
+
+:: ---------- Flashes the date and time yellow and white: 8 steps of 0.25 seconds = 2 seconds ----------
+:midnight_flash
+set "midnight_done=%known_date%"
+set "midnight_step=0"
+
+:midnight_loop
+set /a "midnight_step+=1"
+set /a "midnight_odd=midnight_step %% 2"
+set "clock_color=38;5;231"
+if !midnight_odd! equ 1 set "clock_color=38;5;221"
+call :read_clock
+call :paint_clock
+call :wait 25
+if !midnight_step! lss 8 goto midnight_loop
+exit /b
+
+
+:: ---------- Works out the time in 12 hour format ----------
+:read_clock
+set "now=%time: =0%"
+set "hh=%now:~0,2%"
+set "hour="
+set /a "hour=1%hh%-100" 2>nul
+set "clock_text=%now:~0,8%"
+if defined hour (
+    set "ampm=AM"
+    if !hour! geq 12 set "ampm=PM"
+    set /a "h12=hour %% 12"
+    if !h12! equ 0 set "h12=12"
+    set "clock_text=!h12!:!now:~3,2!:!now:~6,2! !ampm!"
+)
+exit /b
+
+
+:: ---------- Draws the top line in the chosen colour, then puts the cursor back ----------
+:paint_clock
+echo %ESC%7%ESC%[1;1H%ESC%[48;5;236m%ESC%[2K%ESC%[38;5;117;1m  PC HELPER %ESC%[22;38;5;246mversion !app_version!%ESC%[48G%ESC%[!clock_color!m!today_text!    !clock_text!  %ESC%[0m%ESC%8%ESC%[1A
+exit /b
+
+
+:: ---------- Gets the date in English. It runs again the moment the date changes at midnight ----------
+:update_date
+set "known_date=%date%"
+set "today_text="
+for /f "usebackq delims=" %%d in (`powershell -NoProfile -Command "(Get-Date).ToString('dddd, d MMMM yyyy', [Globalization.CultureInfo]::InvariantCulture)" 2^>nul`) do set "today_text=%%d"
+if not defined today_text set "today_text=%date%"
+exit /b
+
+
+:: ---------- Waits a set time in hundredths of a second (the timeout command only does whole seconds) ----------
+:wait
+set "wait_time=%~1"
+set "wait_tries=0"
+call :get_time wait_start
+
+:wait_loop
+call :get_time wait_now
+set /a "wait_passed=wait_now-wait_start"
+:: A negative number means the clock passed midnight
+if !wait_passed! lss 0 set /a "wait_passed+=8640000"
+if !wait_passed! geq !wait_time! exit /b
+:: Safety limit so the script can never get stuck if the clock can't be read
+set /a "wait_tries+=1"
+if !wait_tries! geq 4000 exit /b
+goto wait_loop
+
+
+:: ---------- Saves the current time of day in hundredths of a second ----------
+:get_time
+for /f "tokens=1-4 delims=:.," %%a in ("%time: =0%") do (
+    set /a "%~1=(1%%a-100)*360000+(1%%b-100)*6000+(1%%c-100)*100+(1%%d-100)" 2>nul
+)
+exit /b
+
+
+:: The script never runs past this point. Everything below is PowerShell.
+#PSUI_CODE
+# Shared look for the PowerShell screens: the same boxes as the batch screens, 84 wide
+$ErrorActionPreference = 'SilentlyContinue'
+$HZ = [string][char]0x2500
+$VT = [string][char]0x2502
+$script:BC = 'DarkCyan'
+$script:CB = 'DarkCyan'
+function Theme($border, $chip) { $script:BC = $border; $script:CB = $chip }
+function W([string]$t, $c = 'Gray') { Write-Host $t -ForegroundColor $c -NoNewline }
+function Start-Screen { Clear-Host; Write-Host ''; Write-Host '' }
+function BoxTop([string]$t) {
+  W ('  ' + [char]0x250C + $HZ * 2) $script:BC
+  Write-Host (' ' + $t + ' ') -ForegroundColor White -BackgroundColor $script:CB -NoNewline
+  Write-Host ($HZ * [Math]::Max(1, 80 - $t.Length) + [char]0x2510) -ForegroundColor $script:BC
+}
+function BoxSec([string]$t) {
+  W ('  ' + [char]0x251C + $HZ * 2) $script:BC
+  W (' ' + $t + ' ') $script:BC
+  Write-Host ($HZ * [Math]::Max(1, 80 - $t.Length) + [char]0x2524) -ForegroundColor $script:BC
+}
+function BoxBot { Write-Host ('  ' + [char]0x2514 + $HZ * 84 + [char]0x2518) -ForegroundColor $script:BC }
+# A box line made of coloured pieces: RowP @('text','Colour') @('more','Colour')
+function RowP {
+  W ('  ' + $VT + '  ') $script:BC
+  $used = 0
+  foreach ($p in $args) {
+    $t = [string]$p[0]
+    if ($used + $t.Length -gt 82) { $t = $t.Substring(0, [Math]::Max(0, 82 - $used)) }
+    W $t $p[1]
+    $used += $t.Length
+  }
+  W (' ' * (82 - $used))
+  Write-Host $VT -ForegroundColor $script:BC
+}
+function Row([string]$t, $c = 'Gray') { RowP @($t, $c) }
+function Blank { Row '' }
+function Opt([string]$k, [string]$name, [string]$desc, $kc = 'Cyan', $tc = '') {
+  $nc = 'White'; $dc = 'Gray'
+  if ($tc) { $nc = $tc; $dc = $tc }
+  RowP @(('[' + $k + ']').PadRight(6), $kc) @($name.PadRight(21), $nc) @($desc, $dc)
+}
+function Prompt-Line([string]$t) { Write-Host ''; Write-Host ('  ' + $t) -NoNewline }
+function Get-Key { return ([Console]::ReadKey($true)).KeyChar.ToString().ToUpper() }
+function Wait-Back { Write-Host ''; Write-Host '  press any key to go back...' -ForegroundColor DarkGray; [void][Console]::ReadKey($true) }
+function Ask-YesNo {
+  Prompt-Line 'Press Y or N: '
+  while ($true) { $k = Get-Key; if ($k -eq 'Y') { return $true }; if ($k -eq 'N') { return $false } }
+}
+function Log([string]$m) {
+  if ($env:logging -eq '1') {
+    Add-Content -LiteralPath $env:LOG_FILE -Value ('[' + (Get-Date -Format 'ddd dd/MM/yyyy HH:mm:ss') + '] ' + $m)
+  }
+}
+function Fmt-Size([double]$b) {
+  if ($b -ge 1GB) { return '{0:N1} GB' -f ($b / 1GB) }
+  if ($b -ge 1MB) { return '{0:N0} MB' -f ($b / 1MB) }
+  if ($b -gt 0) { return '{0:N0} KB' -f ($b / 1KB) }
+  return '-'
+}
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+#END_PSUI
+
+#OPT_CODE
+# Optimize: only removes files Windows does not need. Files that are in use are skipped.
+Theme 'DarkGreen' 'DarkGreen'
+Start-Screen
+BoxTop 'OPTIMIZE'
+Blank
+Row 'one press clean up. it only removes junk that windows does not need.' 'Yellow'
+BoxSec 'WHAT IT DOES'
+Row '1. deletes your temp files (files that are open are skipped)'
+Row '2. deletes the windows temp files it is allowed to'
+Row '3. deletes old crash dumps and old error reports'
+Row '4. clears the saved website address list (dns) so sites load fresh'
+Row '5. shows how much space it freed'
+BoxSec 'START?'
+Opt 'Y' 'Yes' 'optimize now' 'Green'
+Opt 'N' 'No' 'take me back' 'Red'
+BoxBot
+if (-not (Ask-YesNo)) { return }
+
+function Folder-Size($p) {
+  $sum = (Get-ChildItem -LiteralPath $p -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+  if ($sum) { return [double]$sum } else { return 0 }
+}
+function Clean-Folder($p) {
+  if (-not (Test-Path -LiteralPath $p)) { return 0 }
+  $before = Folder-Size $p
+  Get-ChildItem -LiteralPath $p -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike 'pc_tips_*' } | ForEach-Object {
+    Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue
+  }
+  $after = Folder-Size $p
+  return [Math]::Max(0, $before - $after)
+}
+
+Start-Screen
+BoxTop 'OPTIMIZE'
+Blank
+Row 'working on it, please wait...' 'Yellow'
+BoxBot
+$steps = @(
+  @('your temp files', $env:TEMP),
+  @('windows temp files', (Join-Path $env:windir 'Temp')),
+  @('crash dumps', (Join-Path $env:LOCALAPPDATA 'CrashDumps')),
+  @('error reports', (Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\WER\ReportArchive')),
+  @('waiting error reports', (Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\WER\ReportQueue'))
+)
+$results = @()
+$total = 0
+foreach ($st in $steps) {
+  $freed = Clean-Folder $st[1]
+  $total += $freed
+  $results += ,@($st[0], $freed)
+}
+$dnsOk = $false
+$out = ipconfig /flushdns 2>&1 | Out-String
+if ($out -match 'Successfully|flushed') { $dnsOk = $true }
+
+Start-Screen
+BoxTop 'OPTIMIZE'
+Blank
+foreach ($r in $results) {
+  RowP @('done  ', 'Green') @($r[0].PadRight(28), 'White') @(('freed ' + (Fmt-Size $r[1])), 'Gray')
+}
+if ($dnsOk) { RowP @('done  ', 'Green') @('saved website addresses', 'White') }
+else { RowP @('skip  ', 'Yellow') @('saved website addresses'.PadRight(28), 'White') @('windows did not allow it', 'Gray') }
+BoxSec 'TOTAL'
+Row ('freed ' + (Fmt-Size $total) + ' in total') 'Green'
+BoxBot
+Log ('optimize: freed ' + (Fmt-Size $total))
+Wait-Back
+#END_OPT
+
+#SELF_CODE
+# Self update: download, make sure it is really PC Tips and see if it is newer. The batch part does the swap.
+$state = 'error'
+try {
+  $wc = New-Object Net.WebClient
+  $wc.Headers['User-Agent'] = 'PC-Tips-Updater'
+  $bytes = $wc.DownloadData($env:update_url)
+  $enc = [Text.Encoding]::GetEncoding(28591)
+  $text = $enc.GetString($bytes)
+  # Windows needs CRLF line endings in a .bat, so fix them in case the file was saved with LF
+  $text = $text -replace "`r?`n", "`r`n"
+  $m = [regex]::Match($text, 'set "app_version=([0-9]+(\.[0-9]+)+)"')
+  if ($text -notmatch '(?m)^@echo off' -or $text.IndexOf('#PS_' + 'CODE') -lt 0 -or -not $m.Success) {
+    $state = 'bad'
+  } else {
+    $new = $m.Groups[1].Value
+    [IO.File]::WriteAllBytes($env:UPDATE_FILE, $enc.GetBytes($text))
+    if ([version]$new -gt [version]$env:app_version) { $state = 'newer ' + $new } else { $state = 'same ' + $new }
+  }
+} catch { $state = 'error' }
+Set-Content -LiteralPath $env:UPDATE_RESULT -Value $state -Encoding Ascii
+#END_SELF
+
+#UPD_CODE
+# Update checker: asks Windows Update what is waiting. It only looks, it never installs.
+Theme 'DarkMagenta' 'DarkMagenta'
+Start-Screen
+BoxTop 'UPDATE CHECKER'
+Blank
+Row 'asking windows update what is waiting, this can take a minute...' 'Yellow'
+BoxBot
+$ok = $true
+$win = @(); $drv = @(); $last = $null
+try {
+  $session = New-Object -ComObject Microsoft.Update.Session
+  $searcher = $session.CreateUpdateSearcher()
+  $found = $searcher.Search('IsInstalled=0 and IsHidden=0')
+  foreach ($u in $found.Updates) {
+    $item = @($u.Title, [double]$u.MaxDownloadSize)
+    if ($u.Type -eq 2) { $drv += ,$item } else { $win += ,$item }
+  }
+  $count = $searcher.GetTotalHistoryCount()
+  if ($count -gt 0) {
+    foreach ($h in $searcher.QueryHistory(0, 1)) { $last = $h.Date }
+  }
+} catch { $ok = $false }
+Log ('update checker: ' + $win.Count + ' windows and ' + $drv.Count + ' driver updates waiting')
+
+while ($true) {
+  Start-Screen
+  BoxTop 'UPDATE CHECKER'
+  Blank
+  if (-not $ok) {
+    Row 'could not reach windows update. check your internet and try again.' 'Red'
+  } elseif (($win.Count + $drv.Count) -eq 0) {
+    Row 'you are up to date, nothing is waiting' 'Green'
+  } else {
+    Row ('{0} windows updates and {1} driver updates are waiting' -f $win.Count, $drv.Count) 'Yellow'
+  }
+  if ($last) { Row ('last update installed: ' + $last.ToLocalTime().ToString('d MMMM yyyy')) 'Gray' }
+  if ($ok) {
+    BoxSec 'WINDOWS UPDATES'
+    if ($win.Count -eq 0) { Row 'none' 'DarkGray' }
+    foreach ($u in ($win | Select-Object -First 6)) {
+      $t = $u[0]; if ($t.Length -gt 68) { $t = $t.Substring(0, 65) + '...' }
+      RowP @($t.PadRight(70), 'White') @((Fmt-Size $u[1]), 'Gray')
+    }
+    if ($win.Count -gt 6) { Row ('and ' + ($win.Count - 6) + ' more') 'DarkGray' }
+    BoxSec 'DRIVER UPDATES'
+    if ($drv.Count -eq 0) { Row 'none' 'DarkGray' }
+    foreach ($u in ($drv | Select-Object -First 6)) {
+      $t = $u[0]; if ($t.Length -gt 68) { $t = $t.Substring(0, 65) + '...' }
+      RowP @($t.PadRight(70), 'White') @((Fmt-Size $u[1]), 'Gray')
+    }
+    if ($drv.Count -gt 6) { Row ('and ' + ($drv.Count - 6) + ' more') 'DarkGray' }
+  }
+  BoxSec 'WHAT NEXT'
+  Opt 'W' 'Windows Update' 'open it to install the updates'
+  Opt 'O' 'Optional Updates' 'drivers windows keeps to one side'
+  Opt '0' 'Back' 'go to quick tools' 'Red' 'Red'
+  BoxBot
+  Prompt-Line 'Press W, O or 0: '
+  $k = Get-Key
+  if ($k -eq 'W') { Start-Process 'ms-settings:windowsupdate'; Log 'update checker: opened windows update' }
+  elseif ($k -eq 'O') { Start-Process 'ms-settings:windowsupdate-optionalupdates'; Log 'update checker: opened optional updates' }
+  elseif ($k -eq '0') { break }
+}
+#END_UPD
+
+#NET_CODE
+# Network toolkit: check and fix the internet connection
+Theme 'DarkMagenta' 'DarkMagenta'
+function Net-Result([string]$title) { Start-Screen; BoxTop $title; Blank }
+function Rate-Ms($ms) {
+  if ($ms -lt 30) { return @('great', 'Green') }
+  if ($ms -lt 80) { return @('good', 'Green') }
+  if ($ms -lt 150) { return @('ok', 'Yellow') }
+  return @('slow', 'Red')
+}
+while ($true) {
+  Start-Screen
+  BoxTop 'NETWORK TOOLKIT'
+  Blank
+  Row 'check and fix your internet connection' 'Yellow'
+  BoxSec 'CHECK'
+  Opt '1' 'My IP Info' 'your addresses, router and dns'
+  Opt '2' 'Speed Test' 'how fast your download is'
+  Opt '3' 'Ping Test' 'how quick and steady the connection is'
+  BoxSec 'FIX'
+  Opt '4' 'Flush DNS' 'clear the saved website addresses'
+  Opt '5' 'Renew IP' 'ask the router for a new address (admin)'
+  Opt '6' 'Restart Adapters' 'turn the network off and on (admin)'
+  Opt '7' 'Network Settings' 'open the windows network page'
+  BoxSec 'GO BACK'
+  Opt '0' 'Back' 'go to quick tools' 'Red' 'Red'
+  BoxBot
+  Prompt-Line 'Press 1 to 7 or 0: '
+  $k = Get-Key
+
+  if ($k -eq '0') { break }
+
+  elseif ($k -eq '1') {
+    Net-Result 'MY IP INFO'
+    Row 'looking, please wait...' 'Yellow'
+    $public = $null
+    try { $public = (Invoke-RestMethod -Uri 'https://api.ipify.org' -TimeoutSec 8 -UseBasicParsing).ToString().Trim() } catch {}
+    Net-Result 'MY IP INFO'
+    $cfgs = @(Get-NetIPConfiguration | Where-Object { $_.NetAdapter.Status -eq 'Up' -and $_.IPv4Address })
+    if ($cfgs.Count -eq 0) { Row 'no network adapter is connected' 'Red' }
+    foreach ($c in $cfgs) {
+      RowP @('adapter     ', 'Gray') @($c.InterfaceAlias, 'White')
+      RowP @('  local ip  ', 'Gray') @((@($c.IPv4Address | ForEach-Object { $_.IPAddress }) -join ', '), 'White')
+      $gw = @($c.IPv4DefaultGateway | ForEach-Object { $_.NextHop }) -join ', '
+      if ($gw) { RowP @('  router    ', 'Gray') @($gw, 'White') }
+      $dns = @($c.DNSServer | Where-Object { $_.AddressFamily -eq 2 } | ForEach-Object { $_.ServerAddresses }) -join ', '
+      if ($dns) { RowP @('  dns       ', 'Gray') @($dns, 'White') }
+      Blank
+    }
+    BoxSec 'INTERNET'
+    if ($public) { RowP @('public ip   ', 'Gray') @($public, 'White') @('   (what websites see)', 'DarkGray') }
+    else { Row 'could not reach the internet' 'Red' }
+    BoxBot
+    Log 'network toolkit: showed ip info'
+    Wait-Back
+  }
+
+  elseif ($k -eq '2') {
+    Net-Result 'SPEED TEST'
+    Row 'downloading a test file from cloudflare for up to 12 seconds...' 'Yellow'
+    BoxBot
+    $mbps = $null
+    try {
+      $req = [Net.WebRequest]::Create('https://speed.cloudflare.com/__down?bytes=50000000')
+      $req.Timeout = 10000
+      $resp = $req.GetResponse()
+      $stream = $resp.GetResponseStream()
+      $buf = New-Object byte[] 65536
+      $got = 0
+      $sw = [Diagnostics.Stopwatch]::StartNew()
+      while ($true) {
+        $n = $stream.Read($buf, 0, $buf.Length)
+        if ($n -le 0) { break }
+        $got += $n
+        if ($sw.Elapsed.TotalSeconds -ge 12) { break }
+      }
+      $sw.Stop()
+      $stream.Close(); $resp.Close()
+      if ($sw.Elapsed.TotalSeconds -gt 0) { $mbps = ($got * 8 / 1000000) / $sw.Elapsed.TotalSeconds }
+    } catch {}
+    $ping = $null
+    try { $ping = (Test-Connection -ComputerName 1.1.1.1 -Count 3 -ErrorAction Stop | Measure-Object -Property ResponseTime -Average).Average } catch {}
+    Net-Result 'SPEED TEST'
+    if ($mbps) {
+      $rate = if ($mbps -lt 10) { @('slow', 'Red') } elseif ($mbps -lt 50) { @('ok', 'Yellow') } elseif ($mbps -lt 200) { @('good', 'Green') } else { @('great', 'Green') }
+      RowP @('download    ', 'Gray') @(('{0:N1} Mbps' -f $mbps).PadRight(16), 'White') @($rate[0], $rate[1])
+    } else { Row 'the speed test could not run, check your internet' 'Red' }
+    if ($ping) {
+      $rate = Rate-Ms $ping
+      RowP @('ping        ', 'Gray') @(('{0:N0} ms' -f $ping).PadRight(16), 'White') @($rate[0], $rate[1])
+    }
+    Blank
+    Row 'tip: for the best result close downloads and videos while testing' 'DarkGray'
+    BoxBot
+    if ($mbps) { Log ('network toolkit: speed test {0:N1} Mbps' -f $mbps) }
+    Wait-Back
+  }
+
+  elseif ($k -eq '3') {
+    Net-Result 'PING TEST'
+    Row 'sending 4 pings to each, please wait...' 'Yellow'
+    $gw = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway } | Select-Object -First 1).IPv4DefaultGateway.NextHop
+    $targets = @()
+    if ($gw) { $targets += ,@('your router', $gw) }
+    $targets += ,@('the internet', '1.1.1.1')
+    $targets += ,@('google', 'google.com')
+    $lines = @()
+    foreach ($t in $targets) {
+      $replies = @(Test-Connection -ComputerName $t[1] -Count 4 -ErrorAction SilentlyContinue)
+      $lost = 4 - $replies.Count
+      if ($replies.Count -gt 0) {
+        $avg = ($replies | Measure-Object -Property ResponseTime -Average).Average
+        $lines += ,@($t[0], ('{0:N0} ms' -f $avg), $lost, (Rate-Ms $avg))
+      } else { $lines += ,@($t[0], 'no reply', 4, @('down', 'Red')) }
+    }
+    Net-Result 'PING TEST'
+    foreach ($l in $lines) {
+      RowP @($l[0].PadRight(16), 'Gray') @($l[1].PadRight(12), 'White') @(('lost ' + $l[2] + ' of 4').PadRight(16), 'Gray') @($l[3][0], $l[3][1])
+    }
+    Blank
+    Row 'if your router is fine but the internet is not, restart the router' 'DarkGray'
+    BoxBot
+    Log 'network toolkit: ping test'
+    Wait-Back
+  }
+
+  elseif ($k -eq '4') {
+    $out = ipconfig /flushdns 2>&1 | Out-String
+    Net-Result 'FLUSH DNS'
+    if ($out -match 'Successfully|flushed') { Row 'done, the saved website addresses are cleared' 'Green' }
+    else { Row 'windows did not allow it, try running PC Tips as administrator' 'Red' }
+    BoxBot
+    Log 'network toolkit: flushed dns'
+    Wait-Back
+  }
+
+  elseif ($k -eq '5') {
+    Theme 'DarkRed' 'DarkRed'
+    Net-Result 'RENEW IP'
+    Row 'your internet will drop for a few seconds while the address renews.' 'Yellow'
+    Row 'windows will ask for administrator permission.' 'Gray'
+    BoxSec 'ARE YOU SURE?'
+    Opt 'Y' 'Yes' 'renew my ip' 'Green'
+    Opt 'N' 'No' 'take me back' 'Red'
+    BoxBot
+    $yes = Ask-YesNo
+    Theme 'DarkMagenta' 'DarkMagenta'
+    if ($yes) {
+      try {
+        Start-Process -FilePath $env:ComSpec -ArgumentList '/c ipconfig /release >nul & ipconfig /renew >nul & ipconfig /flushdns >nul' -Verb RunAs -WindowStyle Hidden -Wait -ErrorAction Stop
+        Net-Result 'RENEW IP'; Row 'done, you have a fresh address' 'Green'; Log 'network toolkit: renewed ip'
+      } catch { Net-Result 'RENEW IP'; Row 'cancelled, nothing changed' 'Yellow' }
+      BoxBot
+      Wait-Back
+    }
+  }
+
+  elseif ($k -eq '6') {
+    Theme 'DarkRed' 'DarkRed'
+    Net-Result 'RESTART ADAPTERS'
+    Row 'every connected network adapter turns off and on again.' 'Yellow'
+    Row 'your internet drops for about 10 seconds. windows will ask for permission.' 'Gray'
+    BoxSec 'ARE YOU SURE?'
+    Opt 'Y' 'Yes' 'restart them' 'Green'
+    Opt 'N' 'No' 'take me back' 'Red'
+    BoxBot
+    $yes = Ask-YesNo
+    Theme 'DarkMagenta' 'DarkMagenta'
+    if ($yes) {
+      try {
+        Start-Process -FilePath 'powershell.exe' -ArgumentList '-NoProfile -Command "Get-NetAdapter | Where-Object Status -eq Up | Restart-NetAdapter"' -Verb RunAs -WindowStyle Hidden -Wait -ErrorAction Stop
+        Net-Result 'RESTART ADAPTERS'; Row 'done, the adapters restarted. give it a few seconds to reconnect' 'Green'; Log 'network toolkit: restarted adapters'
+      } catch { Net-Result 'RESTART ADAPTERS'; Row 'cancelled, nothing changed' 'Yellow' }
+      BoxBot
+      Wait-Back
+    }
+  }
+
+  elseif ($k -eq '7') { Start-Process 'ms-settings:network-status'; Log 'network toolkit: opened network settings' }
+}
+#END_NET
+
+#UIH_CODE
+# UIH, the UnInstall Helper: lists installed programs, biggest first, and opens their own uninstaller
+function Get-Apps {
+  $paths = @(
+    'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+    'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+    'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*'
+  )
+  $seen = @{}
+  foreach ($p in $paths) {
+    foreach ($a in @(Get-ItemProperty -Path $p -ErrorAction SilentlyContinue)) {
+      if (-not $a.DisplayName -or -not $a.UninstallString) { continue }
+      if ($a.SystemComponent -eq 1 -or $a.ParentKeyName -or ([string]$a.ReleaseType -match 'Update|Hotfix')) { continue }
+      $n = ([string]$a.DisplayName).Trim()
+      if ($seen.ContainsKey($n)) { continue }
+      $seen[$n] = 1
+      $d = $null
+      if ([string]$a.InstallDate -match '^\d{8}$') { try { $d = [datetime]::ParseExact([string]$a.InstallDate, 'yyyyMMdd', $null) } catch {} }
+      New-Object PSObject -Property @{
+        Name = $n; Bytes = [double]$a.EstimatedSize * 1KB; Date = $d
+        Publisher = [string]$a.Publisher; Uninstall = [string]$a.UninstallString
+      }
+    }
+  }
+}
+Theme 'DarkCyan' 'DarkCyan'
+Start-Screen
+BoxTop 'UIH - UNINSTALL HELPER'
+Blank
+Row 'looking at the programs on this computer, please wait...' 'Yellow'
+BoxBot
+$all = @(Get-Apps)
+$sort = 'size'; $filter = ''; $page = 0; $per = 12
+while ($true) {
+  $list = $all
+  if ($filter) { $list = @($all | Where-Object { $_.Name -like ('*' + $filter + '*') }) }
+  if ($sort -eq 'size') { $list = @($list | Sort-Object Bytes -Descending) }
+  elseif ($sort -eq 'name') { $list = @($list | Sort-Object Name) }
+  else { $list = @($list | Sort-Object Date -Descending) }
+  $pages = [Math]::Max(1, [Math]::Ceiling($list.Count / $per))
+  if ($page -ge $pages) { $page = $pages - 1 }
+  if ($page -lt 0) { $page = 0 }
+
+  Start-Screen
+  BoxTop 'UIH - UNINSTALL HELPER'
+  Blank
+  $info = '{0} programs, sorted by {1}' -f $list.Count, $sort
+  if ($filter) { $info += ', only ones with "' + $filter + '"' }
+  Row $info 'Yellow'
+  Row 'type a number to remove that program. its own uninstaller opens and asks you too.' 'Gray'
+  BoxSec ('PROGRAMS  page {0} of {1}' -f ($page + 1), $pages)
+  RowP @('#'.PadRight(6), 'DarkGray') @('name'.PadRight(46), 'DarkGray') @('size'.PadLeft(10), 'DarkGray') @('    installed', 'DarkGray')
+  $start = $page * $per
+  for ($i = $start; $i -lt [Math]::Min($list.Count, $start + $per); $i++) {
+    $a = $list[$i]
+    $nm = $a.Name; if ($nm.Length -gt 44) { $nm = $nm.Substring(0, 41) + '...' }
+    $dt = ''; if ($a.Date) { $dt = $a.Date.ToString('dd MMM yyyy') }
+    RowP @(('[' + ($i + 1) + ']').PadRight(6), 'Cyan') @($nm.PadRight(46), 'White') @((Fmt-Size $a.Bytes).PadLeft(10), 'Gray') @(('    ' + $dt), 'DarkGray')
+  }
+  if ($list.Count -eq 0) { Row 'nothing found' 'DarkGray' }
+  BoxSec 'KEYS'
+  RowP @('N', 'Cyan') @(' next   ', 'Gray') @('P', 'Cyan') @(' previous   ', 'Gray') @('S', 'Cyan') @(' sort   ', 'Gray') @('F', 'Cyan') @(' find   ', 'Gray') @('A', 'Cyan') @(' apps settings   ', 'Gray') @('0', 'Red') @(' back', 'Gray')
+  BoxBot
+  Write-Host ''
+  $in = (Read-Host '  Type a number or a key').Trim()
+
+  if ($in -eq '0') { break }
+  elseif ($in -eq 'n') { $page++ }
+  elseif ($in -eq 'p') { $page-- }
+  elseif ($in -eq 's') { if ($sort -eq 'size') { $sort = 'name' } elseif ($sort -eq 'name') { $sort = 'date' } else { $sort = 'size' }; $page = 0 }
+  elseif ($in -eq 'f') { $filter = (Read-Host '  Find a program (leave empty to show all)').Trim(); $page = 0 }
+  elseif ($in -eq 'a') { Start-Process 'ms-settings:appsfeatures'; Log 'UIH: opened apps settings' }
+  elseif ($in -match '^\d+$' -and [int]$in -ge 1 -and [int]$in -le $list.Count) {
+    $a = $list[[int]$in - 1]
+    Theme 'DarkRed' 'DarkRed'
+    Start-Screen
+    BoxTop 'REMOVE A PROGRAM'
+    Blank
+    Row $a.Name 'White'
+    if ($a.Publisher) { RowP @('made by     ', 'Gray') @($a.Publisher, 'White') }
+    RowP @('size        ', 'Gray') @((Fmt-Size $a.Bytes), 'White')
+    if ($a.Date) { RowP @('installed   ', 'Gray') @($a.Date.ToString('d MMMM yyyy'), 'White') }
+    Blank
+    Row 'this opens the program''s own uninstaller. save your work first.' 'Yellow'
+    BoxSec 'ARE YOU SURE?'
+    Opt 'Y' 'Yes' 'open the uninstaller' 'Green'
+    Opt 'N' 'No' 'take me back' 'Red'
+    BoxBot
+    $yes = Ask-YesNo
+    Theme 'DarkCyan' 'DarkCyan'
+    if ($yes) {
+      $u = $a.Uninstall
+      # MsiExec /I opens the repair screen, /X is the real uninstall
+      if ($u -match 'msiexec') { $u = $u -replace '/I\{', '/X{' }
+      Log ('UIH: opened the uninstaller for ' + $a.Name)
+      Start-Process -FilePath $env:ComSpec -ArgumentList ('/c "' + $u + '"') -WindowStyle Hidden
+      Start-Screen
+      BoxTop 'UIH - UNINSTALL HELPER'
+      Blank
+      Row ('the uninstaller for ' + $a.Name + ' is opening') 'Green'
+      Row 'follow its steps. when it is done, come back here and the list refreshes.' 'Gray'
+      BoxBot
+      Wait-Back
+      $all = @(Get-Apps)
+    }
+  }
+}
+#END_UIH
+
+#INFO_CODE
+$ErrorActionPreference = 'SilentlyContinue'
+function Head([string]$t) {
+  Write-Host ('  ' + $t + '  ') -ForegroundColor Black -BackgroundColor Cyan -NoNewline
+  Write-Host (' ' + ([string][char]0x2500) * (60 - $t.Length)) -ForegroundColor DarkCyan
+}
+function Fmt([double]$b) {
+  if ($b -ge 1GB) { return "{0:N1} GB" -f ($b/1GB) }
+  if ($b -ge 1MB) { return "{0:N0} MB" -f ($b/1MB) }
+  return "{0:N0} KB" -f ($b/1KB)
+}
+
+Head 'SYSTEM'
+"Computer Name:    $env:COMPUTERNAME"
+"User:             $env:USERNAME"
+$os = Get-CimInstance Win32_OperatingSystem
+if ($os) {
+  "Windows:          $($os.Caption)"
+  "Version:          $($os.Version) build $($os.BuildNumber)"
+  "Architecture:     $($os.OSArchitecture)"
+  try {
+    $boot = $os.LastBootUpTime
+    $up = (Get-Date) - $boot
+    "Last Boot:        $($boot.ToString('yyyy-MM-dd HH:mm'))"
+    "Uptime:           $([int]$up.TotalDays) days, $($up.Hours) hours, $($up.Minutes) minutes"
+  } catch {}
+}
+""
+
+Head 'CPU'
+$cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
+if ($cpu) {
+  "Model:            $($cpu.Name.Trim())"
+  "Cores:            $($cpu.NumberOfCores)"
+  "Threads:          $($cpu.NumberOfLogicalProcessors)"
+  "Max Speed:        $($cpu.MaxClockSpeed) MHz"
+}
+""
+
+Head 'MEMORY'
+$cs = Get-CimInstance Win32_ComputerSystem
+if ($cs -and $os) {
+  $total = [double]$cs.TotalPhysicalMemory
+  $free = [double]$os.FreePhysicalMemory * 1024
+  $used = $total - $free
+  "Total RAM:        $(Fmt $total)"
+  "Used:             $(Fmt $used) ($([int](100*$used/$total))%)"
+  "Free:             $(Fmt $free)"
+  "Manufacturer:     $($cs.Manufacturer)"
+  "Model:            $($cs.Model)"
+}
+""
+
+Head 'GRAPHICS'
+$gpus = Get-CimInstance Win32_VideoController
+foreach ($g in $gpus) {
+  "GPU:              $($g.Name)"
+  if ($g.AdapterRAM -gt 0) { "   GPU Memory:    $(Fmt $g.AdapterRAM)" }
+  if ($g.CurrentHorizontalResolution) {
+    "   Resolution:    $($g.CurrentHorizontalResolution) x $($g.CurrentVerticalResolution)"
+  }
+}
+""
+
+Head 'DRIVES'
+$disks = Get-CimInstance Win32_LogicalDisk -Filter "DriveType=3"
+foreach ($d in $disks) {
+  $name = if ($d.VolumeName) { $d.VolumeName } else { "(no name)" }
+  "$($d.DeviceID)   $(Fmt $d.FreeSpace) free of $(Fmt $d.Size)  [$name]"
+}
+""
+
+Head 'NETWORK'
+try {
+  $adapters = Get-NetAdapter -ErrorAction Stop | Where-Object { $_.Status -eq 'Up' }
+  foreach ($a in $adapters) {
+    "Adapter:          $($a.Name)"
+    "   Link Speed:    $($a.LinkSpeed)"
+    "   MAC:           $($a.MacAddress)"
+    $ips = Get-NetIPAddress -InterfaceIndex $a.ifIndex -AddressFamily IPv4 -ErrorAction SilentlyContinue
+    foreach ($ip in $ips) { "   IPv4:          $($ip.IPAddress)" }
+  }
+} catch {
+  "Network info unavailable"
+}
+""
+
+if ($env:DEVICE -ne 'desktop') {
+Head 'BATTERY'
+$bat = Get-CimInstance Win32_Battery
+if ($bat) {
+  "Charge:           $($bat.EstimatedChargeRemaining)%"
+  $status = switch ($bat.BatteryStatus) {
+    1 { 'Discharging (on battery)' }
+    2 { 'On AC power' }
+    3 { 'Fully charged' }
+    4 { 'Low' }
+    5 { 'Critical' }
+    6 { 'Charging' }
+    7 { 'Charging and high' }
+    8 { 'Charging and low' }
+    9 { 'Charging and critical' }
+    default { 'Unknown' }
+  }
+  "Status:           $status"
+} else {
+  "No battery detected (this looks like a desktop)"
+}
+""
+}
+
+Head 'BIOS'
+$bios = Get-CimInstance Win32_BIOS
+if ($bios) {
+  "Manufacturer:     $($bios.Manufacturer)"
+  "Version:          $($bios.SMBIOSBIOSVersion)"
+}
+
+#PS_CODE
+$ErrorActionPreference = 'Stop'
+
+# Shared code for the checks
+$helper = @'
+$ErrorActionPreference = 'Stop'
+function Format-Size([double]$bytes) {
+    $culture = [System.Globalization.CultureInfo]::InvariantCulture
+    if ($bytes -ge 1GB) { return [string]::Format($culture, '{0:0.0} GB', $bytes / 1GB) }
+    if ($bytes -ge 1MB) { return [string]::Format($culture, '{0:0} MB', $bytes / 1MB) }
+    return [string]::Format($culture, '{0:0} KB', $bytes / 1KB)
+}
+'@
+
+# The real checks. They only read information and never delete or change anything.
+$checks = @()
+if ($env:BAR_CHECKS -eq 'checks') {
+    $checks = @(
+        @{
+            Name   = 'Disk space'
+            Status = 'checking disk space'
+            Code   = {
+                $disk = New-Object System.IO.DriveInfo($env:SystemDrive)
+                'Disk {0} {1} free of {2}' -f $env:SystemDrive, (Format-Size $disk.AvailableFreeSpace), (Format-Size $disk.TotalSize)
+            }
+        },
+        @{
+            Name   = 'Recycle Bin'
+            Status = 'checking recycle bin'
+            Code   = {
+                Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class RecycleBinInfo {
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+    static extern int SHQueryRecycleBin(string root, IntPtr info);
+    public static long[] Query() {
+        int size = IntPtr.Size == 8 ? 24 : 20;
+        int offset = IntPtr.Size == 8 ? 8 : 4;
+        IntPtr info = Marshal.AllocHGlobal(size);
+        try {
+            Marshal.WriteInt32(info, size);
+            if (SHQueryRecycleBin(null, info) != 0) { throw new Exception("query failed"); }
+            return new long[] { Marshal.ReadInt64(info, offset), Marshal.ReadInt64(info, offset + 8) };
+        } finally {
+            Marshal.FreeHGlobal(info);
+        }
+    }
+}
+'@
+                $bin = [RecycleBinInfo]::Query()
+                'Recycle Bin: {0} ({1} items)' -f (Format-Size $bin[0]), $bin[1]
+            }
+        },
+        @{
+            Name   = 'Temp files'
+            Status = 'checking temp files'
+            Code   = {
+                $sum = (Get-ChildItem -LiteralPath $env:TEMP -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+                if (-not $sum) { $sum = 0 }
+                'Temp files: {0}' -f (Format-Size $sum)
+            }
+        },
+        @{
+            Name   = 'Memory'
+            Status = 'checking memory'
+            Code   = {
+                $os = Get-CimInstance Win32_OperatingSystem
+                $total = $os.TotalVisibleMemorySize * 1KB
+                $used = $total - ($os.FreePhysicalMemory * 1KB)
+                'Memory: {0} of {1} ({2}%)' -f (Format-Size $used), (Format-Size $total), [int](100 * $used / $total)
+            }
+        },
+        @{
+            Name   = 'Top app'
+            Status = 'checking running apps'
+            Code   = {
+                $skip = 'Idle', 'System', 'Registry', 'Memory Compression'
+                $top = Get-Process | Where-Object { $skip -notcontains $_.ProcessName } | Group-Object ProcessName | ForEach-Object {
+                    New-Object PSObject -Property @{
+                        Name  = $_.Name
+                        Bytes = ($_.Group | Measure-Object -Property WorkingSet64 -Sum).Sum
+                    }
+                } | Sort-Object Bytes -Descending | Select-Object -First 1
+                'Top app: {0} ({1})' -f $top.Name, (Format-Size $top.Bytes)
+            }
+        },
+        @{
+            Name   = 'Startup apps'
+            Status = 'checking startup apps'
+            Code   = {
+                $startup = @(Get-CimInstance Win32_StartupCommand).Count
+                'Startup apps: {0} start with Windows' -f $startup
+            }
+        }
+    )
+    # Laptops also check the battery
+    if ($env:BAR_DEVICE -eq 'laptop') {
+        $checks += @{
+            Name   = 'Battery'
+            Status = 'checking battery'
+            Code   = {
+                $bat = Get-CimInstance Win32_Battery
+                if ($bat) { 'Battery: {0}% charged' -f $bat.EstimatedChargeRemaining } else { 'Battery: not found' }
+            }
+        }
+    }
+}
+
+try {
+    Add-Type -AssemblyName System.Windows.Forms
+    Add-Type -AssemblyName System.Drawing
+    [System.Windows.Forms.Application]::EnableVisualStyles()
+
+    $seconds = [double]$env:BAR_SECONDS
+    $texts = @($env:BAR_TEXT -split '\|')
+    $font = New-Object System.Drawing.Font('Segoe UI', 10)
+
+    $form = New-Object System.Windows.Forms.Form
+    $form.Text = 'PC Tips'
+    $form.ClientSize = New-Object System.Drawing.Size(420, 110)
+    $form.StartPosition = 'CenterScreen'
+    $form.FormBorderStyle = 'FixedDialog'
+    $form.ControlBox = $false
+    $form.TopMost = $true
+
+    $label = New-Object System.Windows.Forms.Label
+    $label.Text = $texts[0] + '...'
+    $label.Font = $font
+    $label.Location = New-Object System.Drawing.Point(20, 14)
+    $label.Size = New-Object System.Drawing.Size(380, 24)
+
+    $bar = New-Object System.Windows.Forms.ProgressBar
+    $bar.Style = 'Continuous'
+    $bar.Minimum = 0
+    $bar.Maximum = 1000
+    $bar.Location = New-Object System.Drawing.Point(20, 42)
+    $bar.Size = New-Object System.Drawing.Size(380, 24)
+
+    $status = New-Object System.Windows.Forms.Label
+    $status.Font = $font
+    $status.TextAlign = 'MiddleLeft'
+    $status.Location = New-Object System.Drawing.Point(20, 72)
+    $status.Size = New-Object System.Drawing.Size(310, 24)
+
+    $percent = New-Object System.Windows.Forms.Label
+    $percent.Text = '0%'
+    $percent.Font = $font
+    $percent.TextAlign = 'MiddleRight'
+    $percent.Location = New-Object System.Drawing.Point(330, 72)
+    $percent.Size = New-Object System.Drawing.Size(70, 24)
+
+    # Dark, modern window colours
+    $form.BackColor = [System.Drawing.Color]::FromArgb(24, 24, 37)
+    foreach ($c in @($label, $status, $percent)) { $c.BackColor = $form.BackColor }
+    foreach ($c in @($label, $status)) { $c.ForeColor = [System.Drawing.Color]::FromArgb(205, 214, 244) }
+    $percent.ForeColor = [System.Drawing.Color]::FromArgb(137, 180, 250)
+    $form.Controls.AddRange(@($label, $status, $bar, $percent))
+    $form.Show()
+    $form.Activate()
+
+    # The checks run in the background so the window keeps moving while they work
+    $total = $checks.Count
+    $done = 0
+    $results = @()
+    $job = $null
+    $jobHandle = $null
+    if ($total -gt 0) {
+        $runspace = [System.Management.Automation.Runspaces.RunspaceFactory]::CreateRunspace()
+        $runspace.Open()
+    }
+
+    $index = 0
+    $lastSecond = 0
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+
+    while ($form.Visible) {
+        # Collect a finished check
+        if ($job -and $jobHandle.IsCompleted) {
+            $output = $null
+            try { $output = $job.EndInvoke($jobHandle) } catch { }
+            if ($output -and $output.Count -gt 0) {
+                $results += [string]$output[0]
+            } else {
+                $results += '{0}: could not check' -f $checks[$done].Name
+            }
+            $job.Dispose()
+            $job = $null
+            $done++
+        }
+
+        # Start the next check
+        if (-not $job -and $done -lt $total) {
+            $status.Text = $checks[$done].Status + '...'
+            $job = [System.Management.Automation.PowerShell]::Create()
+            $job.Runspace = $runspace
+            [void]$job.AddScript($helper + "`n" + $checks[$done].Code.ToString())
+            $jobHandle = $job.BeginInvoke()
+        } elseif ($total -gt 0 -and $done -ge $total) {
+            $status.Text = 'finishing up...'
+        }
+
+        $elapsed = $watch.Elapsed.TotalSeconds
+
+        # Finished only when the checks are done AND the minimum time has passed
+        if ($done -ge $total -and $elapsed -ge $seconds) { break }
+
+        # The bar can't pass either the timer or the checks finished so far
+        $timeShare = [Math]::Min(1.0, $elapsed / $seconds)
+        $workShare = 1.0
+        if ($total -gt 0) { $workShare = $done / $total }
+        $value = [Math]::Min(999, [int](1000 * [Math]::Min($timeShare, $workShare)))
+
+        # Going up one and back makes Windows draw the bar without lagging behind
+        $bar.Value = $value + 1
+        $bar.Value = $value
+        $percent.Text = '{0}%' -f [int][Math]::Floor($value / 10)
+
+        # Every second, switch to a different random text
+        $second = [int][Math]::Floor($elapsed)
+        if ($texts.Count -gt 1 -and $second -ne $lastSecond) {
+            $lastSecond = $second
+            $next = Get-Random -Maximum ($texts.Count - 1)
+            if ($next -ge $index) { $next++ }
+            $index = $next
+            $label.Text = $texts[$index] + '...'
+        }
+
+        [System.Windows.Forms.Application]::DoEvents()
+        Start-Sleep -Milliseconds 30
+    }
+
+    # Stop a check that is still running if the window was closed early
+    if ($job) { [void]$job.BeginStop($null, $null) }
+
+    # Save the results for the menu to show
+    if ($results.Count -gt 0) {
+        $results | Set-Content -LiteralPath $env:RESULTS_FILE -Encoding Ascii
+    }
+
+    # Show the full bar for a moment before closing
+    $bar.Value = 1000
+    $percent.Text = '100%'
+    $form.Refresh()
+    Start-Sleep -Milliseconds 200
+    $form.Close()
+    exit 0
+} catch {
+    exit 1
+}
