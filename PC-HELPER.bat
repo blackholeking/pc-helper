@@ -162,7 +162,8 @@ set "lg4=#...#....#.#.#...#...#...#...#.#"
 set "lg5=#...###..#.#.###.###.#...###.#.#"
 set "lc1=51" & set "lc2=45" & set "lc3=39" & set "lc4=33" & set "lc5=27"
 for /l %%r in (1,1,5) do call :build_logo %%r
-set "logo3=!logo3!%ESC%[72G%ESC%[38;5;183mdiscord  %ESC%[38;5;117mblackholeking852%ESC%[0m"
+set "logo2=!logo2!%ESC%[72G%ESC%[38;5;183mdiscord%ESC%[0m"
+set "logo3=!logo3!%ESC%[72G%ESC%[38;5;117mblackholeking852%ESC%[0m"
 call :theme 44 30
 
 :: Load the saved settings. remember=1 skips the survey, logging=1 writes the log
