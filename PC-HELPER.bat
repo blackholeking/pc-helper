@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.42"
+set "app_version=1.43"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -293,17 +293,18 @@ call :opt 3 117 "Quick Tools" "cleanup, update checker and network"
 call :box_sec "INFO AND HELP"
 call :opt 4 117 "Update List" "see everything thats new"
 call :opt 5 117 "Computer Info" "show all your !dev! data"
-call :opt 6 117 "Assistant" "100 answers and the UIH uninstall helper"
+call :opt 6 117 "Assistant" "100 answers, PD the pc doctor and UIH"
 call :box_sec "SYSTEM"
 call :opt 7 117 "Settings" "setup, log, optimize and self update"
+call :opt 8 117 "Command Center" "live dashboard, end apps and auto-pilot"
 call :opt 9 33 "Exit" "close the software" 33
 call :opt 0 196 "Power Options" "empty the bin, then shut down, restart or sleep" 196
 call :box_bot
-echo   %ESC%[38;5;221mDo you want to change your system??? Press Y%ESC%[0m    Choose %ESC%[38;5;117m1%ESC%[0m to %ESC%[38;5;117m7%ESC%[0m, %ESC%[38;5;33m9%ESC%[0m or %ESC%[38;5;196m0%ESC%[0m:
+echo   %ESC%[38;5;221mDo you want to change your system??? Press Y%ESC%[0m    Choose %ESC%[38;5;117m1%ESC%[0m to %ESC%[38;5;117m8%ESC%[0m, %ESC%[38;5;33m9%ESC%[0m or %ESC%[38;5;196m0%ESC%[0m:
 
 :ask_key
 call :draw_clock
-:: 1 to 7, 9, 0 and Y are the real options. Exit is always key 9, the last one. z is what choice picks after waiting 1 second, so the
+:: 1 to 9, 0 and Y are the real options. Exit is always key 9, the last one. z is what choice picks after waiting 1 second, so the
 :: clock can update. The rest are listed only so they can show the invalid key message,
 :: because choice just beeps at keys that are not on its list.
 choice /c 1234567890zyabcdefghijklmnopqrstuvwx /n /t 1 /d z >nul
@@ -314,7 +315,7 @@ if errorlevel 12 goto change_system
 if errorlevel 11 goto ask_key
 if errorlevel 10 goto power_menu
 if errorlevel 9 goto exit_app
-if errorlevel 8 goto invalid_key
+if errorlevel 8 goto command_center
 if errorlevel 7 goto settings_menu
 if errorlevel 6 goto assistant
 if errorlevel 5 goto computer_info
@@ -323,6 +324,11 @@ if errorlevel 3 goto tools_menu
 if errorlevel 2 goto open_taskmgr
 if errorlevel 1 goto open_bin
 goto menu
+
+:: ---------- Option 8: Command Center (the PowerShell part is CC at the bottom) ----------
+:command_center
+call :run_ps CC
+goto draw_menu
 
 :change_system
 set "resurvey=1"
@@ -850,10 +856,12 @@ echo   !BL!  %ESC%[38;5;117m1.40%ESC%[0m  PC HELPER has a website, and self upda
 echo   !BL!        to the newest version, just press check now!BR!
 echo   !BL!  %ESC%[38;5;117m1.41%ESC%[0m  update notifier: at startup it checks for a newer version and pops up!BR!
 echo   !BL!        once to open self update. clear the log to see it again!BR!
-echo   !BL!  %ESC%[38;5;120m1.42%ESC%[0m  %ESC%[38;5;120mPD, the pc doctor, in the assistant: tell it whats wrong (slow, no%ESC%[0m!BR!
-echo   !BL!        %ESC%[38;5;120minternet, no sound, low space, crashes, updates, printer, battery),%ESC%[0m!BR!
-echo   !BL!        %ESC%[38;5;120mit checks and offers fixes. F gives a full checkup with a health score%ESC%[0m!BR!
-echo   !BL!        %ESC%[38;5;120m- newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;117m1.42%ESC%[0m  PD, the pc doctor, in the assistant: tell it whats wrong (slow, no!BR!
+echo   !BL!        internet, no sound, low space, crashes, updates, printer, battery),!BR!
+echo   !BL!        it checks and offers fixes. F gives a full checkup with a health score!BR!
+echo   !BL!  %ESC%[38;5;120m1.43%ESC%[0m  %ESC%[38;5;120mkey 8 command center: a live dashboard (cpu, memory, disk, network,%ESC%[0m!BR!
+echo   !BL!        %ESC%[38;5;120mtop apps) that tells you which apps you can end and ends them, plus%ESC%[0m!BR!
+echo   !BL!        %ESC%[38;5;120mauto-pilot: a weekly clean up and health check by itself - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
@@ -3035,6 +3043,296 @@ while ($true) {
   if ($p) { Problem $p }
 }
 #END_PD
+
+#CC_CODE
+# Command Center: a live dashboard that refreshes by itself, tells you which apps you can end and ends them,
+# and turns Auto-Pilot on or off (a weekly clean up and health check that runs by itself)
+$isLaptop = ($env:device -eq 'laptop')
+$cores = [Environment]::ProcessorCount
+$taskName = 'PC Helper Auto-Pilot'
+$dir = Split-Path -Parent $env:BAT_PATH
+$report = Join-Path $dir 'pc_tips_autopilot.txt'
+# Windows itself needs these, ending them can crash or log you out
+$protect = @('system','idle','smss','csrss','wininit','winlogon','services','lsass','svchost','dwm','explorer','fontdrvhost','sihost','ctfmon','conhost','cmd','powershell','memory compression','registry','audiodg','spoolsv','searchindexer','msmpeng','securityhealthservice','taskhostw','runtimebroker','startmenuexperiencehost','shellexperiencehost','textinputhost','lsaiso','wudfhost')
+
+function Bar([double]$pct, [int]$w = 24) {
+  $pct = [Math]::Max(0, [Math]::Min(100, $pct))
+  $n = [int][Math]::Round($pct / 100 * $w)
+  $c = 'Green'; if ($pct -ge 70) { $c = 'Yellow' }; if ($pct -ge 90) { $c = 'Red' }
+  return @(@((([string][char]0x2588) * $n), $c), @((([string][char]0x2591) * ($w - $n)), 'DarkGray'))
+}
+function Net-Bytes {
+  $t = 0
+  foreach ($a in @(Get-NetAdapterStatistics -ErrorAction SilentlyContinue)) { $t += [double]$a.ReceivedBytes + [double]$a.SentBytes }
+  return $t
+}
+function Snap {
+  $h = @{}
+  foreach ($p in @(Get-Process)) { if ($p.CPU -ne $null) { $h[$p.Id] = [double]$p.CPU } }
+  return $h
+}
+function Get-Temp {
+  try {
+    $z = Get-CimInstance -Namespace root/wmi -ClassName MSAcpi_ThermalZoneTemperature -ErrorAction Stop | Select-Object -First 1
+    if ($z) { return [Math]::Round($z.CurrentTemperature / 10 - 273.15) }
+  } catch {}
+  return $null
+}
+function AP-Status {
+  $t = Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
+  if (-not $t) { return $null }
+  return (Get-ScheduledTaskInfo -TaskName $taskName -ErrorAction SilentlyContinue)
+}
+
+# ---------- End a task ----------
+function End-Task($list) {
+  Write-Host ''
+  $in = (Read-Host '  Type the number of the app to end (empty = cancel)').Trim()
+  if (-not ($in -match '^\d+$') -or [int]$in -lt 1 -or [int]$in -gt $list.Count) { return }
+  $p = $list[[int]$in - 1]
+  Theme 'DarkRed' 'DarkRed'
+  Start-Screen
+  BoxTop 'END THIS APP?'
+  Blank
+  if ($protect -contains $p.Name.ToLower()) {
+    Row ($p.Name + ' is part of windows. ending it can crash the computer, so it is blocked.') 'Yellow'
+    BoxBot
+    Theme 'DarkCyan' 'DarkCyan'
+    Wait-Back
+    return
+  }
+  RowP @('app      ', 'Gray') @($p.Name, 'White')
+  RowP @('memory   ', 'Gray') @((Fmt-Size $p.Mem), 'White')
+  RowP @('cpu      ', 'Gray') @(($p.Cpu.ToString() + '%'), 'White')
+  Blank
+  Row 'anything not saved in this app will be lost.' 'Yellow'
+  BoxSec 'ARE YOU SURE?'
+  Opt 'Y' 'Yes' ('end ' + $p.Name) 'Green'
+  Opt 'N' 'No' 'keep it running' 'Red'
+  BoxBot
+  $yes = Ask-YesNo
+  Theme 'DarkCyan' 'DarkCyan'
+  if (-not $yes) { return }
+  $ok = $true
+  foreach ($id in $p.Ids) { try { Stop-Process -Id $id -Force -ErrorAction Stop } catch { $ok = $false } }
+  if ($ok) { Log ('command center: ended ' + $p.Name) }
+  Start-Screen
+  BoxTop 'COMMAND CENTER'
+  Blank
+  if ($ok) { Row ($p.Name + ' was ended') 'Green' } else { Row ('windows did not let it end ' + $p.Name + ' (try Task Manager as admin)') 'Yellow' }
+  BoxBot
+  Start-Sleep -Milliseconds 1200
+}
+
+# ---------- Auto-Pilot ----------
+function Auto-Pilot {
+  while ($true) {
+    $info = AP-Status
+    Theme 'DarkMagenta' 'DarkMagenta'
+    Start-Screen
+    BoxTop 'AUTO-PILOT'
+    Blank
+    Row 'auto-pilot looks after the computer by itself once a week, even when PC Helper is closed.' 'Yellow'
+    BoxSec 'WHAT IT DOES'
+    Row '1. cleans temp files, old crash dumps and error reports'
+    Row '2. clears the saved website addresses (dns)'
+    Row '3. checks for a newer PC Helper (the update pop-up shows next time you open it)'
+    Row '4. a health check: disk space, memory, restarts, startup apps'
+    Row '5. writes a short report you can read here'
+    BoxSec 'STATUS'
+    if ($info) {
+      RowP @('auto-pilot  ', 'Gray') @('ON', 'Green') @('   every sunday at 12:00, or the next time the computer is on', 'Gray')
+      if ($info.LastRunTime -and $info.LastRunTime.Year -gt 2000) { RowP @('last run    ', 'Gray') @($info.LastRunTime.ToString('ddd d MMM yyyy HH:mm'), 'White') }
+      if ($info.NextRunTime) { RowP @('next run    ', 'Gray') @($info.NextRunTime.ToString('ddd d MMM yyyy HH:mm'), 'White') }
+    } else { RowP @('auto-pilot  ', 'Gray') @('OFF', 'Red') }
+    BoxSec 'OPTIONS'
+    if ($info) { Opt '1' 'Turn off' 'stop auto-pilot' 'Red' } else { Opt '1' 'Turn on' 'run it every week by itself' 'Green' }
+    Opt '2' 'Run now' 'do everything right now'
+    Opt '3' 'Last report' 'see what auto-pilot did last time'
+    Opt '0' 'Back' 'go to the command center' 'Red'
+    BoxBot
+    Prompt-Line 'Press 1, 2, 3 or 0: '
+    $k = Get-Key
+    if ($k -eq '0') { Theme 'DarkCyan' 'DarkCyan'; return }
+    if ($k -eq '1') {
+      if ($info) {
+        Unregister-ScheduledTask -TaskName $taskName -Confirm:$false -ErrorAction SilentlyContinue
+        Log 'auto-pilot: turned off'
+      } else {
+        $q = $env:BAT_PATH.Replace("'", "''")
+        $cmd = "`$env:BAT_PATH='" + $q + "'; `$s = Get-Content -LiteralPath `$env:BAT_PATH -Raw; function Part(`$n) { `$i = `$s.LastIndexOf('#' + `$n + '_CODE'); `$j = `$s.LastIndexOf('#END_' + `$n); if (`$i -ge 0 -and `$j -gt `$i) { `$s.Substring(`$i, `$j - `$i) } }; Invoke-Expression ((Part 'PSUI') + [Environment]::NewLine + (Part 'AUTO'))"
+        $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
+        $ok = $false
+        try {
+          $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -EncodedCommand ' + $enc)
+          $trg = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At '12:00'
+          $set = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
+          Register-ScheduledTask -TaskName $taskName -Action $act -Trigger $trg -Settings $set -Description 'PC Helper weekly clean up and health check' -Force -ErrorAction Stop | Out-Null
+          $ok = $true
+        } catch {}
+        if ($ok) { Log 'auto-pilot: turned on' }
+        else { Start-Screen; BoxTop 'AUTO-PILOT'; Blank; Row 'windows did not allow it. try running PC Helper as administrator.' 'Yellow'; BoxBot; Wait-Back }
+      }
+    }
+    if ($k -eq '2') {
+      Start-Screen; BoxTop 'AUTO-PILOT'; Blank; Row 'auto-pilot is working, please wait...' 'Yellow'; BoxBot
+      $s = Get-Content -LiteralPath $env:BAT_PATH -Raw
+      $i = $s.LastIndexOf('#AUTO_CODE'); $j = $s.LastIndexOf('#END_AUTO')
+      if ($i -ge 0 -and $j -gt $i) { Invoke-Expression $s.Substring($i, $j - $i) }
+      $k = '3'
+    }
+    if ($k -eq '3') {
+      Start-Screen
+      BoxTop 'AUTO-PILOT REPORT'
+      Blank
+      if (Test-Path -LiteralPath $report) { foreach ($l in @(Get-Content -LiteralPath $report)) { if ($l -match '^(PROBLEM|CHECK)') { Row $l 'Yellow' } elseif ($l -match '^OK|^done') { Row $l 'Green' } else { Row $l 'White' } } }
+      else { Row 'no report yet. press 2 to run auto-pilot now.' 'Gray' }
+      BoxBot
+      Wait-Back
+    }
+  }
+}
+
+# ---------- The live dashboard ----------
+Theme 'DarkCyan' 'DarkCyan'
+Start-Screen
+BoxTop 'COMMAND CENTER'
+Blank
+Row 'starting up, please wait...' 'Yellow'
+BoxBot
+Log 'opened the command center'
+$prevCpu = Snap; $prevNet = Net-Bytes; $prevTime = Get-Date
+Start-Sleep -Milliseconds 900
+$temp = Get-Temp
+$list = @()
+$tick = 0
+try { [Console]::CursorVisible = $false } catch {}
+while ($true) {
+  # Measure
+  $now = Get-Date; $secs = [Math]::Max(0.5, ($now - $prevTime).TotalSeconds)
+  $curCpu = Snap; $curNet = Net-Bytes
+  $net = [Math]::Max(0, ($curNet - $prevNet) / $secs)
+  $os = Get-CimInstance Win32_OperatingSystem
+  $memPct = 100 - ($os.FreePhysicalMemory / $os.TotalVisibleMemorySize * 100)
+  $memUsed = ($os.TotalVisibleMemorySize - $os.FreePhysicalMemory) * 1KB
+  $cpuPct = [double](Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average).Average
+  $disk = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
+  $diskPct = 100 - ($disk.FreeSpace / $disk.Size * 100)
+  $up = $now - $os.LastBootUpTime
+  # Apps grouped by name, with their cpu over the last refresh
+  $apps = @{}
+  foreach ($p in @(Get-Process)) {
+    $n = $p.ProcessName
+    if ($n -eq 'Idle') { continue }
+    $d = 0
+    if ($p.CPU -ne $null -and $prevCpu.ContainsKey($p.Id)) { $d = ([double]$p.CPU - $prevCpu[$p.Id]) / $secs / $cores * 100 }
+    if (-not $apps.ContainsKey($n)) { $apps[$n] = New-Object PSObject -Property @{ Name = $n; Cpu = 0.0; Mem = 0.0; Ids = @(); Count = 0 } }
+    $apps[$n].Cpu += [Math]::Max(0, $d); $apps[$n].Mem += [double]$p.WorkingSet64; $apps[$n].Ids += $p.Id; $apps[$n].Count++
+  }
+  $list = @($apps.Values | Sort-Object @{ Expression = { $_.Cpu * 60MB + $_.Mem } } -Descending | Select-Object -First 10)
+  foreach ($a in $list) { $a.Cpu = [Math]::Round($a.Cpu) }
+  $prevCpu = $curCpu; $prevNet = $curNet; $prevTime = $now
+  if ($tick % 15 -eq 0) { $ap = AP-Status }
+  $tick++
+
+  # Draw (cursor to the top instead of clearing, so it does not flicker)
+  [Console]::SetCursorPosition(0, 0)
+  Write-Host ''
+  Write-Host ''
+  BoxTop ('COMMAND CENTER   ' + $now.ToString('HH:mm:ss'))
+  Blank
+  RowP @('cpu      ', 'Gray') (Bar $cpuPct)[0] (Bar $cpuPct)[1] @(('  ' + [int]$cpuPct + '%').PadRight(8), 'White') @(($cores.ToString() + ' cores'), 'DarkGray')
+  RowP @('memory   ', 'Gray') (Bar $memPct)[0] (Bar $memPct)[1] @(('  ' + [int]$memPct + '%').PadRight(8), 'White') @(((Fmt-Size $memUsed) + ' of ' + (Fmt-Size ($os.TotalVisibleMemorySize * 1KB))), 'DarkGray')
+  RowP @('disk C:  ', 'Gray') (Bar $diskPct)[0] (Bar $diskPct)[1] @(('  ' + [int]$diskPct + '%').PadRight(8), 'White') @(((Fmt-Size $disk.FreeSpace) + ' free'), 'DarkGray')
+  $line = @(@('network  ', 'Gray'), @(((Fmt-Size $net) + '/s').PadRight(16), 'White'), @('up for   ', 'Gray'), @(('{0}d {1}h {2}m' -f $up.Days, $up.Hours, $up.Minutes).PadRight(14), 'White'))
+  if ($temp) { $line += ,@('temp ', 'Gray'); $line += ,@(($temp.ToString() + ' C').PadRight(8), 'White') }
+  if ($isLaptop) { $b = Get-CimInstance Win32_Battery | Select-Object -First 1; if ($b) { $line += ,@('battery ', 'Gray'); $line += ,@(($b.EstimatedChargeRemaining.ToString() + '%'), 'White') } }
+  RowP @line
+  BoxSec 'TOP APPS'
+  RowP @('#'.PadRight(5), 'DarkGray') @('app'.PadRight(30), 'DarkGray') @('cpu'.PadLeft(6), 'DarkGray') @('memory'.PadLeft(11), 'DarkGray') @('   ', 'Gray') @('tip', 'DarkGray')
+  $i = 0; $hint = $null
+  foreach ($a in $list) {
+    $i++
+    $nm = $a.Name; if ($a.Count -gt 1) { $nm += ' (' + $a.Count + ')' }; if ($nm.Length -gt 29) { $nm = $nm.Substring(0, 26) + '...' }
+    $isWin = $protect -contains $a.Name.ToLower()
+    $tip = ''; $tc = 'DarkGray'
+    if ($isWin) { $tip = 'windows' }
+    elseif ($a.Cpu -ge 25 -or $a.Mem -ge 1.5GB) { $tip = 'you can end this'; $tc = 'Yellow'; if (-not $hint) { $hint = $i } }
+    $cc = 'White'; if ($a.Cpu -ge 25) { $cc = 'Yellow' }
+    RowP @(('[' + $i + ']').PadRight(5), 'Cyan') @($nm.PadRight(30), 'White') @((($a.Cpu.ToString() + '%').PadLeft(6)), $cc) @(((Fmt-Size $a.Mem).PadLeft(11)), 'White') @('   ', 'Gray') @($tip.PadRight(16), $tc)
+  }
+  for (; $i -lt 10; $i++) { Blank }
+  BoxSec 'AUTO-PILOT'
+  if ($ap) { RowP @('ON   ', 'Green') @('weekly clean up and health check. press A to change it', 'Gray') }
+  else { RowP @('OFF  ', 'Red') @('press A to let PC Helper look after itself every week', 'Gray') }
+  BoxSec 'KEYS'
+  if ($hint) { RowP @('E', 'Cyan') @(' end an app   ', 'Gray') @('A', 'Cyan') @(' auto-pilot   ', 'Gray') @('0', 'Red') @(' back       ', 'Gray') @(('tip: you can end [' + $hint + ']'), 'Yellow') }
+  else { RowP @('E', 'Cyan') @(' end an app   ', 'Gray') @('A', 'Cyan') @(' auto-pilot   ', 'Gray') @('0', 'Red') @(' back       ', 'Gray') @('everything looks fine', 'Green') }
+  BoxBot
+  Write-Host '  refreshes every 2 seconds, press a key...      '
+
+  # Wait about 2 seconds for a key
+  $k = ''
+  for ($w = 0; $w -lt 20 -and -not $k; $w++) {
+    if ([Console]::KeyAvailable) { $k = ([Console]::ReadKey($true)).KeyChar.ToString().ToUpper() } else { Start-Sleep -Milliseconds 100 }
+  }
+  if ($k -eq '0') { break }
+  if ($k -eq 'E') { try { [Console]::CursorVisible = $true } catch {}; End-Task $list; Start-Screen; $prevCpu = Snap; $prevTime = Get-Date; Start-Sleep -Milliseconds 500 }
+  if ($k -eq 'A') { try { [Console]::CursorVisible = $true } catch {}; Auto-Pilot; Start-Screen; $ap = AP-Status; $prevCpu = Snap; $prevTime = Get-Date; Start-Sleep -Milliseconds 500 }
+}
+try { [Console]::CursorVisible = $true } catch {}
+#END_CC
+
+#AUTO_CODE
+# Auto-Pilot: runs by itself once a week (or from the command center). It never asks anything.
+$dir = Split-Path -Parent $env:BAT_PATH
+if (-not $env:LOG_FILE) { $env:LOG_FILE = Join-Path $dir 'pc_tips_log.txt' }
+if (-not $env:logging) {
+  $env:logging = '1'
+  $sf = Join-Path $dir 'pc_tips_settings.txt'
+  if (Test-Path -LiteralPath $sf) { foreach ($l in @(Get-Content -LiteralPath $sf)) { if ($l -match '^logging=(.*)$') { $env:logging = $Matches[1] } } }
+}
+$src = Get-Content -LiteralPath $env:BAT_PATH -Raw
+$mv = [regex]::Match($src, 'set "app_version=([0-9.]+)"').Groups[1].Value
+$mu = [regex]::Match($src, 'set "update_url=([^"]+)"').Groups[1].Value
+$out = @()
+$out += 'auto-pilot ran on ' + (Get-Date -Format 'dddd d MMMM yyyy, HH:mm')
+$out += ''
+function AP-Size($p) {
+  if (-not (Test-Path -LiteralPath $p)) { return 0 }
+  $s = (Get-ChildItem -LiteralPath $p -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+  if ($s) { return [double]$s } else { return 0 }
+}
+$freed = 0
+foreach ($p in @($env:TEMP, (Join-Path $env:windir 'Temp'), (Join-Path $env:LOCALAPPDATA 'CrashDumps'), (Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\WER\ReportArchive'))) {
+  $b = AP-Size $p
+  Get-ChildItem -LiteralPath $p -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike 'pc_tips_*' } | ForEach-Object { Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
+  $freed += [Math]::Max(0, $b - (AP-Size $p))
+}
+$out += 'done     cleaned temp files and crash dumps, freed ' + (Fmt-Size $freed)
+ipconfig /flushdns | Out-Null
+$out += 'done     cleared the saved website addresses'
+try {
+  $wc = New-Object Net.WebClient
+  $wc.Headers['User-Agent'] = 'PC-Tips-Updater'
+  $t = $wc.DownloadString($mu)
+  $nv = [regex]::Match($t, 'set "app_version=([0-9]+(\.[0-9]+)+)"').Groups[1].Value
+  if ($nv -and [version]$nv -gt [version]$mv) { $out += 'CHECK    PC Helper ' + $nv + ' is out (you have ' + $mv + '), open PC Helper to update' }
+  else { $out += 'OK       PC Helper is up to date (' + $mv + ')' }
+} catch { $out += 'CHECK    could not check for updates (no internet?)' }
+$os = Get-CimInstance Win32_OperatingSystem
+$c = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
+$pct = [Math]::Round($c.FreeSpace / $c.Size * 100)
+if ($pct -lt 10) { $out += 'PROBLEM  disk C: only ' + $pct + '% free (' + (Fmt-Size $c.FreeSpace) + ')' } else { $out += 'OK       disk C: ' + $pct + '% free (' + (Fmt-Size $c.FreeSpace) + ')' }
+$mem = [Math]::Round(100 - ($os.FreePhysicalMemory / $os.TotalVisibleMemorySize * 100))
+if ($mem -ge 90) { $out += 'CHECK    memory is ' + $mem + '% full' } else { $out += 'OK       memory is ' + $mem + '% full' }
+$days = [int]((Get-Date) - $os.LastBootUpTime).TotalDays
+if ($days -ge 7) { $out += 'CHECK    not restarted for ' + $days + ' days, restart soon' } else { $out += 'OK       restarted ' + $days + ' days ago' }
+$st = @(Get-CimInstance Win32_StartupCommand).Count
+if ($st -ge 15) { $out += 'CHECK    ' + $st + ' apps start with windows, PD in the assistant can help' } else { $out += 'OK       ' + $st + ' apps start with windows' }
+Set-Content -LiteralPath (Join-Path $dir 'pc_tips_autopilot.txt') -Value $out
+Log ('auto-pilot: ran, freed ' + (Fmt-Size $freed))
+#END_AUTO
 
 #INFO_CODE
 $ErrorActionPreference = 'SilentlyContinue'

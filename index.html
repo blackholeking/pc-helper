@@ -109,7 +109,7 @@ footer .cred{font-family:"JetBrains Mono",monospace;font-size:15px}
 <body>
 
 <nav><div class="wrap">
-  <a class="brand" href="#top">PC HELPER <span id="navver">v1.42</span></a>
+  <a class="brand" href="#top">PC HELPER <span id="navver">v1.43</span></a>
   <div class="links">
     <a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#install">Install</a><a href="#update">Self Update</a><a href="#changes">What's new</a>
   </div>
@@ -121,7 +121,7 @@ footer .cred{font-family:"JetBrains Mono",monospace;font-size:15px}
     <h1>Your Windows PC, cleaned and checked from one window.</h1>
     <p class="lead">PC HELPER is a free tool for Windows laptops and desktops. Double-click it and you get a live status of your disk, memory, battery and startup apps, plus one-key cleanup, network fixes, an uninstall helper and 100 tips.</p>
     <div class="btns">
-      <a class="btn go" id="dl" href="PC-HELPER.bat" download="PC-HELPER.bat">Download <span class="mono" id="dlver">v1.42</span></a>
+      <a class="btn go" id="dl" href="PC-HELPER.bat" download="PC-HELPER.bat">Download <span class="mono" id="dlver">v1.43</span></a>
       <a class="btn ghost" href="#screens">See it in action</a>
     </div>
     <p class="small">One .bat file, about 125 KB. Windows 10 and 11. No install, nothing hidden: open it in Notepad to read every line.</p>
@@ -161,7 +161,7 @@ footer .cred{font-family:"JetBrains Mono",monospace;font-size:15px}
   <div class="nums">
     <div><b>100</b>tips, one on every start</div>
     <div><b>100</b>answers in the Assistant</div>
-    <div><b>42</b>releases since 1.0</div>
+    <div><b>43</b>releases since 1.0</div>
     <div><b>1</b>file, no install</div>
   </div>
 </div></section>
@@ -207,7 +207,7 @@ footer .cred{font-family:"JetBrains Mono",monospace;font-size:15px}
 
 <script>
 {
-const VER='1.42';
+const VER='1.43';
 
 // pixel logo, 5 rows high like the one in the app
 const G={P:['111','101','111','100','100'],C:['111','100','100','100','111'],H:['101','101','111','101','101'],E:['111','100','111','100','111'],L:['100','100','100','100','111'],R:['111','101','110','101','101'],' ':['0','0','0','0','0']};
@@ -226,6 +226,7 @@ const F=[
  ['[6] Assistant + PD','100 answers, UIH the uninstall helper, and PD the PC Doctor: pick a problem like slow, no internet, no sound, low space, crashes, stuck updates or the printer, and it checks and fixes it.'],
  ['[7] Settings','Remembers laptop or desktop, keeps a log, Optimize for a one press clean up of junk files, and Self Update.'],
  ['Live status','Every start checks disk space, temp files, memory, the recycle bin, startup apps and, on a laptop, the battery.'],
+ ['[8] Command Center','A live dashboard that refreshes every 2 seconds, points out apps you can end and ends them, and switches on Auto-Pilot for a weekly clean up and health check.'],
  ['[0] Power Options','Empties the bin first, then shuts down, restarts or sleeps, always with a Y or N question.','red'],
 ];
 document.getElementById('fgrid').innerHTML=F.map(f=>`<div><span class="k ${f[2]||''}">${f[0]}</span><p>${f[1]}</p></div>`).join('');
@@ -241,6 +242,7 @@ sh.tabIndex=0;sh.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preve
 
 // changelog
 const N=[
+ ['1.43','Key 8, Command Center: a live dashboard of CPU, memory, disk, network and top apps that tells you which apps you can end and ends them, plus Auto-Pilot, a weekly clean up and health check that runs by itself.'],
  ['1.42','PD, the PC Doctor, in the Assistant: tell it what is wrong and it checks and offers fixes. F runs a full checkup with a health score out of 100.'],
  ['1.41','Update notifier: at startup PC HELPER checks for a newer version and pops up once to open Self Update.'],
  ['1.40','PC HELPER has a website, and Self Update already knows the link to the newest version: just press Check Now.'],
