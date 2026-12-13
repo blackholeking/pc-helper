@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.47"
+set "app_version=1.48"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -586,7 +586,11 @@ call :box_top "UPDATE FOUND"
 call :box_blank
 echo   !BL!  %ESC%[38;5;120mversion !u_ver! is ready%ESC%[0m  %ESC%[38;5;246m(you have !app_version!)%ESC%[0m!BR!
 echo   !BL!  %ESC%[38;5;246mPC Tips will close, update and open again by itself%ESC%[0m!BR!
-call :box_sec "INSTALL IT?"
+call :box_bot
+:: What's new in the new version, read from the file that was just downloaded
+call :run_ps NEWS 2>nul
+call :theme 39 25
+call :box_top "INSTALL IT?"
 call :opt Y 120 "Yes" "update now"
 call :opt N 203 "No" "not now"
 call :box_bot
@@ -795,6 +799,19 @@ echo %ESC%[38;5;203minvalid! please type one of the numbers from the list%ESC%[0
 call :wait 150
 goto tools_menu
 
+:: What's new notes: Self Update shows the ones newer than the version you have. Add new ones at the top
+::NEWS~1.48~Updates now tell you what's new! Before you install, you see a list like this one that explains every change in plain words.
+::NEWS~1.47~Your Discord, blackholeking852, now shows next to the logo.
+::NEWS~1.46~We cleaned up the space next to the logo.
+::NEWS~1.45~We fixed the tip box sometimes showing no number and strange text. If it ever happens again, PC Helper restarts itself to fix it.
+::NEWS~1.44~Pressing 9 to exit now closes the window properly, instead of leaving an empty command window behind.
+::NEWS~1.43~Meet the Command Center on key 8! A live dashboard of your CPU, memory, disk and internet that refreshes every 2 seconds.
+::NEWS~1.43~It shows your busiest apps and tells you which ones you can close. Press E and pick one to end it. Windows' own apps are protected.
+::NEWS~1.43~Auto-Pilot is built in: turn it on and once a week PC Helper cleans junk, checks for updates and gives your PC a health check by itself.
+::NEWS~1.42~We've added PD, the PC Doctor, in the Assistant. Tell it what's wrong (slow, no internet, no sound, low space, crashes, printer) and it checks and fixes it.
+::NEWS~1.42~Press F in PD for a full checkup with a health score out of 100.
+::NEWS~1.41~PC Helper now checks for updates when it starts and lets you know once when a new version is out.
+
 :: ---------- Update list: add every new version at the end, move the green newest line to it, and change app_version at the top ----------
 :show_updates
 call :log "opened the update list"
@@ -872,7 +889,8 @@ echo   !BL!        auto-pilot: a weekly clean up and health check by itself!BR!
 echo   !BL!  %ESC%[38;5;117m1.44%ESC%[0m  exit now closes the window instead of leaving the plain cmd!BR!
 echo   !BL!  %ESC%[38;5;117m1.45%ESC%[0m  fixed the tip box showing ~0,78 and no tip number!BR!
 echo   !BL!  %ESC%[38;5;117m1.46%ESC%[0m  cleaned up the logo area!BR!
-echo   !BL!  %ESC%[38;5;120m1.47%ESC%[0m  %ESC%[38;5;120mdiscord next to the logo: blackholeking852 - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;117m1.47%ESC%[0m  discord next to the logo: blackholeking852!BR!
+echo   !BL!  %ESC%[38;5;120m1.48%ESC%[0m  %ESC%[38;5;120mupdates now show whats new before you install them - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
@@ -2383,6 +2401,39 @@ try {
 } catch { $state = 'error' }
 Set-Content -LiteralPath $env:UPDATE_RESULT -Value $state -Encoding Ascii
 #END_SELF
+
+#NEWS_CODE
+# What's new: reads the notes inside the downloaded file and shows the ones newer than this version
+$t = [IO.File]::ReadAllText($env:UPDATE_FILE)
+$have = [version]$env:app_version
+$found = @()
+foreach ($m in [regex]::Matches($t, '(?m)^::NEWS~([0-9]+(?:\.[0-9]+)+)~(.+?)\r?$')) {
+  $v = [version]$m.Groups[1].Value
+  if ($v -gt $have) { $found += New-Object PSObject -Property @{ V = $v; T = $m.Groups[2].Value.Trim() } }
+}
+if ($found.Count -eq 0) { return }
+$groups = @($found | Group-Object { $_.V.ToString() } | Sort-Object { [version]$_.Name } -Descending)
+$more = 0
+if ($groups.Count -gt 3) { $more = $groups.Count - 3; $groups = $groups[0..2] }
+Theme 'Cyan' 'DarkBlue'
+BoxTop "WHAT'S NEW"
+foreach ($g in $groups) {
+  BoxSec ('VERSION ' + $g.Name)
+  foreach ($n in $g.Group) {
+    $words = $n.T -split ' '
+    $line = ''; $first = $true
+    foreach ($w in $words) {
+      if (($line + ' ' + $w).Length -gt 76) {
+        if ($first) { RowP @('- ', 'Green') @($line, 'White'); $first = $false } else { RowP @('  ', 'Gray') @($line, 'White') }
+        $line = $w
+      } elseif ($line) { $line += ' ' + $w } else { $line = $w }
+    }
+    if ($line) { if ($first) { RowP @('- ', 'Green') @($line, 'White') } else { RowP @('  ', 'Gray') @($line, 'White') } }
+  }
+}
+if ($more) { Row ('and ' + $more + ' more older update(s), see the update list after you install') 'DarkGray' }
+BoxBot
+#END_NEWS
 
 #UPD_CODE
 # Update checker: asks Windows Update what is waiting. It only looks, it never installs.
