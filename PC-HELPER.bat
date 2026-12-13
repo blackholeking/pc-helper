@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.41"
+set "app_version=1.42"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -848,8 +848,12 @@ echo   !BL!  %ESC%[38;5;117m1.39%ESC%[0m  fixed the main screen being cut off at
 echo   !BL!        window, and the top bar and window title say PC HELPER!BR!
 echo   !BL!  %ESC%[38;5;117m1.40%ESC%[0m  PC HELPER has a website, and self update already knows the link!BR!
 echo   !BL!        to the newest version, just press check now!BR!
-echo   !BL!  %ESC%[38;5;120m1.41%ESC%[0m  %ESC%[38;5;120mupdate notifier: at startup it checks for a newer version and pops up%ESC%[0m!BR!
-echo   !BL!        %ESC%[38;5;120monce to open self update. clear the log to see it again - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;117m1.41%ESC%[0m  update notifier: at startup it checks for a newer version and pops up!BR!
+echo   !BL!        once to open self update. clear the log to see it again!BR!
+echo   !BL!  %ESC%[38;5;120m1.42%ESC%[0m  %ESC%[38;5;120mPD, the pc doctor, in the assistant: tell it whats wrong (slow, no%ESC%[0m!BR!
+echo   !BL!        %ESC%[38;5;120minternet, no sound, low space, crashes, updates, printer, battery),%ESC%[0m!BR!
+echo   !BL!        %ESC%[38;5;120mit checks and offers fixes. F gives a full checkup with a health score%ESC%[0m!BR!
+echo   !BL!        %ESC%[38;5;120m- newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
@@ -924,6 +928,7 @@ call :box_top "ASSISTANT"
 call :box_blank
 echo   !BL!  %ESC%[38;5;221mask the assistant what you want to know - 100 questions in total%ESC%[0m!BR!
 call :box_sec "HELPERS"
+call :opt PD 120 "PC Doctor" "tell it whats wrong, it checks and fixes it"
 call :opt UIH 120 "UnInstall Helper" "find and remove programs you dont use"
 call :box_sec "QUESTIONS"
 if "!page!"=="1" (
@@ -1051,9 +1056,10 @@ echo   !BL!  %ESC%[38;5;117mN%ESC%[0m next page    %ESC%[38;5;117mP%ESC%[0m prev
 call :box_bot
 echo.
 set "ans="
-set /p "ans=Type a question number 1 to 100, UIH, N, P or 0: "
+set /p "ans=Type a question number 1 to 100, PD, UIH, N, P or 0: "
 if "!ans!"=="" goto assistant_page
 if /i "!ans!"=="0" goto draw_menu
+if /i "!ans!"=="pd" goto pd
 if /i "!ans!"=="uih" goto uih
 if /i "!ans!"=="n" (
     if !page! lss 10 set /a page+=1
@@ -1067,6 +1073,13 @@ echo !ans!| findstr /r "^[1-9][0-9]*$" >nul || goto a_invalid
 if !ans! gtr 100 goto a_invalid
 goto a_!ans!
 
+
+
+:: ---------- PD: the PC Doctor (the PowerShell part is PD at the bottom) ----------
+:pd
+call :log "opened PD, the pc doctor"
+call :run_ps PD
+goto assistant_page
 
 :: ---------- UIH: the UnInstall Helper (the PowerShell part is UIH at the bottom) ----------
 :uih
@@ -2706,6 +2719,322 @@ while ($true) {
   }
 }
 #END_UIH
+
+#PD_CODE
+# PD, the PC Doctor: pick a problem, it checks what is wrong, shows what it found and offers the fixes
+$isLaptop = ($env:device -eq 'laptop')
+$devWord = 'computer'; if ($isLaptop) { $devWord = 'laptop' }
+
+# A finding is a level (ok, warn, bad) and a line of text
+function F($lvl, [string]$t) { New-Object PSObject -Property @{ L = $lvl; T = $t } }
+function Show-Findings($list) {
+  foreach ($f in $list) {
+    if ($f.L -eq 'bad') { RowP @('PROBLEM  ', 'Red') @($f.T, 'White') }
+    elseif ($f.L -eq 'warn') { RowP @('CHECK    ', 'Yellow') @($f.T, 'White') }
+    else { RowP @('OK       ', 'Green') @($f.T, 'Gray') }
+  }
+}
+# Runs a command as administrator in its own window. Windows asks first.
+function Run-Admin([string]$cmd, [string]$what) {
+  try {
+    Start-Process powershell -Verb RunAs -Wait -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -Command "' + $cmd + '; Write-Host; Write-Host done -ForegroundColor Green; Start-Sleep 2"') -ErrorAction Stop
+    Log ('PD: ' + $what)
+    return $true
+  } catch { return $false }
+}
+function Done-Screen([string]$title, [string]$msg, $ok = $true) {
+  Start-Screen
+  BoxTop $title
+  Blank
+  if ($ok) { Row $msg 'Green' } else { Row $msg 'Yellow' }
+  BoxBot
+  Wait-Back
+}
+function Busy([string]$title) {
+  Start-Screen
+  BoxTop $title
+  Blank
+  Row 'the doctor is checking your computer, please wait...' 'Yellow'
+  BoxBot
+}
+function Folder-Bytes($p) {
+  if (-not (Test-Path -LiteralPath $p)) { return 0 }
+  $s = (Get-ChildItem -LiteralPath $p -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum
+  if ($s) { return [double]$s } else { return 0 }
+}
+
+# ---------- The checks, one group per problem ----------
+function Check-Slow {
+  $r = @()
+  $os = Get-CimInstance Win32_OperatingSystem
+  $memPct = [Math]::Round(100 - ($os.FreePhysicalMemory / $os.TotalVisibleMemorySize * 100))
+  if ($memPct -ge 90) { $r += F 'bad' ('memory is ' + $memPct + '% full, close some programs') }
+  elseif ($memPct -ge 75) { $r += F 'warn' ('memory is ' + $memPct + '% full') }
+  else { $r += F 'ok' ('memory is ' + $memPct + '% full') }
+  $cpu = [int](Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average).Average
+  if ($cpu -ge 85) { $r += F 'bad' ('the processor is ' + $cpu + '% busy') }
+  elseif ($cpu -ge 60) { $r += F 'warn' ('the processor is ' + $cpu + '% busy') }
+  else { $r += F 'ok' ('the processor is ' + $cpu + '% busy') }
+  $top = Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 1
+  if ($top) { $r += F 'ok' ('biggest program: ' + $top.ProcessName + ' (' + (Fmt-Size $top.WorkingSet64) + ')') }
+  $st = @(Get-CimInstance Win32_StartupCommand).Count
+  if ($st -ge 15) { $r += F 'bad' ($st.ToString() + ' apps start with windows, that slows the start') }
+  elseif ($st -ge 8) { $r += F 'warn' ($st.ToString() + ' apps start with windows') }
+  else { $r += F 'ok' ($st.ToString() + ' apps start with windows') }
+  $up = (Get-Date) - $os.LastBootUpTime
+  if ($up.TotalDays -ge 7) { $r += F 'bad' ('not restarted for ' + [int]$up.TotalDays + ' days, a restart helps a lot') }
+  elseif ($up.TotalDays -ge 3) { $r += F 'warn' ('not restarted for ' + [int]$up.TotalDays + ' days') }
+  else { $r += F 'ok' ('restarted ' + [int]$up.TotalDays + ' days ago') }
+  $tmp = Folder-Bytes $env:TEMP
+  if ($tmp -ge 2GB) { $r += F 'warn' ('temp files take ' + (Fmt-Size $tmp)) } else { $r += F 'ok' ('temp files take ' + (Fmt-Size $tmp)) }
+  $plan = (powercfg /getactivescheme 2>$null | Out-String)
+  if ($plan -match 'saver') { $r += F 'warn' 'power plan is power saver, that slows it down' }
+  return $r
+}
+function Check-Net {
+  $r = @()
+  $up = @(Get-NetAdapter -Physical -ErrorAction SilentlyContinue | Where-Object { $_.Status -eq 'Up' })
+  if ($up.Count -eq 0) { $r += F 'bad' 'no network adapter is connected (wifi off or cable out?)' }
+  else { $r += F 'ok' ('connected with ' + $up[0].Name) }
+  $gw = (Get-NetIPConfiguration -ErrorAction SilentlyContinue | Where-Object { $_.IPv4DefaultGateway } | Select-Object -First 1)
+  if (-not $gw) { $r += F 'bad' 'no router found, the network gave no address' }
+  else {
+    $g = $gw.IPv4DefaultGateway.NextHop
+    if (Test-Connection -ComputerName $g -Count 1 -Quiet) { $r += F 'ok' ('the router answers (' + $g + ')') }
+    else { $r += F 'warn' ('the router does not answer (' + $g + ')') }
+  }
+  if (Test-Connection -ComputerName 1.1.1.1 -Count 1 -Quiet) { $r += F 'ok' 'the internet answers' }
+  else { $r += F 'bad' 'the internet does not answer' }
+  $dns = $false; try { [void][Net.Dns]::GetHostAddresses('www.microsoft.com'); $dns = $true } catch {}
+  if ($dns) { $r += F 'ok' 'website names work (dns)' } else { $r += F 'bad' 'website names do not work (dns)' }
+  return $r
+}
+function Check-Sound {
+  $r = @()
+  $svc = Get-Service Audiosrv -ErrorAction SilentlyContinue
+  if (-not $svc -or $svc.Status -ne 'Running') { $r += F 'bad' 'the windows audio service is not running' } else { $r += F 'ok' 'the windows audio service is running' }
+  $dev = @(Get-CimInstance Win32_SoundDevice)
+  if ($dev.Count -eq 0) { $r += F 'bad' 'no sound device found' }
+  else {
+    $broken = @($dev | Where-Object { $_.Status -ne 'OK' })
+    if ($broken.Count) { $r += F 'warn' ($broken[0].Name + ' has a problem') } else { $r += F 'ok' ('sound device: ' + $dev[0].Name) }
+  }
+  $r += F 'warn' 'also check: volume not muted, the right speaker picked, headphones plugged in'
+  return $r
+}
+function Check-Disk {
+  $r = @()
+  $c = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
+  $pct = [Math]::Round($c.FreeSpace / $c.Size * 100)
+  $line = 'disk C: ' + (Fmt-Size $c.FreeSpace) + ' free of ' + (Fmt-Size $c.Size) + ' (' + $pct + '%)'
+  if ($pct -lt 10) { $r += F 'bad' $line } elseif ($pct -lt 20) { $r += F 'warn' $line } else { $r += F 'ok' $line }
+  $tmp = (Folder-Bytes $env:TEMP) + (Folder-Bytes (Join-Path $env:windir 'Temp'))
+  if ($tmp -ge 1GB) { $r += F 'warn' ('temp files take ' + (Fmt-Size $tmp)) } else { $r += F 'ok' ('temp files take ' + (Fmt-Size $tmp)) }
+  $bin = 0; try { $sh = New-Object -ComObject Shell.Application; foreach ($i in $sh.Namespace(10).Items()) { $bin += $i.Size } } catch {}
+  if ($bin -ge 1GB) { $r += F 'warn' ('recycle bin holds ' + (Fmt-Size $bin)) } else { $r += F 'ok' ('recycle bin holds ' + (Fmt-Size $bin)) }
+  $dl = Folder-Bytes (Join-Path $env:USERPROFILE 'Downloads')
+  if ($dl -ge 5GB) { $r += F 'warn' ('downloads folder holds ' + (Fmt-Size $dl)) } else { $r += F 'ok' ('downloads folder holds ' + (Fmt-Size $dl)) }
+  return $r
+}
+function Check-Crash {
+  $r = @()
+  $since = (Get-Date).AddDays(-14)
+  $bsod = @(Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 1001; ProviderName = 'Microsoft-Windows-WER-SystemErrorReporting'; StartTime = $since } -ErrorAction SilentlyContinue)
+  if ($bsod.Count) { $r += F 'bad' ($bsod.Count.ToString() + ' blue screens in the last 2 weeks') } else { $r += F 'ok' 'no blue screens in the last 2 weeks' }
+  $off = @(Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 41; StartTime = $since } -ErrorAction SilentlyContinue)
+  if ($off.Count) { $r += F 'warn' ($off.Count.ToString() + ' times it turned off without shutting down properly') } else { $r += F 'ok' 'no sudden shut downs' }
+  $apps = @(Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Id = 1000; StartTime = $since } -ErrorAction SilentlyContinue)
+  if ($apps.Count -ge 5) {
+    $name = ($apps | ForEach-Object { $_.Properties[0].Value } | Group-Object | Sort-Object Count -Descending | Select-Object -First 1).Name
+    $r += F 'warn' ($apps.Count.ToString() + ' app crashes, most from ' + $name)
+  } else { $r += F 'ok' ($apps.Count.ToString() + ' app crashes in 2 weeks') }
+  $c = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
+  if ($c.FreeSpace / $c.Size -lt 0.1) { $r += F 'warn' 'disk C: is almost full, that can cause freezes' }
+  return $r
+}
+function Check-Update {
+  $r = @()
+  $wu = Get-Service wuauserv -ErrorAction SilentlyContinue
+  if ($wu -and $wu.StartType -eq 'Disabled') { $r += F 'bad' 'windows update is turned off' } else { $r += F 'ok' 'windows update service is allowed to run' }
+  $pend = (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired') -or (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending')
+  if ($pend) { $r += F 'bad' 'an update is waiting for a restart' } else { $r += F 'ok' 'no update is waiting for a restart' }
+  $sd = Folder-Bytes (Join-Path $env:windir 'SoftwareDistribution\Download')
+  if ($sd -ge 3GB) { $r += F 'warn' ('the update download folder is big (' + (Fmt-Size $sd) + '), it may be stuck') } else { $r += F 'ok' ('update download folder: ' + (Fmt-Size $sd)) }
+  $last = Get-HotFix -ErrorAction SilentlyContinue | Where-Object { $_.InstalledOn } | Sort-Object InstalledOn -Descending | Select-Object -First 1
+  if ($last) {
+    $d = [int]((Get-Date) - $last.InstalledOn).TotalDays
+    if ($d -ge 60) { $r += F 'warn' ('last update was ' + $d + ' days ago') } else { $r += F 'ok' ('last update was ' + $d + ' days ago') }
+  }
+  return $r
+}
+function Check-Battery {
+  $r = @()
+  $b = Get-CimInstance Win32_Battery | Select-Object -First 1
+  if (-not $b) { $r += F 'warn' 'no battery found'; return $r }
+  $r += F 'ok' ('battery is ' + $b.EstimatedChargeRemaining + '% charged')
+  $full = (Get-CimInstance -Namespace root\wmi -ClassName BatteryFullChargedCapacity -ErrorAction SilentlyContinue | Select-Object -First 1).FullChargedCapacity
+  $design = (Get-CimInstance -Namespace root\wmi -ClassName BatteryStaticData -ErrorAction SilentlyContinue | Select-Object -First 1).DesignedCapacity
+  if ($full -and $design) {
+    $h = [Math]::Round($full / $design * 100)
+    if ($h -lt 60) { $r += F 'bad' ('battery health is ' + $h + '%, it holds much less than when new') }
+    elseif ($h -lt 80) { $r += F 'warn' ('battery health is ' + $h + '%') }
+    else { $r += F 'ok' ('battery health is ' + $h + '%') }
+  }
+  $top = Get-Process | Where-Object { $_.CPU } | Sort-Object CPU -Descending | Select-Object -First 1
+  if ($top) { $r += F 'ok' ('the app using the most power: ' + $top.ProcessName) }
+  return $r
+}
+function Check-Printer {
+  $r = @()
+  $sp = Get-Service Spooler -ErrorAction SilentlyContinue
+  if (-not $sp -or $sp.Status -ne 'Running') { $r += F 'bad' 'the print service is not running' } else { $r += F 'ok' 'the print service is running' }
+  $pr = @(Get-CimInstance Win32_Printer | Where-Object { $_.Name -notmatch 'PDF|XPS|OneNote|Fax' })
+  if ($pr.Count -eq 0) { $r += F 'bad' 'no printer is added' }
+  else {
+    $def = $pr | Where-Object { $_.Default } | Select-Object -First 1
+    if ($def) { $r += F 'ok' ('main printer: ' + $def.Name) } else { $r += F 'warn' 'no main printer is picked' }
+    $off = @($pr | Where-Object { $_.WorkOffline })
+    if ($off.Count) { $r += F 'warn' ($off[0].Name + ' is offline') }
+  }
+  $jobs = @(Get-CimInstance Win32_PrintJob)
+  if ($jobs.Count) { $r += F 'warn' ($jobs.Count.ToString() + ' print jobs are stuck in the queue') } else { $r += F 'ok' 'the print queue is empty' }
+  return $r
+}
+
+# ---------- The fixes ----------
+function Fix-Temp {
+  $freed = 0
+  foreach ($p in @($env:TEMP, (Join-Path $env:windir 'Temp'))) {
+    $b = Folder-Bytes $p
+    Get-ChildItem -LiteralPath $p -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike 'pc_tips_*' } | ForEach-Object { Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
+    $freed += [Math]::Max(0, $b - (Folder-Bytes $p))
+  }
+  Log ('PD: cleaned temp files, freed ' + (Fmt-Size $freed))
+  Done-Screen 'PD - PC DOCTOR' ('cleaned the temp files, freed ' + (Fmt-Size $freed))
+}
+# Every problem: its checks, then its fixes as key, name, what it does, action
+$P = @(
+  @{ K = '1'; N = 'My ' + $devWord + ' is slow'; D = 'memory, processor, startup apps, restarts'; C = { Check-Slow }; X = @(
+    @('A', 'Startup apps', 'turn off apps that start with windows', { Start-Process 'ms-settings:startupapps'; Log 'PD: opened startup apps' }),
+    @('B', 'Clean temp files', 'delete files windows does not need', { Fix-Temp }),
+    @('C', 'Best performance', 'switch the power plan to high performance', { powercfg /setactive SCHEME_MIN 2>$null; Log 'PD: power plan set to high performance'; Done-Screen 'PD - PC DOCTOR' 'power plan is now high performance' }),
+    @('D', 'Task Manager', 'see and close what is slowing it', { Start-Process taskmgr })) },
+  @{ K = '2'; N = 'No internet'; D = 'adapter, router, internet and dns'; C = { Check-Net }; X = @(
+    @('A', 'Flush DNS', 'clear the saved website addresses', { ipconfig /flushdns | Out-Null; Log 'PD: flushed dns'; Done-Screen 'PD - PC DOCTOR' 'saved website addresses cleared' }),
+    @('B', 'Renew IP', 'ask the router for a new address', { ipconfig /release | Out-Null; ipconfig /renew | Out-Null; Log 'PD: renewed ip'; Done-Screen 'PD - PC DOCTOR' 'asked the router for a new address' }),
+    @('C', 'Restart adapters', 'turn the network off and on (admin)', { $ok = Run-Admin 'Get-NetAdapter -Physical | Restart-NetAdapter -Confirm:$false' 'restarted network adapters'; if (-not $ok) { Done-Screen 'PD - PC DOCTOR' 'windows did not allow it' $false } }),
+    @('D', 'Full network reset', 'reset winsock and ip, then restart (admin)', { $ok = Run-Admin 'netsh winsock reset; netsh int ip reset' 'network reset'; if ($ok) { Done-Screen 'PD - PC DOCTOR' 'network reset done, restart the computer to finish' } else { Done-Screen 'PD - PC DOCTOR' 'windows did not allow it' $false } }),
+    @('E', 'Network settings', 'open the windows network page', { Start-Process 'ms-settings:network-status' })) },
+  @{ K = '3'; N = 'No sound'; D = 'audio service and sound devices'; C = { Check-Sound }; X = @(
+    @('A', 'Restart audio', 'restart the windows audio service (admin)', { $ok = Run-Admin 'Restart-Service Audiosrv -Force; Restart-Service AudioEndpointBuilder -Force' 'restarted audio'; if ($ok) { Done-Screen 'PD - PC DOCTOR' 'audio restarted, try a sound now' } else { Done-Screen 'PD - PC DOCTOR' 'windows did not allow it' $false } }),
+    @('B', 'Sound settings', 'pick the right speaker and volume', { Start-Process 'ms-settings:sound' }),
+    @('C', 'Volume mixer', 'see if an app is muted', { Start-Process 'ms-settings:apps-volume' })) },
+  @{ K = '4'; N = 'Low disk space'; D = 'free space, temp, bin and downloads'; C = { Check-Disk }; X = @(
+    @('A', 'Clean temp files', 'delete files windows does not need', { Fix-Temp }),
+    @('B', 'Empty recycle bin', 'delete everything in the bin for good', { Theme 'DarkRed' 'DarkRed'; Start-Screen; BoxTop 'EMPTY THE BIN?'; Blank; Row 'everything in the recycle bin is deleted for good.' 'Yellow'; BoxBot; $y = Ask-YesNo; Theme 'DarkCyan' 'DarkCyan'; if ($y) { Clear-RecycleBin -Force -ErrorAction SilentlyContinue; Log 'PD: emptied the recycle bin'; Done-Screen 'PD - PC DOCTOR' 'the recycle bin is empty' } }),
+    @('C', 'Storage settings', 'let windows find more to clean', { Start-Process 'ms-settings:storagesense' }),
+    @('D', 'Downloads folder', 'open it and delete what you do not need', { Start-Process (Join-Path $env:USERPROFILE 'Downloads') })) },
+  @{ K = '5'; N = 'Crashes or freezes'; D = 'blue screens, sudden shut downs, app crashes'; C = { Check-Crash }; X = @(
+    @('A', 'Repair windows files', 'run sfc /scannow, takes 10 to 20 min (admin)', { $ok = Run-Admin 'sfc /scannow' 'ran sfc'; if (-not $ok) { Done-Screen 'PD - PC DOCTOR' 'windows did not allow it' $false } }),
+    @('B', 'Deep repair', 'run dism restore health, then sfc (admin)', { $ok = Run-Admin 'DISM /Online /Cleanup-Image /RestoreHealth; sfc /scannow' 'ran dism and sfc'; if (-not $ok) { Done-Screen 'PD - PC DOCTOR' 'windows did not allow it' $false } }),
+    @('C', 'Memory test', 'windows checks the memory on the next restart', { Start-Process mdsched.exe }),
+    @('D', 'Reliability history', 'see every crash on a timeline', { Start-Process 'perfmon.exe' '/rel' })) },
+  @{ K = '6'; N = 'Windows Update stuck'; D = 'update service, restarts and downloads'; C = { Check-Update }; X = @(
+    @('A', 'Reset windows update', 'stop it, clear the downloads, start again (admin)', { $ok = Run-Admin 'Stop-Service wuauserv,bits -Force; Remove-Item $env:windir\SoftwareDistribution\Download\* -Recurse -Force -ErrorAction SilentlyContinue; Start-Service wuauserv,bits' 'reset windows update'; if ($ok) { Done-Screen 'PD - PC DOCTOR' 'windows update was reset, check for updates again' } else { Done-Screen 'PD - PC DOCTOR' 'windows did not allow it' $false } }),
+    @('B', 'Windows Update', 'open it and check again', { Start-Process 'ms-settings:windowsupdate' }),
+    @('C', 'Restart later', 'restart soon so waiting updates finish', { Done-Screen 'PD - PC DOCTOR' 'save your work, then use power options (key 0) to restart' })) },
+  @{ K = '7'; N = 'Printer not working'; D = 'print service, printers and stuck jobs'; C = { Check-Printer }; X = @(
+    @('A', 'Fix the print queue', 'clear stuck jobs and restart printing (admin)', { $ok = Run-Admin 'Stop-Service Spooler -Force; Remove-Item $env:windir\System32\spool\PRINTERS\* -Force -ErrorAction SilentlyContinue; Start-Service Spooler' 'fixed the print queue'; if ($ok) { Done-Screen 'PD - PC DOCTOR' 'print queue cleared, try printing again' } else { Done-Screen 'PD - PC DOCTOR' 'windows did not allow it' $false } }),
+    @('B', 'Printer settings', 'add a printer or pick the main one', { Start-Process 'ms-settings:printers' })) }
+)
+if ($isLaptop) {
+  $P += @{ K = '8'; N = 'Battery drains fast'; D = 'battery health and power hungry apps'; C = { Check-Battery }; X = @(
+    @('A', 'Battery report', 'a full report of the battery in your browser', { $f = Join-Path $env:TEMP 'pc_tips_battery.html'; powercfg /batteryreport /output $f 2>$null | Out-Null; if (Test-Path $f) { Start-Process $f; Log 'PD: made a battery report' } }),
+    @('B', 'Battery saver', 'open battery settings', { Start-Process 'ms-settings:batterysaver' }),
+    @('C', 'Power mode', 'pick better battery', { Start-Process 'ms-settings:powersleep' })) }
+}
+
+# ---------- Full checkup: every check, a health score out of 100 ----------
+function Full-Checkup {
+  Busy 'PD - FULL CHECKUP'
+  $all = @()
+  foreach ($p in $P) { $all += ,@($p.N, @(& $p.C)) }
+  $bad = 0; $warn = 0
+  foreach ($g in $all) { foreach ($f in $g[1]) { if ($f.L -eq 'bad') { $bad++ } elseif ($f.L -eq 'warn') { $warn++ } } }
+  $score = [Math]::Max(0, 100 - $bad * 12 - $warn * 4)
+  $sc = 'Green'; $word = 'healthy'
+  if ($score -lt 80) { $sc = 'Yellow'; $word = 'needs a little care' }
+  if ($score -lt 55) { $sc = 'Red'; $word = 'needs the doctor' }
+  Log ('PD: full checkup, score ' + $score)
+  Start-Screen
+  BoxTop 'PD - FULL CHECKUP'
+  Blank
+  $bar = [int][Math]::Round($score / 100 * 40)
+  RowP @('health  ', 'Gray') @(([string][char]0x2588) * $bar, $sc) @(([string][char]0x2591) * (40 - $bar), 'DarkGray') @(('  ' + $score + ' / 100  ' + $word), $sc)
+  RowP @(('problems: ' + $bad), 'Red') @('     ', 'Gray') @(('to check: ' + $warn), 'Yellow')
+  foreach ($g in $all) {
+    $hits = @($g[1] | Where-Object { $_.L -ne 'ok' })
+    if ($hits.Count -eq 0) { continue }
+    BoxSec $g[0].ToUpper()
+    Show-Findings $hits
+  }
+  if ($bad + $warn -eq 0) { BoxSec 'RESULT'; Row 'nothing wrong found. nice!' 'Green' }
+  else { BoxSec 'NEXT'; Row 'go back and pick the problem to see its fixes' 'Gray' }
+  BoxBot
+  Wait-Back
+}
+
+# ---------- One problem: check, show, fix ----------
+function Problem($p) {
+  Busy ('PD - ' + $p.N.ToUpper())
+  $res = @(& $p.C)
+  Log ('PD: checked ' + $p.N)
+  while ($true) {
+    Theme 'DarkCyan' 'DarkCyan'
+    Start-Screen
+    BoxTop ('PD - ' + $p.N.ToUpper())
+    Blank
+    $nb = @($res | Where-Object { $_.L -ne 'ok' }).Count
+    if ($nb) { Row ('the doctor found ' + $nb + ' thing(s) to look at') 'Yellow' } else { Row 'the doctor found nothing wrong here' 'Green' }
+    BoxSec 'WHAT THE DOCTOR FOUND'
+    Show-Findings $res
+    BoxSec 'FIXES'
+    foreach ($x in $p.X) { Opt $x[0] $x[1] $x[2] 'Green' }
+    Opt 'R' 'Check again' 'run the checks again'
+    Opt '0' 'Back' 'pick another problem' 'Red'
+    BoxBot
+    Prompt-Line 'Press a letter, R or 0: '
+    $k = Get-Key
+    if ($k -eq '0') { return }
+    if ($k -eq 'R') { Busy ('PD - ' + $p.N.ToUpper()); $res = @(& $p.C); continue }
+    $fix = $p.X | Where-Object { $_[0] -eq $k } | Select-Object -First 1
+    if ($fix) { & $fix[3] }
+  }
+}
+
+# ---------- Main PD screen ----------
+while ($true) {
+  Theme 'DarkCyan' 'DarkCyan'
+  Start-Screen
+  BoxTop 'PD - PC DOCTOR'
+  Blank
+  Row ('tell the doctor what is wrong with your ' + $devWord + '. it checks, then shows the fixes.') 'Yellow'
+  Row 'nothing changes until you pick a fix. fixes marked (admin) ask windows first.' 'Gray'
+  BoxSec 'CHECKUP'
+  Opt 'F' 'Full checkup' 'check everything and get a health score' 'Green'
+  BoxSec 'WHAT IS WRONG?'
+  foreach ($p in $P) { Opt $p.K $p.N $p.D }
+  BoxSec 'GO BACK'
+  Opt '0' 'Back' 'go to the assistant' 'Red'
+  BoxBot
+  Prompt-Line 'Press F, a number or 0: '
+  $k = Get-Key
+  if ($k -eq '0') { break }
+  if ($k -eq 'F') { Full-Checkup; continue }
+  $p = $P | Where-Object { $_.K -eq $k } | Select-Object -First 1
+  if ($p) { Problem $p }
+}
+#END_PD
 
 #INFO_CODE
 $ErrorActionPreference = 'SilentlyContinue'
