@@ -18,7 +18,7 @@ If Windows shows "Windows protected your PC", click More info, then Run anyway.
 | 4 | Update List | see everything thats new |
 | 5 | Computer Info | show all your PC data |
 | 6 | Assistant | 100 answers and the UIH uninstall helper |
-| 7 | Settings | setup, log, optimize and self update |
+| 7 | Settings | setup, log, optimize, self update and password lock |
 | 8 | Command Center | live dashboard, end apps and auto-pilot |
 | 9 | Exit | close the software |
 | 0 | Power Options | empty the bin, then shut down, restart or sleep |
