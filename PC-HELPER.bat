@@ -4,7 +4,7 @@ title PC Helper
 
 :: Define the text BEFORE turning on delayed expansion,
 :: otherwise the ! at the end of each line gets removed
-set "app_version=1.55"
+set "app_version=1.56"
 set "total_tips=100"
 set "tip1=always check your bin it can help with storage!"
 set "tip2=zip some folders it can shorten the storage just dont build a bunch as it can bomb the laptop!"
@@ -1051,6 +1051,8 @@ call :wait 150
 goto tools_menu
 
 :: What's new notes: Self Update shows the ones newer than the version you have. Add new ones at the top
+::NEWS~1.56~The Forgot Password and recovery codes windows now always open where you can see them. If you still cant see one, press H to show it in the same window.
+::NEWS~1.56~Self Update now finds a new version the minute it is out, no more waiting a few minutes.
 ::NEWS~1.55~Lock PC Helper with a password! Open Settings and press P. It asks for the password every time PC Helper opens.
 ::NEWS~1.55~You also get recovery codes in a new window. Forgot your password? Press TAB on the lock screen and type one of the codes.
 ::NEWS~1.54~Themes now fill the whole window with one solid colour, no more black and blue patches.
@@ -1156,7 +1158,8 @@ echo   !BL!  %ESC%[38;5;!KC_N!m1.51%ESC%[0m  updates come from github first and 
 echo   !BL!  %ESC%[38;5;!KC_N!m1.52%ESC%[0m  themes in settings, key 9: ocean, matrix, sunset, mono and grape!BR!
 echo   !BL!  %ESC%[38;5;!KC_N!m1.53%ESC%[0m  custom theme: pick your own background, text and title colours!BR!
 echo   !BL!  %ESC%[38;5;!KC_N!m1.54%ESC%[0m  themes fill the whole window in one colour, and a default theme!BR!
-echo   !BL!  %ESC%[38;5;120m1.55%ESC%[0m  %ESC%[38;5;120mpassword lock with recovery codes, settings key P - newest%ESC%[0m!BR!
+echo   !BL!  %ESC%[38;5;!KC_N!m1.55%ESC%[0m  password lock with recovery codes, settings key P!BR!
+echo   !BL!  %ESC%[38;5;120m1.56%ESC%[0m  %ESC%[38;5;120mforgot password window always opens, faster updates - newest%ESC%[0m!BR!
 call :box_bot
 echo.
 echo   Press 4 to close:
@@ -2700,10 +2703,14 @@ $state = 'error'
 try {
   $wc = New-Object Net.WebClient
   $wc.Headers['User-Agent'] = 'PC-Tips-Updater'
+  # Skip every saved copy (1.56), so a new version shows up the minute it is out
+  $wc.CachePolicy = New-Object Net.Cache.RequestCachePolicy ([Net.Cache.RequestCacheLevel]::NoCacheNoStore)
+  $wc.Headers['Cache-Control'] = 'no-cache'
+  $nc = '?nocache=' + [DateTime]::UtcNow.Ticks
   $bytes = $null
   foreach ($u in @($env:update_url, $env:update_url2)) {
     if (-not $u) { continue }
-    try { $bytes = $wc.DownloadData($u); break } catch {}
+    try { $bytes = $wc.DownloadData($u + $nc); break } catch {}
   }
   if (-not $bytes) { throw 'no download' }
   $enc = [Text.Encoding]::GetEncoding(28591)
@@ -3763,8 +3770,12 @@ $out += 'done     cleared the saved website addresses'
 try {
   $wc = New-Object Net.WebClient
   $wc.Headers['User-Agent'] = 'PC-Tips-Updater'
+  # Skip every saved copy (1.56), so a new version shows up the minute it is out
+  $wc.CachePolicy = New-Object Net.Cache.RequestCachePolicy ([Net.Cache.RequestCacheLevel]::NoCacheNoStore)
+  $wc.Headers['Cache-Control'] = 'no-cache'
+  $nc = '?nocache=' + [DateTime]::UtcNow.Ticks
   $t = $null
-  foreach ($u in @($mu, $mu2)) { if (-not $u) { continue }; try { $t = $wc.DownloadString($u); break } catch {} }
+  foreach ($u in @($mu, $mu2)) { if (-not $u) { continue }; try { $t = $wc.DownloadString($u + $nc); break } catch {} }
   if (-not $t) { throw 'no download' }
   $nv = [regex]::Match($t, 'set "app_version=([0-9]+(\.[0-9]+)+)"').Groups[1].Value
   if ($nv -and [version]$nv -gt [version]$mv) { $out += 'CHECK    PC Helper ' + $nv + ' is out (you have ' + $mv + '), open PC Helper to update' }
@@ -3893,14 +3904,37 @@ function Ask-NewPassword {
     return $a
   }
 }
-# Opens a part of this file in its own new window and waits for it. Returns how the window ended.
+# Opens a part of this file in its own new window and waits for it. (1.56) It uses conhost, the classic
+# window, because Windows Terminal could open it out of sight. Returns 'ok' when the part said so,
+# 'here' when the window could not open or H was pressed to show it in this window instead, '' otherwise.
 function Open-PartWindow([string]$name) {
+  $res = Join-Path $env:TEMP ('pc_helper_' + $name + '.txt')
+  Remove-Item -LiteralPath $res -Force -ErrorAction SilentlyContinue
+  $env:PW_RESULT = $res
   $q = [char]39
   $loader = '$s = Get-Content -LiteralPath $env:BAT_PATH -Raw; function Part($n) { $i = $s.LastIndexOf(' + $q + '#' + $q + ' + $n + ' + $q + '_CODE' + $q + '); $j = $s.LastIndexOf(' + $q + '#END_' + $q + ' + $n); if ($i -ge 0 -and $j -gt $i) { $s.Substring($i, $j - $i) } }; Invoke-Expression ((Part ' + $q + 'PSUI' + $q + ') + [Environment]::NewLine + (Part ' + $q + $name + $q + '))'
   $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($loader))
-  $p = Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', $enc -Wait -PassThru
-  return $p.ExitCode
+  $cmd = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand ' + $enc
+  $p = $null
+  try { $p = Start-Process -FilePath 'conhost.exe' -ArgumentList $cmd -PassThru -ErrorAction Stop } catch {
+    try { $p = Start-Process -FilePath 'powershell.exe' -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', $enc -PassThru -ErrorAction Stop } catch {}
+  }
+  if (-not $p) { return 'here' }
+  Write-Host '  cant see the new window? press H to show it here instead' -ForegroundColor DarkGray
+  while ([Console]::KeyAvailable) { [void][Console]::ReadKey($true) }
+  while (-not $p.HasExited) {
+    if ([Console]::KeyAvailable) {
+      $k = [Console]::ReadKey($true)
+      if ($k.Key -eq 'H') { try { $p.Kill() } catch {}; return 'here' }
+    }
+    Start-Sleep -Milliseconds 200
+  }
+  $r = ''
+  if (Test-Path -LiteralPath $res) { $r = ([IO.File]::ReadAllText($res)).Trim(); Remove-Item -LiteralPath $res -Force -ErrorAction SilentlyContinue }
+  return $r
 }
+# A part in its own window tells the main window how it went through this file
+function Set-PartResult([string]$r) { if ($env:PW_RESULT) { [IO.File]::WriteAllText($env:PW_RESULT, $r) } }
 # The recovery codes screen with the warning. Used by the pop up window and after a forgotten password.
 function Show-CodesScreen($codes) {
   $old = $script:BC; $oldc = $script:CB
@@ -3946,10 +3980,82 @@ function Show-Codes($codes) {
   Write-Host ''
   Write-Host '  your recovery codes are open in a new window. close it with Y when you wrote them down.' -ForegroundColor Yellow
   $env:RC_LIST = $codes -join ' '
-  $ok = $true
-  try { [void](Open-PartWindow 'RCODES') } catch { $ok = $false }
+  $r = Open-PartWindow 'RCODES'
   $env:RC_LIST = ''
-  if (-not $ok) { Show-CodesScreen $codes }
+  if ($r -eq 'here') { Show-CodesScreen $codes }
+}
+# Forgot password (1.55): a recovery code has to be typed before PC Helper continues. The code is used up,
+# then a new password can be made. Gives $true when a code was accepted.
+function Run-Forgot {
+  Theme 'DarkRed' 'DarkRed'
+  $d = Read-SecretFile
+  if (-not $d) { return $false }
+  $wrong = 0; $msg = ''
+  while ($true) {
+    Start-Screen
+    BoxTop 'FORGOT PASSWORD'
+    Blank
+    Row 'type one of your recovery codes before continuing' 'Yellow'
+    Row 'it looks like ABCDE-FGHIJ. small or capital letters both work' 'Gray'
+    Row ('recovery codes left: ' + (Codes-Left $d) + ' of ' + $d.list.Count) 'Gray'
+    Blank
+    if ($msg) { Row $msg 'Red'; Blank }
+    BoxSec 'KEYS'
+    RowP @('[ENTER]'.PadRight(9), 'Cyan') @('Check'.PadRight(21), 'White') @('after you type the code', 'Gray')
+    RowP @('[ESC]'.PadRight(9), 'Red') @('Back'.PadRight(21), 'Red') @('go back to the lock screen', 'Red')
+    BoxBot
+    $c = Read-Masked 'Recovery code: ' -Show
+    if ($null -eq $c) { return $false }
+    if ($c.Trim() -eq '') { continue }
+    Write-Host '  checking...' -ForegroundColor DarkGray
+    $k = Find-Code $d $c
+    if ($k -lt 0) {
+      $wrong++
+      Log 'a wrong recovery code was typed'
+      $msg = 'that code is not right, or it was already used'
+      if ($wrong -ge 3) { Start-Sleep -Seconds ([Math]::Min(60, 10 * ($wrong - 2))) }
+      continue
+    }
+    break
+  }
+  # The code is used up straight away, so it can never open PC Helper again
+  $d.list[$k] = 'used'
+  Save-SecretFile $d
+  Log 'unlocked with a recovery code'
+  Theme 'DarkGreen' 'DarkGreen'
+  Start-Screen
+  BoxTop 'CODE ACCEPTED'
+  Blank
+  Row 'that code is right, and now it is used up' 'Green'
+  Row ('recovery codes left: ' + (Codes-Left $d)) 'Gray'
+  Blank
+  Row 'make a new password now, so you remember it next time' 'Yellow'
+  Row 'or press ESC to turn the password lock off' 'Gray'
+  BoxBot
+  $pw = Ask-NewPassword
+  if ($null -eq $pw) {
+    Remove-SecretFile
+    Log 'password lock turned off after a recovery code'
+    Write-Host ''
+    Write-Host '  the password lock is off. you can turn it on again in Settings.' -ForegroundColor Yellow
+  } else {
+    Set-NewPassword $d $pw
+    Save-SecretFile $d
+    Log 'new password made after a recovery code'
+    Write-Host ''
+    Write-Host '  new password saved!' -ForegroundColor Green
+    if ((Codes-Left $d) -eq 0) {
+      Write-Host '  that was your last recovery code, so here are new ones' -ForegroundColor Yellow
+      Start-Sleep -Seconds 2
+      $codes = Set-NewCodes $d
+      Save-SecretFile $d
+      Show-CodesScreen $codes
+    }
+  }
+  Write-Host ''
+  Write-Host '  press any key to open PC Helper...' -ForegroundColor DarkGray
+  [void][Console]::ReadKey($true)
+  return $true
 }
 #END_PWLIB
 
@@ -3958,6 +4064,7 @@ function Show-Codes($codes) {
 Invoke-Expression (Part 'PWLIB')
 $Host.UI.RawUI.WindowTitle = 'PC HELPER - RECOVERY CODES'
 Show-CodesScreen @($env:RC_LIST -split ' ' | Where-Object { $_ })
+Set-PartResult 'ok'
 exit 0
 #END_RCODES
 
@@ -3986,9 +4093,10 @@ while ($true) {
   if ($null -eq $pw) { Log 'closed from the lock screen'; exit 1 }
   if ($pw -eq "`t") {
     Write-Host '  the forgot password window is open, type a recovery code there...' -ForegroundColor Yellow
-    $r = 1
-    try { $r = Open-PartWindow 'FORGOT' } catch { $msg = 'the forgot password window could not open'; continue }
-    if ($r -eq 42) { exit 42 }
+    $r = Open-PartWindow 'FORGOT'
+    if ($r -eq 'here') { $r = ''; if (@(Run-Forgot)[-1] -eq $true) { $r = 'ok' } }
+    Theme 'DarkCyan' 'DarkCyan'
+    if ($r -eq 'ok') { exit 42 }
     $msg = 'no recovery code was used. type your password, or press TAB to try again'
     $d = Read-SecretFile
     if (-not $d) { exit 42 }
@@ -4013,80 +4121,12 @@ while ($true) {
 #END_LOCK
 
 #FORGOT_CODE
-# Forgot password window (1.55): a recovery code has to be typed before PC Helper continues.
-# The code is used up, then a new password can be made. Ends with 42 when a code was accepted.
+# Forgot password window (1.55): runs Run-Forgot in its own window and tells the lock screen how it went
 Invoke-Expression (Part 'PWLIB')
 $Host.UI.RawUI.WindowTitle = 'PC HELPER - FORGOT PASSWORD'
 [Console]::TreatControlCAsInput = $true
-Theme 'DarkRed' 'DarkRed'
-$d = Read-SecretFile
-if (-not $d) { exit 1 }
-$wrong = 0; $msg = ''
-while ($true) {
-  Start-Screen
-  BoxTop 'FORGOT PASSWORD'
-  Blank
-  Row 'type one of your recovery codes before continuing' 'Yellow'
-  Row 'it looks like ABCDE-FGHIJ. small or capital letters both work' 'Gray'
-  Row ('recovery codes left: ' + (Codes-Left $d) + ' of ' + $d.list.Count) 'Gray'
-  Blank
-  if ($msg) { Row $msg 'Red'; Blank }
-  BoxSec 'KEYS'
-  RowP @('[ENTER]'.PadRight(9), 'Cyan') @('Check'.PadRight(21), 'White') @('after you type the code', 'Gray')
-  RowP @('[ESC]'.PadRight(9), 'Red') @('Back'.PadRight(21), 'Red') @('go back to the lock screen', 'Red')
-  BoxBot
-  $c = Read-Masked 'Recovery code: ' -Show
-  if ($null -eq $c) { exit 1 }
-  if ($c.Trim() -eq '') { continue }
-  Write-Host '  checking...' -ForegroundColor DarkGray
-  $k = Find-Code $d $c
-  if ($k -lt 0) {
-    $wrong++
-    Log 'a wrong recovery code was typed'
-    $msg = 'that code is not right, or it was already used'
-    if ($wrong -ge 3) { Start-Sleep -Seconds ([Math]::Min(60, 10 * ($wrong - 2))) }
-    continue
-  }
-  break
-}
-# The code is used up straight away, so it can never open PC Helper again
-$d.list[$k] = 'used'
-Save-SecretFile $d
-Log 'unlocked with a recovery code'
-Theme 'DarkGreen' 'DarkGreen'
-Start-Screen
-BoxTop 'CODE ACCEPTED'
-Blank
-Row 'that code is right, and now it is used up' 'Green'
-Row ('recovery codes left: ' + (Codes-Left $d)) 'Gray'
-Blank
-Row 'make a new password now, so you remember it next time' 'Yellow'
-Row 'or press ESC to turn the password lock off' 'Gray'
-BoxBot
-$pw = Ask-NewPassword
-if ($null -eq $pw) {
-  Remove-SecretFile
-  Log 'password lock turned off after a recovery code'
-  Write-Host ''
-  Write-Host '  the password lock is off. you can turn it on again in Settings.' -ForegroundColor Yellow
-} else {
-  Set-NewPassword $d $pw
-  Save-SecretFile $d
-  Log 'new password made after a recovery code'
-  Write-Host ''
-  Write-Host '  new password saved!' -ForegroundColor Green
-  if ((Codes-Left $d) -eq 0) {
-    Write-Host '  that was your last recovery code, so here are new ones' -ForegroundColor Yellow
-    Start-Sleep -Seconds 2
-    $codes = Set-NewCodes $d
-    Save-SecretFile $d
-    Show-CodesScreen $codes
-  }
-}
-Write-Host ''
-Write-Host '  press any key to open PC Helper...' -ForegroundColor DarkGray
-[void][Console]::ReadKey($true)
-exit 42
+if (@(Run-Forgot)[-1] -eq $true) { Set-PartResult 'ok' }
+exit 0
 #END_FORGOT
 
 #PWSET_CODE
